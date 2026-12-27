@@ -4157,7 +4157,7 @@ async function initStore(){
     gsap.from('.hero-editorial,.hero-matrix,.quad-strip',{y:12,opacity:0,duration:0.45,stagger:0.06,ease:'power2.out',clearProps:'transform,opacity'});
   }
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
   }
 }
 window.addEventListener('DOMContentLoaded',initStore);
