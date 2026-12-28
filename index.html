@@ -10,12 +10,12 @@
 <link rel="apple-touch-icon" href="./icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
-<style data-stitch-css-vh="428546038eca3f21===
+<style data-stitch-css-vh="ab0c924287f0261a===
 :root{
   --bg-base:#FFFFFF;
   --surface-1:#F8FAFC;
@@ -740,15 +740,8 @@ button:active{transform:scale(.98)}
 .co-row.total{border-top:1px solid var(--border-subtle);margin-top:6px;padding-top:11px;font-size:16px;font-weight:700;color:var(--text)}
 .co-section-title{font-family:&#39;JetBrains Mono&#39;,monospace;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--text-muted);text-transform:uppercase;margin:14px 0 8px}
 
-/* REALISTIC VISA / MASTERCARD &amp; ICE FROZEN / BLOCKED OVERLAYS */
-.real-chip{
-  width:40px;height:29px;border-radius:5px;
-  background:linear-gradient(135deg,#fde68a 0%,#d97706 45%,#fef3c7 75%,#b45309 100%);
-  border:1px solid rgba(0,0,0,0.28);position:relative;overflow:hidden;flex-shrink:0;
-  box-shadow:inset 0 1px 1px rgba(255,255,255,0.6);
-}
-.real-chip::before{content:&#39;&#39;;position:absolute;inset:4px 6px;border:1px solid rgba(0,0,0,0.28);border-radius:2px}
-.real-chip::after{content:&#39;&#39;;position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,0.25)}
+/* REALISTIC VISA / MASTERCARD, 3D FLIP CARD &amp; ICE FROZEN / BLOCKED OVERLAYS */
+.real-chip-svg{width:42px;height:31px;flex-shrink:0;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.35))}
 .real-mc-logo{display:inline-flex;align-items:center;position:relative;width:42px;height:26px;flex-shrink:0}
 .real-mc-logo i{position:absolute;width:24px;height:24px;border-radius:50%;top:1px}
 .real-mc-logo i:first-child{background:#EB001B;left:0}
@@ -758,17 +751,25 @@ button:active{transform:scale(.98)}
   font-size:18px;letter-spacing:.03em;line-height:1;
 }
 .card-frozen-overlay{
-  position:absolute;inset:0;z-index:6;
-  background:linear-gradient(135deg,rgba(186,230,253,0.46) 0%,rgba(56,189,248,0.26) 50%,rgba(224,242,254,0.52) 100%);
-  backdrop-filter:blur(2.5px) saturate(1.3);-webkit-backdrop-filter:blur(2.5px) saturate(1.3);
-  border:2px solid rgba(125,211,252,0.9);
-  box-shadow:inset 0 0 32px rgba(186,230,253,0.62);
+  position:absolute;inset:0;z-index:6;overflow:hidden;
+  background:
+    radial-gradient(circle at 10% 10%,rgba(255,255,255,0.72) 0%,rgba(186,230,253,0.35) 26%,transparent 52%),
+    radial-gradient(circle at 90% 90%,rgba(255,255,255,0.68) 0%,rgba(186,230,253,0.32) 28%,transparent 55%),
+    radial-gradient(circle at 88% 12%,rgba(224,242,254,0.52) 0%,transparent 40%),
+    linear-gradient(135deg,rgba(224,242,254,0.54) 0%,rgba(125,211,252,0.28) 50%,rgba(240,249,255,0.58) 100%);
+  backdrop-filter:blur(7px) saturate(1.45) brightness(1.06);-webkit-backdrop-filter:blur(7px) saturate(1.45) brightness(1.06);
+  border:2px solid rgba(255,255,255,0.88);
+  box-shadow:inset 0 0 36px rgba(255,255,255,0.82),inset 0 0 12px rgba(125,211,252,0.65),0 0 22px rgba(186,230,253,0.5);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;pointer-events:none;
 }
+.card-frozen-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.88}
 .card-frozen-pill{
-  background:rgba(8,47,73,0.92);color:#E0F2FE;border:1px solid rgba(125,211,252,0.8);
-  padding:5px 12px;border-radius:4px;font-family:&#39;JetBrains Mono&#39;,monospace;
-  font-size:11px;font-weight:700;letter-spacing:.1em;box-shadow:0 6px 16px rgba(0,0,0,0.4);
+  position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;
+  background:rgba(15,23,42,0.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:#F0F9FF;border:1px solid rgba(224,242,254,0.65);
+  padding:7px 15px;border-radius:99px;font-family:&#39;Inter&#39;,sans-serif;
+  font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  box-shadow:0 10px 24px rgba(15,23,42,0.38),inset 0 1px 0 rgba(255,255,255,0.35);
 }
 .card-blocked-overlay{
   position:absolute;inset:0;z-index:6;
@@ -788,15 +789,29 @@ button:active{transform:scale(.98)}
   flex:0 0 auto;scroll-snap-align:start;
 }
 .dash-vcard{
-  width:320px;min-width:320px;height:198px;border-radius:14px;padding:18px 20px;
+  width:320px;min-width:320px;height:198px;border-radius:18px;padding:18px 20px;
   display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;
-  box-shadow:0 16px 36px rgba(0,0,0,0.42),inset 0 1px 0 rgba(255,255,255,0.42);
-  border:1px solid rgba(255,255,255,0.28);cursor:pointer;transition:transform .2s,box-shadow .2s;
+  box-shadow:0 24px 48px -12px rgba(15,23,42,0.48),0 6px 16px rgba(0,0,0,0.24),inset 0 1px 0 rgba(255,255,255,0.52),inset 0 -1px 0 rgba(0,0,0,0.24);
+  border:1px solid rgba(255,255,255,0.34);cursor:pointer;transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s ease;
 }
-.dash-vcard:hover{transform:translateY(-2px)}
-.dash-vcard.tier-platinum{background:linear-gradient(125deg,#0f2a7a 0%,#1d4ed8 42%,#6366f1 72%,#c7d2fe 100%);color:#F8FAFC}
-.dash-vcard.tier-silver{background:linear-gradient(125deg,#1e293b 0%,#475569 44%,#94a3b8 78%,#e2e8f0 100%);color:#F8FAFC}
-.dash-vcard.tier-gold{background:linear-gradient(125deg,#6b2f06 0%,#b45309 42%,#d97706 72%,#fde68a 100%);color:#FFFBEB}
+.dash-vcard::before,.hero-card-face::before{
+  content:&#39;&#39;;position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(circle at 86% 14%,rgba(255,255,255,0.36) 0%,rgba(255,255,255,0.08) 38%,transparent 65%);
+}
+.dash-vcard::after,.hero-card-face::after{
+  content:&#39;&#39;;position:absolute;inset:-45% -25%;pointer-events:none;z-index:1;
+  background:linear-gradient(122deg,transparent 34%,rgba(255,255,255,0.22) 48%,rgba(255,255,255,0.06) 54%,transparent 64%);
+}
+.dash-vcard:hover{transform:translateY(-3px);box-shadow:0 30px 56px -12px rgba(15,23,42,0.56),0 8px 20px rgba(0,0,0,0.28),inset 0 1px 0 rgba(255,255,255,0.6)}
+.dash-vcard.tier-prism,.slate-vcard.tier-prism,.pos-tap-card.tier-prism,.hero-card-face.tier-prism{
+  background:
+    radial-gradient(circle at 82% 38%,rgba(251,146,60,0.85) 0%,rgba(244,114,182,0.75) 34%,transparent 68%),
+    linear-gradient(135deg,#1e1b4b 0%,#312e81 30%,#6d28d9 62%,#f472b6 100%);
+  color:#FFFFFF;
+}
+.dash-vcard.tier-platinum,.hero-card-face.tier-platinum{background:linear-gradient(125deg,#0f2a7a 0%,#1d4ed8 42%,#6366f1 72%,#c7d2fe 100%);color:#F8FAFC}
+.dash-vcard.tier-silver,.hero-card-face.tier-silver{background:linear-gradient(125deg,#1e293b 0%,#475569 44%,#94a3b8 78%,#e2e8f0 100%);color:#F8FAFC}
+.dash-vcard.tier-gold,.hero-card-face.tier-gold{background:linear-gradient(125deg,#6b2f06 0%,#b45309 42%,#d97706 72%,#fde68a 100%);color:#FFFBEB}
 .dash-card-actions{display:flex;gap:6px;width:320px}
 .dash-card-act-btn{
   flex:1;padding:7px 8px;font-family:&#39;JetBrains Mono&#39;,monospace;font-size:10.5px;font-weight:700;
@@ -804,6 +819,95 @@ button:active{transform:scale(.98)}
 }
 .dash-card-act-btn.is-frozen{background:rgba(56,189,248,0.18);border-color:#38BDF8;color:#7DD3FC}
 .dash-card-act-btn.is-blocked{background:rgba(239,68,68,0.18);border-color:#F87171;color:#FCA5A5}
+
+/* FEATURED 3D FLIP CARD HUB ON BALANCE PAGE */
+.dash-hero-card-hub{
+  display:grid;grid-template-columns:1fr;gap:0;
+  border-bottom:1px solid var(--border-subtle);background:var(--surface-1);
+}
+@media(min-width:900px){.dash-hero-card-hub{grid-template-columns:1.1fr 0.9fr}}
+.dash-hero-stage{
+  background:radial-gradient(circle at 50% 30%,#312e81 0%,#1e1b4b 52%,#090d24 100%);
+  padding:28px 20px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  position:relative;overflow:hidden;
+}
+.hero-flip-wrap{width:336px;max-width:100%;height:210px;perspective:1200px;cursor:pointer}
+.hero-flip-inner{
+  position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .65s cubic-bezier(.22,1,.36,1);
+}
+.hero-flip-wrap.is-flipped .hero-flip-inner{transform:rotateY(180deg)}
+.hero-card-face{
+  position:absolute;inset:0;border-radius:18px;padding:18px 20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+  border:1px solid rgba(255,255,255,0.38);
+  box-shadow:0 28px 60px -12px rgba(0,0,0,0.62),0 8px 20px rgba(0,0,0,0.34),inset 0 1px 0 rgba(255,255,255,0.56),inset 0 -1px 0 rgba(0,0,0,0.28);
+}
+.hero-card-back{
+  transform:rotateY(180deg);padding:0;justify-content:flex-start;
+  background:
+    radial-gradient(circle at 82% 55%,rgba(251,146,60,0.82) 0%,rgba(244,114,182,0.72) 38%,transparent 70%),
+    linear-gradient(135deg,#1e1b4b 0%,#312e81 36%,#6d28d9 68%,#f472b6 100%);
+  color:#FFFFFF;
+}
+.card-mag-stripe{height:34px;background:#0f111a;margin-top:18px;width:100%;position:relative;z-index:2}
+.card-sig-row{display:flex;align-items:center;gap:8px;padding:12px 18px 0;position:relative;z-index:2}
+.card-sig-strip{
+  flex:1;height:28px;background:#f8fafc;border-radius:4px;display:flex;align-items:center;padding:0 10px;
+  font-size:9px;font-weight:700;letter-spacing:.08em;color:#64748b;
+}
+.card-cvv-box{
+  width:52px;height:28px;background:#ffffff;border-radius:4px;display:flex;align-items:center;justify-content:center;
+  font-family:&#39;JetBrains Mono&#39;,monospace;font-size:12px;font-weight:800;color:#0f172a;letter-spacing:.12em;
+}
+.hero-copy-pill{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:99px;
+  background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);color:#fff;
+  font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(8px);
+}
+.hero-copy-pill:hover{background:rgba(255,255,255,0.2)}
+.dash-hero-controls{padding:22px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;background:var(--surface-1)}
+.hero-act-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.hero-act-btn{
+  display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:4px 0;cursor:pointer;color:var(--text);
+}
+.hero-act-circle{
+  width:46px;height:46px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border-subtle);
+  display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text);transition:all .18s;
+}
+.hero-act-btn.active .hero-act-circle{background:#6366f1;color:#fff;border-color:#6366f1;box-shadow:0 6px 16px rgba(99,102,241,0.35)}
+.hero-act-btn span{font-size:11.5px;font-weight:600;color:var(--text-muted)}
+.hero-act-btn.active span{color:var(--text)}
+.limit-box{background:var(--surface-2);border:1px solid var(--border-subtle);border-radius:12px;padding:14px 16px}
+.limit-bar-track{height:7px;border-radius:99px;background:rgba(128,128,128,0.2);overflow:hidden;margin:9px 0 12px}
+.limit-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#6366f1,#8b5cf6);transition:width .25s ease}
+.limit-edit-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.limit-edit-row input[type=&#34;range&#34;]{flex:1;min-width:120px;accent-color:#6366f1}
+.dash-vcard.tier-aurora,.slate-vcard.tier-aurora,.pos-tap-card.tier-aurora,.hero-card-face.tier-aurora{background:linear-gradient(135deg,#0f172a 0%,#312e81 35%,#7c3aed 68%,#ec4899 100%);color:#FFFFFF}
+.dash-vcard.tier-ocean,.slate-vcard.tier-ocean,.pos-tap-card.tier-ocean,.hero-card-face.tier-ocean{background:linear-gradient(135deg,#082f49 0%,#0369a1 45%,#06b6d4 82%,#a5f3fc 100%);color:#FFFFFF}
+.dash-vcard.tier-blaze,.slate-vcard.tier-blaze,.pos-tap-card.tier-blaze,.hero-card-face.tier-blaze{background:linear-gradient(135deg,#450a0a 0%,#9a3412 40%,#ea580c 72%,#fbbf24 100%);color:#FFFBEB}
+.dash-vcard.tier-emerald,.slate-vcard.tier-emerald,.pos-tap-card.tier-emerald,.hero-card-face.tier-emerald{background:linear-gradient(135deg,#022c22 0%,#065f46 42%,#10b981 78%,#a7f3d0 100%);color:#FFFFFF}
+.dash-vcard.tier-obsidian,.slate-vcard.tier-obsidian,.pos-tap-card.tier-obsidian,.hero-card-face.tier-obsidian{background:linear-gradient(135deg,#09090b 0%,#18181b 45%,#3f3f46 80%,#71717a 100%);color:#F8FAFC}
+.hero-card-stack{position:relative;width:348px;max-width:100%;height:260px;perspective:1300px;touch-action:pan-y;user-select:none;margin:0 auto}
+.hero-stack-card{position:absolute;left:0;right:0;top:36px;height:212px;cursor:pointer;transition:transform .48s cubic-bezier(.22,1,.36,1),opacity .42s ease,filter .42s ease;will-change:transform}
+.hero-stack-card.is-active{cursor:pointer}
+.hero-stack-card.is-flipped .hero-flip-inner{transform:rotateY(180deg)}
+.hero-sig-name{font-family:&#39;Caveat&#39;,cursive;font-size:21px;font-weight:700;line-height:1;letter-spacing:.01em;text-shadow:0 2px 6px rgba(0,0,0,0.45)}
+.hero-dots-row{display:flex;align-items:center;justify-content:center;gap:8px}
+.hero-dot{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,0.28);border:0;padding:0;cursor:pointer;transition:all .22s}
+.hero-dot.active{width:22px;background:#FFFFFF}
+.hero-nav-arrow{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,0.24);background:rgba(255,255,255,0.1);color:#fff;font-size:15px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.hero-nav-arrow:hover{background:rgba(255,255,255,0.22)}
+.hero-details-drawer{display:none;background:var(--surface-2);border:1px solid var(--border-subtle);border-radius:12px;padding:12px 14px;flex-direction:column;gap:8px;font-size:12px}
+.hero-details-drawer.open{display:flex}
+.hero-detail-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hero-detail-row span{color:var(--text-muted);font-weight:500}
+.hero-detail-row b{font-family:&#39;JetBrains Mono&#39;,monospace;font-size:11.5px;color:var(--text)}
+.hero-design-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.hero-swatch-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;border-radius:10px;border:1.5px solid transparent;background:var(--surface-2);cursor:pointer;transition:all .18s}
+.hero-swatch-btn.active{border-color:var(--accent);background:rgba(99,102,241,0.1)}
+.hero-swatch-circle{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.6);box-shadow:0 3px 8px rgba(0,0,0,0.22)}
+.hero-swatch-btn span{font-size:10px;font-weight:600;color:var(--text)}
 
 .slate-card-stage{padding:12px 0 6px;position:relative;overflow:hidden;user-select:none;touch-action:pan-y;text-align:center}
 .slate-tier-head{margin-bottom:8px}
@@ -1145,8 +1249,7 @@ footer{background:var(--surface-1);border-top:1px solid var(--border-subtle)}
   font-size:clamp(38px,5vw,60px);font-weight:600;letter-spacing:-0.04em;line-height:1;
   color:var(--text);font-variant-numeric:tabular-nums;margin-top:8px;transition:filter .22s ease;
 }
-.bal-blurred{filter:blur(11px);user-select:none}
-.bal-blurred-sm{filter:blur(5px);user-select:none;transition:filter .22s ease}
+.bal-masked{letter-spacing:.12em;user-select:none}
 .bal-eye-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
   padding:4px 9px;border-radius:2px;background:var(--surface-2);
@@ -1991,15 +2094,8 @@ button:active{transform:scale(.98)}
 .co-row.total{border-top:1px solid var(--border-subtle);margin-top:6px;padding-top:11px;font-size:16px;font-weight:700;color:var(--text)}
 .co-section-title{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--text-muted);text-transform:uppercase;margin:14px 0 8px}
 
-/* REALISTIC VISA / MASTERCARD & ICE FROZEN / BLOCKED OVERLAYS */
-.real-chip{
-  width:40px;height:29px;border-radius:5px;
-  background:linear-gradient(135deg,#fde68a 0%,#d97706 45%,#fef3c7 75%,#b45309 100%);
-  border:1px solid rgba(0,0,0,0.28);position:relative;overflow:hidden;flex-shrink:0;
-  box-shadow:inset 0 1px 1px rgba(255,255,255,0.6);
-}
-.real-chip::before{content:'';position:absolute;inset:4px 6px;border:1px solid rgba(0,0,0,0.28);border-radius:2px}
-.real-chip::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,0.25)}
+/* REALISTIC VISA / MASTERCARD, 3D FLIP CARD & ICE FROZEN / BLOCKED OVERLAYS */
+.real-chip-svg{width:42px;height:31px;flex-shrink:0;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.35))}
 .real-mc-logo{display:inline-flex;align-items:center;position:relative;width:42px;height:26px;flex-shrink:0}
 .real-mc-logo i{position:absolute;width:24px;height:24px;border-radius:50%;top:1px}
 .real-mc-logo i:first-child{background:#EB001B;left:0}
@@ -2009,17 +2105,25 @@ button:active{transform:scale(.98)}
   font-size:18px;letter-spacing:.03em;line-height:1;
 }
 .card-frozen-overlay{
-  position:absolute;inset:0;z-index:6;
-  background:linear-gradient(135deg,rgba(186,230,253,0.46) 0%,rgba(56,189,248,0.26) 50%,rgba(224,242,254,0.52) 100%);
-  backdrop-filter:blur(2.5px) saturate(1.3);-webkit-backdrop-filter:blur(2.5px) saturate(1.3);
-  border:2px solid rgba(125,211,252,0.9);
-  box-shadow:inset 0 0 32px rgba(186,230,253,0.62);
+  position:absolute;inset:0;z-index:6;overflow:hidden;
+  background:
+    radial-gradient(circle at 10% 10%,rgba(255,255,255,0.72) 0%,rgba(186,230,253,0.35) 26%,transparent 52%),
+    radial-gradient(circle at 90% 90%,rgba(255,255,255,0.68) 0%,rgba(186,230,253,0.32) 28%,transparent 55%),
+    radial-gradient(circle at 88% 12%,rgba(224,242,254,0.52) 0%,transparent 40%),
+    linear-gradient(135deg,rgba(224,242,254,0.54) 0%,rgba(125,211,252,0.28) 50%,rgba(240,249,255,0.58) 100%);
+  backdrop-filter:blur(7px) saturate(1.45) brightness(1.06);-webkit-backdrop-filter:blur(7px) saturate(1.45) brightness(1.06);
+  border:2px solid rgba(255,255,255,0.88);
+  box-shadow:inset 0 0 36px rgba(255,255,255,0.82),inset 0 0 12px rgba(125,211,252,0.65),0 0 22px rgba(186,230,253,0.5);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;pointer-events:none;
 }
+.card-frozen-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.88}
 .card-frozen-pill{
-  background:rgba(8,47,73,0.92);color:#E0F2FE;border:1px solid rgba(125,211,252,0.8);
-  padding:5px 12px;border-radius:4px;font-family:'JetBrains Mono',monospace;
-  font-size:11px;font-weight:700;letter-spacing:.1em;box-shadow:0 6px 16px rgba(0,0,0,0.4);
+  position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;
+  background:rgba(15,23,42,0.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:#F0F9FF;border:1px solid rgba(224,242,254,0.65);
+  padding:7px 15px;border-radius:99px;font-family:'Inter',sans-serif;
+  font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  box-shadow:0 10px 24px rgba(15,23,42,0.38),inset 0 1px 0 rgba(255,255,255,0.35);
 }
 .card-blocked-overlay{
   position:absolute;inset:0;z-index:6;
@@ -2039,15 +2143,29 @@ button:active{transform:scale(.98)}
   flex:0 0 auto;scroll-snap-align:start;
 }
 .dash-vcard{
-  width:320px;min-width:320px;height:198px;border-radius:14px;padding:18px 20px;
+  width:320px;min-width:320px;height:198px;border-radius:18px;padding:18px 20px;
   display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;
-  box-shadow:0 16px 36px rgba(0,0,0,0.42),inset 0 1px 0 rgba(255,255,255,0.42);
-  border:1px solid rgba(255,255,255,0.28);cursor:pointer;transition:transform .2s,box-shadow .2s;
+  box-shadow:0 24px 48px -12px rgba(15,23,42,0.48),0 6px 16px rgba(0,0,0,0.24),inset 0 1px 0 rgba(255,255,255,0.52),inset 0 -1px 0 rgba(0,0,0,0.24);
+  border:1px solid rgba(255,255,255,0.34);cursor:pointer;transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s ease;
 }
-.dash-vcard:hover{transform:translateY(-2px)}
-.dash-vcard.tier-platinum{background:linear-gradient(125deg,#0f2a7a 0%,#1d4ed8 42%,#6366f1 72%,#c7d2fe 100%);color:#F8FAFC}
-.dash-vcard.tier-silver{background:linear-gradient(125deg,#1e293b 0%,#475569 44%,#94a3b8 78%,#e2e8f0 100%);color:#F8FAFC}
-.dash-vcard.tier-gold{background:linear-gradient(125deg,#6b2f06 0%,#b45309 42%,#d97706 72%,#fde68a 100%);color:#FFFBEB}
+.dash-vcard::before,.hero-card-face::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(circle at 86% 14%,rgba(255,255,255,0.36) 0%,rgba(255,255,255,0.08) 38%,transparent 65%);
+}
+.dash-vcard::after,.hero-card-face::after{
+  content:'';position:absolute;inset:-45% -25%;pointer-events:none;z-index:1;
+  background:linear-gradient(122deg,transparent 34%,rgba(255,255,255,0.22) 48%,rgba(255,255,255,0.06) 54%,transparent 64%);
+}
+.dash-vcard:hover{transform:translateY(-3px);box-shadow:0 30px 56px -12px rgba(15,23,42,0.56),0 8px 20px rgba(0,0,0,0.28),inset 0 1px 0 rgba(255,255,255,0.6)}
+.dash-vcard.tier-prism,.slate-vcard.tier-prism,.pos-tap-card.tier-prism,.hero-card-face.tier-prism{
+  background:
+    radial-gradient(circle at 82% 38%,rgba(251,146,60,0.85) 0%,rgba(244,114,182,0.75) 34%,transparent 68%),
+    linear-gradient(135deg,#1e1b4b 0%,#312e81 30%,#6d28d9 62%,#f472b6 100%);
+  color:#FFFFFF;
+}
+.dash-vcard.tier-platinum,.hero-card-face.tier-platinum{background:linear-gradient(125deg,#0f2a7a 0%,#1d4ed8 42%,#6366f1 72%,#c7d2fe 100%);color:#F8FAFC}
+.dash-vcard.tier-silver,.hero-card-face.tier-silver{background:linear-gradient(125deg,#1e293b 0%,#475569 44%,#94a3b8 78%,#e2e8f0 100%);color:#F8FAFC}
+.dash-vcard.tier-gold,.hero-card-face.tier-gold{background:linear-gradient(125deg,#6b2f06 0%,#b45309 42%,#d97706 72%,#fde68a 100%);color:#FFFBEB}
 .dash-card-actions{display:flex;gap:6px;width:320px}
 .dash-card-act-btn{
   flex:1;padding:7px 8px;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;
@@ -2055,6 +2173,95 @@ button:active{transform:scale(.98)}
 }
 .dash-card-act-btn.is-frozen{background:rgba(56,189,248,0.18);border-color:#38BDF8;color:#7DD3FC}
 .dash-card-act-btn.is-blocked{background:rgba(239,68,68,0.18);border-color:#F87171;color:#FCA5A5}
+
+/* FEATURED 3D FLIP CARD HUB ON BALANCE PAGE */
+.dash-hero-card-hub{
+  display:grid;grid-template-columns:1fr;gap:0;
+  border-bottom:1px solid var(--border-subtle);background:var(--surface-1);
+}
+@media(min-width:900px){.dash-hero-card-hub{grid-template-columns:1.1fr 0.9fr}}
+.dash-hero-stage{
+  background:radial-gradient(circle at 50% 30%,#312e81 0%,#1e1b4b 52%,#090d24 100%);
+  padding:28px 20px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  position:relative;overflow:hidden;
+}
+.hero-flip-wrap{width:336px;max-width:100%;height:210px;perspective:1200px;cursor:pointer}
+.hero-flip-inner{
+  position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .65s cubic-bezier(.22,1,.36,1);
+}
+.hero-flip-wrap.is-flipped .hero-flip-inner{transform:rotateY(180deg)}
+.hero-card-face{
+  position:absolute;inset:0;border-radius:18px;padding:18px 20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+  border:1px solid rgba(255,255,255,0.38);
+  box-shadow:0 28px 60px -12px rgba(0,0,0,0.62),0 8px 20px rgba(0,0,0,0.34),inset 0 1px 0 rgba(255,255,255,0.56),inset 0 -1px 0 rgba(0,0,0,0.28);
+}
+.hero-card-back{
+  transform:rotateY(180deg);padding:0;justify-content:flex-start;
+  background:
+    radial-gradient(circle at 82% 55%,rgba(251,146,60,0.82) 0%,rgba(244,114,182,0.72) 38%,transparent 70%),
+    linear-gradient(135deg,#1e1b4b 0%,#312e81 36%,#6d28d9 68%,#f472b6 100%);
+  color:#FFFFFF;
+}
+.card-mag-stripe{height:34px;background:#0f111a;margin-top:18px;width:100%;position:relative;z-index:2}
+.card-sig-row{display:flex;align-items:center;gap:8px;padding:12px 18px 0;position:relative;z-index:2}
+.card-sig-strip{
+  flex:1;height:28px;background:#f8fafc;border-radius:4px;display:flex;align-items:center;padding:0 10px;
+  font-size:9px;font-weight:700;letter-spacing:.08em;color:#64748b;
+}
+.card-cvv-box{
+  width:52px;height:28px;background:#ffffff;border-radius:4px;display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:800;color:#0f172a;letter-spacing:.12em;
+}
+.hero-copy-pill{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:99px;
+  background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);color:#fff;
+  font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(8px);
+}
+.hero-copy-pill:hover{background:rgba(255,255,255,0.2)}
+.dash-hero-controls{padding:22px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;background:var(--surface-1)}
+.hero-act-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.hero-act-btn{
+  display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:4px 0;cursor:pointer;color:var(--text);
+}
+.hero-act-circle{
+  width:46px;height:46px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border-subtle);
+  display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text);transition:all .18s;
+}
+.hero-act-btn.active .hero-act-circle{background:#6366f1;color:#fff;border-color:#6366f1;box-shadow:0 6px 16px rgba(99,102,241,0.35)}
+.hero-act-btn span{font-size:11.5px;font-weight:600;color:var(--text-muted)}
+.hero-act-btn.active span{color:var(--text)}
+.limit-box{background:var(--surface-2);border:1px solid var(--border-subtle);border-radius:12px;padding:14px 16px}
+.limit-bar-track{height:7px;border-radius:99px;background:rgba(128,128,128,0.2);overflow:hidden;margin:9px 0 12px}
+.limit-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#6366f1,#8b5cf6);transition:width .25s ease}
+.limit-edit-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.limit-edit-row input[type="range"]{flex:1;min-width:120px;accent-color:#6366f1}
+.dash-vcard.tier-aurora,.slate-vcard.tier-aurora,.pos-tap-card.tier-aurora,.hero-card-face.tier-aurora{background:linear-gradient(135deg,#0f172a 0%,#312e81 35%,#7c3aed 68%,#ec4899 100%);color:#FFFFFF}
+.dash-vcard.tier-ocean,.slate-vcard.tier-ocean,.pos-tap-card.tier-ocean,.hero-card-face.tier-ocean{background:linear-gradient(135deg,#082f49 0%,#0369a1 45%,#06b6d4 82%,#a5f3fc 100%);color:#FFFFFF}
+.dash-vcard.tier-blaze,.slate-vcard.tier-blaze,.pos-tap-card.tier-blaze,.hero-card-face.tier-blaze{background:linear-gradient(135deg,#450a0a 0%,#9a3412 40%,#ea580c 72%,#fbbf24 100%);color:#FFFBEB}
+.dash-vcard.tier-emerald,.slate-vcard.tier-emerald,.pos-tap-card.tier-emerald,.hero-card-face.tier-emerald{background:linear-gradient(135deg,#022c22 0%,#065f46 42%,#10b981 78%,#a7f3d0 100%);color:#FFFFFF}
+.dash-vcard.tier-obsidian,.slate-vcard.tier-obsidian,.pos-tap-card.tier-obsidian,.hero-card-face.tier-obsidian{background:linear-gradient(135deg,#09090b 0%,#18181b 45%,#3f3f46 80%,#71717a 100%);color:#F8FAFC}
+.hero-card-stack{position:relative;width:348px;max-width:100%;height:260px;perspective:1300px;touch-action:pan-y;user-select:none;margin:0 auto}
+.hero-stack-card{position:absolute;left:0;right:0;top:36px;height:212px;cursor:pointer;transition:transform .48s cubic-bezier(.22,1,.36,1),opacity .42s ease,filter .42s ease;will-change:transform}
+.hero-stack-card.is-active{cursor:pointer}
+.hero-stack-card.is-flipped .hero-flip-inner{transform:rotateY(180deg)}
+.hero-sig-name{font-family:'Caveat',cursive;font-size:21px;font-weight:700;line-height:1;letter-spacing:.01em;text-shadow:0 2px 6px rgba(0,0,0,0.45)}
+.hero-dots-row{display:flex;align-items:center;justify-content:center;gap:8px}
+.hero-dot{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,0.28);border:0;padding:0;cursor:pointer;transition:all .22s}
+.hero-dot.active{width:22px;background:#FFFFFF}
+.hero-nav-arrow{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,0.24);background:rgba(255,255,255,0.1);color:#fff;font-size:15px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.hero-nav-arrow:hover{background:rgba(255,255,255,0.22)}
+.hero-details-drawer{display:none;background:var(--surface-2);border:1px solid var(--border-subtle);border-radius:12px;padding:12px 14px;flex-direction:column;gap:8px;font-size:12px}
+.hero-details-drawer.open{display:flex}
+.hero-detail-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hero-detail-row span{color:var(--text-muted);font-weight:500}
+.hero-detail-row b{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text)}
+.hero-design-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.hero-swatch-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;border-radius:10px;border:1.5px solid transparent;background:var(--surface-2);cursor:pointer;transition:all .18s}
+.hero-swatch-btn.active{border-color:var(--accent);background:rgba(99,102,241,0.1)}
+.hero-swatch-circle{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.6);box-shadow:0 3px 8px rgba(0,0,0,0.22)}
+.hero-swatch-btn span{font-size:10px;font-weight:600;color:var(--text)}
 
 .slate-card-stage{padding:12px 0 6px;position:relative;overflow:hidden;user-select:none;touch-action:pan-y;text-align:center}
 .slate-tier-head{margin-bottom:8px}
@@ -2396,8 +2603,7 @@ footer{background:var(--surface-1);border-top:1px solid var(--border-subtle)}
   font-size:clamp(38px,5vw,60px);font-weight:600;letter-spacing:-0.04em;line-height:1;
   color:var(--text);font-variant-numeric:tabular-nums;margin-top:8px;transition:filter .22s ease;
 }
-.bal-blurred{filter:blur(11px);user-select:none}
-.bal-blurred-sm{filter:blur(5px);user-select:none;transition:filter .22s ease}
+.bal-masked{letter-spacing:.12em;user-select:none}
 .bal-eye-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
   padding:4px 9px;border-radius:2px;background:var(--surface-2);
@@ -2573,18 +2779,18 @@ footer{background:var(--surface-1);border-top:1px solid var(--border-subtle)}
           ← MAIN STORE
         </button>
         <button type="button" id="headerBalanceBtn" onclick="switchMainView(&#39;dashboard&#39;)" style="display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid var(--border-subtle);background:var(--surface-1);color:var(--text);font-family:&#39;JetBrains Mono&#39;,monospace;font-size:11px;font-weight:600;border-radius:2px;white-space:nowrap">
-          <span style="color:var(--accent)">●</span> BALANCE <span id="headerBalText" class="bal-blurred-sm" style="color:var(--accent)">$2,450.00</span>
-          <span id="headerEyeIcon" onclick="event.stopPropagation();toggleBalanceVisibility()" title="Show / Hide Balance" style="display:inline-flex;align-items:center;margin-left:2px;opacity:.78;cursor:pointer">👁</span>
+          <span style="color:var(--accent)">●</span> BALANCE <span id="headerBalText" style="color:var(--accent)">$2,450.00</span>
+          <span id="headerEyeIcon" onclick="event.stopPropagation();toggleBalanceVisibility()" title="Show / Hide Balance" style="display:inline-flex;align-items:center;margin-left:2px;opacity:.78;cursor:pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
         </button>
         <span class="live">LIVE</span>
       </div>
     </header>
 
     <div class="arch-container" id="storeMainView">
-      <!-- LOOTBAR-STYLE TOP BANNER CAROUSEL -->
+      <!-- ROTATING GAME BANNER CAROUSEL -->
       <section class="hero-matrix" id="heroConcept1" style="grid-template-columns:1fr;border-bottom:1px solid var(--border-subtle)">
-        <div class="hero-matrix-right" style="padding:18px 24px;background:var(--bg-base)">
-          <div class="hero-banner-stage" style="border-radius:12px;overflow:hidden;border:1px solid var(--border-subtle);min-height:220px;max-height:300px">
+        <div class="hero-matrix-right" style="padding:14px 24px 16px;background:var(--bg-base)">
+          <div class="hero-banner-stage" style="border-radius:12px;overflow:hidden;border:1px solid var(--border-subtle);min-height:200px;max-height:280px">
             <div class="hero-banner-slides" id="heroBannerSlides"></div>
             <div class="hero-banner-gradient"></div>
             <div class="hero-banner-overlay-info">
@@ -2595,47 +2801,14 @@ footer{background:var(--surface-1);border-top:1px solid var(--border-subtle)}
               </div>
             </div>
           </div>
-          <div class="hero-stage-bottom" style="padding:12px 4px 0;border:0;background:transparent">
-            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-              <button class="hero-cta-primary" onclick="openGame(0)">⚡ Instant Top-Up</button>
-              <button class="hero-cta-ghost" onclick="document.getElementById(&#39;allGamesSec&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">Browse All 25+ Games &amp; Gift Cards</button>
-            </div>
-            <span class="mono" style="font-size:11px;color:var(--text-muted)">SAFE • OFFICIAL • INSTANT DELIVERY</span>
-          </div>
         </div>
       </section>
 
-      <!-- 4-COLUMN CATEGORY STRIP -->
-      <div class="quad-strip">
-        <div class="quad-cell" onclick="activeFilter=&#39;Top Up&#39;;renderAll();document.getElementById(&#39;allGamesSec&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">
-          <span>01 / TOP UP</span><b>GAMES &amp; UID</b>
-        </div>
-        <div class="quad-cell" onclick="activeFilter=&#39;Game Coins&#39;;renderAll();document.getElementById(&#39;allGamesSec&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">
-          <span>02 / GAME COINS</span><b>COINS &amp; VP</b>
-        </div>
-        <div class="quad-cell" onclick="activeFilter=&#39;Gift Card&#39;;renderAll();document.getElementById(&#39;allGamesSec&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">
-          <span>03 / GIFT CARDS</span><b>ITUNES TO RAZER</b>
-        </div>
-        <div class="quad-cell" onclick="activeFilter=&#39;All&#39;;renderAll();document.getElementById(&#39;allGamesSec&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">
-          <span>04 / ALL PACKS</span><b>25+ TITLES</b>
-        </div>
-      </div>
-
-      <!-- SECTION 01: GAME CATALOG ("WORK" EDITORIAL HEADER + CATEGORY STRIP + GRID) -->
-      <section id="allGamesSec">
-        <div class="work-header-grid">
-          <div class="work-meta-col">
-            <div class="tag-chip"><span class="tag-num">01</span> HOT-SELLING CATALOG</div>
-            <div class="work-counter" id="catalogCounterNum">25 <span>/ 25</span></div>
-            <div class="work-arrows">
-              <button onclick="openGame(0)" aria-label="Previous">‹</button>
-              <button onclick="openGame(1)" aria-label="Next">›</button>
-            </div>
-          </div>
-          <div class="work-title-col">
-            <div class="work-giant-title">Top-Up &amp; Gift Cards</div>
-            <div class="work-title-sub" id="catalogCountLabel">Games, Game Coins &amp; Gift Cards (iTunes to Razer Gold) ready for instant verified delivery.</div>
-          </div>
+      <!-- SECTION 01: TOP-UP & GIFT CARDS -->
+      <section id="allGamesSec" style="padding-top:16px">
+        <div style="padding:0 24px 12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div class="work-giant-title" style="font-size:clamp(22px,3vw,32px)">Top-Up &amp; Gift Cards</div>
+          <div class="work-title-sub" id="catalogCountLabel" style="font-size:12.5px">Games, Game Coins &amp; Gift Cards ready for instant verified delivery.</div>
         </div>
 
         <div class="cat-quick-strip" id="catQuickStrip">
@@ -2950,9 +3123,9 @@ footer{background:var(--surface-1);border-top:1px solid var(--border-subtle)}
             <div>
               <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
                 <span class="mono" style="font-size:11px;color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase">WALLET</span>
-                <button type="button" class="bal-eye-btn" id="dashBalEyeBtn" onclick="toggleBalanceVisibility()">👁 SHOW</button>
+                <button type="button" class="bal-eye-btn" id="dashBalEyeBtn" onclick="toggleBalanceVisibility()" aria-label="Toggle balance visibility"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Show</button>
               </div>
-              <div class="dash-balance-num bal-blurred" id="dashAvailBalance">$2,450.00</div>
+              <div class="dash-balance-num" id="dashAvailBalance">$2,450.00</div>
               <p style="font-size:13px;color:var(--text-muted);margin-top:8px">Synced with your Linked Visa &amp; Mastercard Vault for instant checkout.</p>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -2961,8 +3134,8 @@ footer{background:var(--surface-1);border-top:1px solid var(--border-subtle)}
             </div>
           </div>
           <div class="dash-stats-strip">
-            <div class="dash-stat-cell"><span>Total Credited</span><b id="dashStatCredited" class="bal-blurred" style="color:var(--accent)">$1,650.00</b></div>
-            <div class="dash-stat-cell"><span>Total Spent</span><b id="dashStatSpent" class="bal-blurred">$800.00</b></div>
+            <div class="dash-stat-cell"><span>Total Credited</span><b id="dashStatCredited" style="color:var(--accent)">$1,650.00</b></div>
+            <div class="dash-stat-cell"><span>Total Spent</span><b id="dashStatSpent">$800.00</b></div>
             <div class="dash-stat-cell"><span>Transactions</span><b id="dashStatCount">4</b></div>
           </div>
         </div>
@@ -2983,6 +3156,7 @@ footer{background:var(--surface-1);border-top:1px solid var(--border-subtle)}
             </div>
           </div>
         </div>
+        <div id="dashHeroCardHub" class="dash-hero-card-hub"></div>
         <div id="dashCardVaultGrid" style="display:flex;gap:1px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--border-subtle)"></div>
       </section>
 
@@ -3197,6 +3371,7 @@ footer{background:var(--surface-1);border-top:1px solid var(--border-subtle)}
           <div class="toggle-row"><span>🍎 Apple Pay</span><input type="checkbox" id="payApple" checked></div>
           <div class="toggle-row"><span>🪙 USDT</span><input type="checkbox" id="payUsdt" checked></div>
           <div class="toggle-row"><span>₿ Bitcoin</span><input type="checkbox" id="payBtc" checked></div>
+          <div class="toggle-row"><span>🔢 Show Full Card Number at Checkout</span><input type="checkbox" id="checkoutFullCardNumToggle"></div>
           <label>Card Branding Name / Logo Text (Top of Card)</label>
           <input type="text" id="cardBrandLabelInput" placeholder="e.g. LADLA PAY">
           <label>Default Cardholder Name (Hidden from Users)</label>
@@ -3310,8 +3485,12 @@ footer{background:var(--surface-1);border-top:1px solid var(--border-subtle)}
           <span style="font-size:7.5px;font-weight:700;letter-spacing:.12em;opacity:.8">PLATINUM</span>
         </div>
         <div style="display:flex;align-items:center;gap:6px;position:relative;z-index:2">
-          <div class="pos-card-chip"></div>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="opacity:.88"><path d="M8.5 14.5A4 4 0 0 1 8.5 9.5"></path><path d="M11.5 17A7.5 7.5 0 0 1 11.5 7"></path><path d="M14.5 19.5A11 11 0 0 1 14.5 4.5"></path></svg>
+          <svg style="width:26px;height:19px;flex-shrink:0;display:block;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,0.35))" viewBox="0 0 46 34" fill="none" aria-hidden="true">
+            <rect x="0.75" y="0.75" width="44.5" height="32.5" rx="6" fill="#d4b483" stroke="rgba(255,255,255,0.55)" stroke-width="1"></rect>
+            <path d="M15 1v32M31 1v32M1 11.5h14M1 22.5h14M31 11.5h14M31 22.5h14M15 17h16" stroke="rgba(68,48,18,0.48)" stroke-width="1.2"></path>
+            <rect x="17.5" y="9" width="11" height="16" rx="2.5" fill="none" stroke="rgba(68,48,18,0.45)" stroke-width="1.1"></rect>
+          </svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="opacity:.9"><path d="M6.5 14.5a3.5 3.5 0 0 1 0-5"></path><path d="M10 17a7 7 0 0 1 0-10"></path><path d="M13.5 19.5a10.5 10.5 0 0 1 0-15"></path><path d="M17 21.5a14 14 0 0 1 0-19"></path></svg>
         </div>
         <div class="real-card-emboss" style="font-size:11.5px;letter-spacing:.1em;position:relative;z-index:2;white-space:nowrap" id="p3CardNumMini">4242 4242 4242 4242</div>
         <div style="display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:2;gap:6px">
@@ -3746,10 +3925,12 @@ function savePaymentSettings(){
   const pApple=document.getElementById('payApple').checked?'1':'0';
   const pUsdt=document.getElementById('payUsdt').checked?'1':'0';
   const pBtc=document.getElementById('payBtc').checked?'1':'0';
+  const pFullNum=document.getElementById('checkoutFullCardNumToggle')?.checked?'1':'0';
   safeLSSet('deal_payCard',pCard);idbSet('deal_payCard',pCard);
   safeLSSet('deal_payApple',pApple);idbSet('deal_payApple',pApple);
   safeLSSet('deal_payUsdt',pUsdt);idbSet('deal_payUsdt',pUsdt);
   safeLSSet('deal_payBtc',pBtc);idbSet('deal_payBtc',pBtc);
+  safeLSSet('deal_checkout_full_num',pFullNum);idbSet('deal_checkout_full_num',pFullNum);
   defaultCardName=(document.getElementById('defaultCardNameInput')?.value||'').trim();
   cardBrandLabel=(document.getElementById('cardBrandLabelInput')?.value||'').trim();
   collectAdminCards();
@@ -3757,6 +3938,7 @@ function savePaymentSettings(){
   safeLSSet('deal_card_brand_label',cardBrandLabel);idbSet('deal_card_brand_label',cardBrandLabel);
   safeLSSet('deal_saved_cards',JSON.stringify(savedCards));idbSet('deal_saved_cards',savedCards);
   updatePay();renderAdminWalletUI();renderBalanceDashboard();
+  if(document.getElementById('page2')?.style.display==='block')renderSlateCarousel();
   alert('✅ Payment, Bank Branding & Cards Synced to Dashboard + Checkout!');
 }
 function saveFilterSettings(){const f=document.getElementById('filterInput').value.split(',').map(s=>s.trim()).filter(Boolean);if(f.length){filters=f;idbSet('deal_filters',filters);renderAll();}alert('✅ Filters Saved!');}
@@ -3775,7 +3957,7 @@ function removeGameBanner(i){collectGames();games[i].banners=[];idbSet('deal_gam
 function uploadPackPhoto(e,gi,pi){const f=e.target.files&&e.target.files[0];if(!f)return;compressImageFile(f,800,0.85,(d)=>{collectGames();games[gi].packs[pi].photo=d;idbSet('deal_games',games);const th=document.getElementById('pack-thumb-'+gi+'-'+pi);if(th)th.innerHTML=`<img src="${d}" style="object-fit:contain">`;else renderAll();});}
 function removePackPhoto(gi,pi){collectGames();games[gi].packs[pi].photo="";idbSet('deal_games',games);const th=document.getElementById('pack-thumb-'+gi+'-'+pi);if(th)th.innerHTML=`<span style="color:#aaa;font-size:11px">No Pack Photo</span>`;else renderAll();}
 function uploadAllPackPhotos(e,gi){const files=Array.from(e.target.files||[]).slice(0,8);if(!files.length)return;let done=0;files.forEach((f,idx)=>{compressImageFile(f,800,0.85,(d)=>{collectGames();if(games[gi].packs[idx])games[gi].packs[idx].photo=d;done++;if(done===files.length){idbSet('deal_games',games);renderAll();}});});e.target.value='';}
-function updatePay(){let c=document.getElementById('payCard');if(c)c.checked=safeLSGet('deal_payCard','1')!=='0';let a=document.getElementById('payApple');if(a)a.checked=safeLSGet('deal_payApple','1')!=='0';let u=document.getElementById('payUsdt');if(u)u.checked=safeLSGet('deal_payUsdt','1')!=='0';let b=document.getElementById('payBtc');if(b)b.checked=safeLSGet('deal_payBtc','1')!=='0';let dcn=document.getElementById('defaultCardNameInput');if(dcn)dcn.value=defaultCardName||'';let cbl=document.getElementById('cardBrandLabelInput');if(cbl)cbl.value=cardBrandLabel||'';renderAdminCards();}
+function updatePay(){let c=document.getElementById('payCard');if(c)c.checked=safeLSGet('deal_payCard','1')!=='0';let a=document.getElementById('payApple');if(a)a.checked=safeLSGet('deal_payApple','1')!=='0';let u=document.getElementById('payUsdt');if(u)u.checked=safeLSGet('deal_payUsdt','1')!=='0';let b=document.getElementById('payBtc');if(b)b.checked=safeLSGet('deal_payBtc','1')!=='0';let fn=document.getElementById('checkoutFullCardNumToggle');if(fn)fn.checked=safeLSGet('deal_checkout_full_num','0')==='1';let dcn=document.getElementById('defaultCardNameInput');if(dcn)dcn.value=defaultCardName||'';let cbl=document.getElementById('cardBrandLabelInput');if(cbl)cbl.value=cardBrandLabel||'';renderAdminCards();}
 
 /* ================= RENDER FILTERS & CARDS ================= */
 let curGame=null,curPack=null,curPay="Apple Pay",verifiedUid=false,verifiedUser="",curOrderId="",_curCard="",_curBrand="Apple Pay";
@@ -4023,15 +4205,47 @@ function formatCardMask(num,brand){
   const end=digits.length>=4?digits.slice(-4):'4821';
   return `${start} •••• •••• ${end}`;
 }
+function realEmvChipSvg(w=40,h=30){return '';}
+function realNfcSvg(sz=19){
+  return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="opacity:.92;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.25))" aria-hidden="true">
+    <path d="M5.5 14.8a4.2 4.2 0 0 1 0-5.6"/>
+    <path d="M9.2 17.2a7.5 7.5 0 0 1 0-10.4"/>
+    <path d="M13 19.6a10.8 10.8 0 0 1 0-15.2"/>
+    <path d="M16.8 21.6a14 14 0 0 1 0-19.2"/>
+  </svg>`;
+}
+function iceFrostSvg(){
+  return `<svg class="card-frozen-svg" viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true">
+    <g stroke="rgba(255,255,255,0.78)" stroke-linecap="round" fill="none">
+      <path d="M0 0 L48 34 M0 18 L34 42 M18 0 L42 26 M26 18 L58 14 M16 26 L12 58" stroke-width="1.4"/>
+      <path d="M320 0 L268 38 M320 22 L284 44 M298 0 L274 28 M290 22 L256 16 M302 28 L308 62" stroke-width="1.4"/>
+      <path d="M0 200 L52 162 M0 180 L38 154 M22 200 L44 172 M30 176 L64 184 M14 172 L10 138" stroke-width="1.4"/>
+      <path d="M320 200 L266 160 M320 178 L284 152 M296 200 L274 170 M288 176 L252 184 M302 170 L308 136" stroke-width="1.4"/>
+      <path d="M110 0 L132 22 L124 38 M210 200 L188 176 L196 158" stroke-width="1"/>
+    </g>
+    <g fill="rgba(255,255,255,0.62)">
+      <circle cx="36" cy="24" r="1.6"/><circle cx="284" cy="28" r="1.8"/><circle cx="42" cy="176" r="1.6"/><circle cx="276" cy="172" r="1.8"/>
+      <circle cx="152" cy="18" r="1.2"/><circle cx="168" cy="184" r="1.2"/>
+    </g>
+  </svg>`;
+}
+function formatFullCardNum(num,brand){
+  const digits=(num||'').replace(/\D/g,'');
+  const fallback=brand==='MASTERCARD'?'5412751234569286':'4242424242429286';
+  const full=(digits.length>=16?digits.slice(0,16):(digits+fallback).slice(0,16));
+  return full.replace(/(\d{4})(?=\d)/g,'$1 ');
+}
 function realCardWavesSvg(){
   return `<svg class="real-card-waves" viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M-20,165 C55,95 140,210 215,120 C265,60 300,85 340,45" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
-    <path d="M-20,175 C60,108 145,218 220,130 C270,70 305,96 340,58" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="1.1"/>
-    <path d="M-20,185 C65,120 150,226 225,140 C275,82 310,108 340,72" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="1"/>
-    <path d="M-20,145 C50,80 135,192 210,102 C260,42 295,68 340,28" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="1"/>
-    <path d="M-20,125 C45,65 130,172 205,84 C255,26 290,52 340,14" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.9"/>
-    <path d="M-20,105 C40,52 125,152 200,68 C250,12 285,38 340,2" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="0.8"/>
-    <path d="M-20,200 C80,140 165,235 240,158 C288,108 318,132 340,105" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="0.9"/>
+    <path d="M-20,165 C55,95 140,210 215,120 C265,60 300,85 340,45" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="1.15"/>
+    <path d="M-20,175 C60,108 145,218 220,130 C270,70 305,96 340,58" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="1.05"/>
+    <path d="M-20,185 C65,120 150,226 225,140 C275,82 310,108 340,72" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="0.95"/>
+    <path d="M-20,145 C50,80 135,192 210,102 C260,42 295,68 340,28" fill="none" stroke="rgba(255,255,255,0.30)" stroke-width="0.95"/>
+    <path d="M-20,125 C45,65 130,172 205,84 C255,26 290,52 340,14" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="0.85"/>
+    <path d="M-20,105 C40,52 125,152 200,68 C250,12 285,38 340,2" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="0.75"/>
+    <path d="M-20,200 C80,140 165,235 240,158 C288,108 318,132 340,105" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.85"/>
+    <circle cx="272" cy="52" r="44" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    <circle cx="272" cy="52" r="28" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
   </svg>`;
 }
 function renderSlateCarousel(){
@@ -4039,29 +4253,34 @@ function renderSlateCarousel(){
   if(curCardIdx>=activeCards.length)curCardIdx=0;
   const car=document.getElementById('slateCarousel'),dots=document.getElementById('slateDots');
   if(!car)return;
+  const showFullCheckout=safeLSGet('deal_checkout_full_num','0')==='1';
   const defaultBrandTop=(cardBrandLabel||storeName||'LADLA').trim().toUpperCase().slice(0,14);
   car.innerHTML=activeCards.map((c,i)=>{
-    const tier=c.tier||'gold';
+    const tier=c.tier||'prism';
     const holder=(c.name||defaultCardName||'CARD HOLDER').trim().toUpperCase();
-    const numMask=formatCardMask(c.num,c.brand);
-    const exp=c.exp||'09/29';
     const brand=c.brand||'VISA';
+    const numMask=showFullCheckout?formatFullCardNum(c.num,brand):formatCardMask(c.num,brand);
+    const exp=c.exp||'09/29';
     const bankLabel=(c.bank||defaultBrandTop).trim().toUpperCase().slice(0,16);
+    const cardTypeLbl='CREDIT CARD';
     const photoStyle=c.photo?`background-image:linear-gradient(180deg,rgba(0,0,0,0.24),rgba(0,0,0,0.56)),url('${c.photo}');background-size:cover;background-position:center;color:#fff`:'';
     const logoHtml=brand==='MASTERCARD'?`<span class="real-mc-logo"><i></i><i></i></span>`:`<span class="real-visa-logo">VISA</span>`;
-    const statusOverlay=c.blocked?`<div class="card-blocked-overlay"><div class="card-blocked-pill">🚫 BLOCKED</div></div>`:c.frozen?`<div class="card-frozen-overlay"><div class="card-frozen-pill">❄️ FROZEN</div></div>`:'';
+    const statusOverlay=c.blocked?`<div class="card-blocked-overlay"><div class="card-blocked-pill">🚫 BLOCKED</div></div>`:c.frozen?`<div class="card-frozen-overlay">${iceFrostSvg()}<div class="card-frozen-pill">❄️ Frozen</div></div>`:'';
     return `<div class="slate-vcard tier-${tier}" data-idx="${i}" onclick="onSlateCardTap(${i})" style="${photoStyle}">
       ${realCardWavesSvg()}
       ${statusOverlay}
       <div class="svc-top">
-        <div style="font-size:13px;font-weight:900;letter-spacing:.08em;opacity:.96">${bankLabel}</div>
-        <div style="font-size:8.5px;font-weight:700;letter-spacing:.12em;opacity:.82">${tier.toUpperCase()}</div>
+        <div>
+          <div style="font-size:13px;font-weight:900;letter-spacing:.08em;opacity:.98">${bankLabel}</div>
+          <div style="font-size:7.5px;font-weight:800;letter-spacing:.14em;opacity:.82;margin-top:1px">${cardTypeLbl}</div>
+        </div>
+        <div style="font-size:8.5px;font-weight:800;letter-spacing:.12em;opacity:.85">${tier.toUpperCase()}</div>
       </div>
       <div class="svc-mid">
-        <div class="real-chip" style="width:36px;height:26px"></div>
-        <span class="svc-nfc" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8.5 14.5A4 4 0 0 1 8.5 9.5"/><path d="M11.5 17A7.5 7.5 0 0 1 11.5 7"/><path d="M14.5 19.5A11 11 0 0 1 14.5 4.5"/></svg></span>
+        ${realEmvChipSvg(38,28)}
+        <span class="svc-nfc">${realNfcSvg(18)}</span>
       </div>
-      <div class="svc-num-line real-card-emboss">${numMask}</div>
+      <div class="svc-num-line real-card-emboss" style="${showFullCheckout?'font-size:14.5px;letter-spacing:.11em':''}">${numMask}</div>
       <div class="svc-bot">
         <div style="font-size:11px;font-weight:800;letter-spacing:.06em;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${holder}</div>
         <div style="display:flex;align-items:flex-end;gap:12px">
@@ -4450,87 +4669,125 @@ function showFinalReceipt(){
   idbSet('deal_orders',orders);updateHeaderBalanceUI();renderOrders();renderBalanceDashboard();
 }
 function renderReceiptCanvas3x(data){
-  const scale=3,W=420,hasFail=data.status==='Failed',H=hasFail?660:585;
+  const scale=3,W=460,hasFail=data.status==='Failed',H=hasFail?760:690;
   const c=document.createElement('canvas');c.width=W*scale;c.height=H*scale;
   const ctx=c.getContext('2d');ctx.scale(scale,scale);
-  ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,W,H);
-  // Header Deal Store logo
-  ctx.fillStyle='#16A34A';ctx.beginPath();ctx.roundRect(24,22,30,30,8);ctx.fill();
-  ctx.fillStyle='#FFFFFF';ctx.font='bold 16px sans-serif';ctx.fillText('⚡',31,43);
-  ctx.fillStyle='#0F172A';ctx.font='bold 18px sans-serif';ctx.fillText('Deal Store',64,43);
-  // Status pill top right
+  // Outer soft background + crisp white receipt sheet
+  ctx.fillStyle='#F8FAFC';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#FFFFFF';
+  ctx.beginPath();ctx.roundRect(14,14,W-28,H-28,18);ctx.fill();
+  ctx.strokeStyle='#E2E8F0';ctx.lineWidth=1.2;ctx.stroke();
+
+  const brandTitle=(typeof storeName!=='undefined'&&storeName)?storeName:'Deal Store';
+  const stColor=data.status==='Success'?'#16A34A':data.status==='Pending'?'#D97706':'#DC2626';
   const pillBg=data.status==='Success'?'#DCFCE7':data.status==='Pending'?'#FEF3C7':'#FEE2E2';
   const pillFg=data.status==='Success'?'#15803D':data.status==='Pending'?'#B45309':'#B91C1C';
-  const pillTxt=data.status==='Success'?'Delivered ✓':data.status;
-  ctx.fillStyle=pillBg;ctx.beginPath();ctx.roundRect(W-126,24,102,26,13);ctx.fill();
-  ctx.fillStyle=pillFg;ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText(pillTxt,W-75,41);ctx.textAlign='left';
-  // Heading
-  ctx.fillStyle='#0F172A';ctx.font='bold 20px sans-serif';
+  const pillTxt=data.status==='Success'?'Delivered ✓':data.status==='Pending'?'Pending':'Failed';
+
+  // Top Store Header
+  ctx.fillStyle=stColor;ctx.beginPath();ctx.roundRect(32,32,32,32,9);ctx.fill();
+  ctx.fillStyle='#FFFFFF';ctx.font='bold 17px sans-serif';ctx.fillText('⚡',40,54);
+  ctx.fillStyle='#0F172A';ctx.font='bold 18px sans-serif';ctx.fillText(brandTitle,74,49);
+  ctx.fillStyle='#64748B';ctx.font='600 11px sans-serif';ctx.fillText('OFFICIAL DIGITAL RECEIPT',74,64);
+
+  // Status Badge top-right
+  ctx.font='bold 11.5px sans-serif';
+  const pW=Math.max(88,ctx.measureText(pillTxt).width+26);
+  ctx.fillStyle=pillBg;ctx.beginPath();ctx.roundRect(W-32-pW,34,pW,26,13);ctx.fill();
+  ctx.fillStyle=pillFg;ctx.textAlign='center';ctx.fillText(pillTxt,W-32-pW/2,51);ctx.textAlign='left';
+
+  // Hero Status + Total Amount
+  ctx.fillStyle='#0F172A';ctx.font='bold 19px sans-serif';
   const hTxt=data.status==='Success'?'Order Successful':data.status==='Pending'?'Order Pending':'Order Failed';
-  ctx.fillText(hTxt,24,84);
-  ctx.fillStyle='#64748B';ctx.font='12px sans-serif';ctx.fillText('Official Digital Receipt',24,103);
-  // Receipt Card Box
-  ctx.strokeStyle='#E2E8F0';ctx.lineWidth=1.2;ctx.beginPath();ctx.roundRect(20,120,W-40,396,14);ctx.stroke();
+  ctx.fillText(hTxt,32,106);
+  ctx.fillStyle='#475569';ctx.font='12.5px sans-serif';
+  const subTxt=data.status==='Success'?(data.emailMode?'Gift card code delivered to your email':'Instant top-up delivered to your account'):data.status==='Pending'?'Payment is being verified':'Payment could not be completed';
+  ctx.fillText(subTxt,32,126);
+
+  // Amount Highlight Box
+  ctx.fillStyle='#F8FAFC';ctx.beginPath();ctx.roundRect(32,142,W-64,54,12);ctx.fill();
+  ctx.strokeStyle='#E2E8F0';ctx.lineWidth=1;ctx.stroke();
+  ctx.fillStyle='#64748B';ctx.font='600 11.5px sans-serif';ctx.fillText('TOTAL PAID',46,164);
+  ctx.fillStyle='#0F172A';ctx.font='bold 22px sans-serif';ctx.textAlign='right';ctx.fillText(data.amtFormatted,W-46,177);
+  ctx.textAlign='left';
+  ctx.fillStyle=stColor;ctx.font='bold 11.5px sans-serif';ctx.fillText(data.packName,46,183);
+
+  // Dashed Receipt Divider with Side Notches
+  ctx.strokeStyle='#CBD5E1';ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(28,214);ctx.lineTo(W-28,214);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#F8FAFC';
+  ctx.beginPath();ctx.arc(14,214,9,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(W-14,214,9,0,Math.PI*2);ctx.fill();
+
+  // Complete Order Details Rows
   const rList=[
     ['Order ID',data.orderId],
-    ['Game',data.gameName],
+    ['Game / Product',data.gameName],
     ['Pack',data.packName],
     [data.emailMode?'Recipient':'Player Username',data.playerUser],
     [data.emailMode?'Delivery Email':'Player ID',data.targetId],
     ['Amount',data.amtFormatted],
-    ['Payment',data.payDisplayText],
+    ['Payment Method',data.payDisplayText],
     ['Date & Time',data.dateStr],
-    ['Status',pillTxt]
+    ['Order Status',pillTxt]
   ];
   rList.forEach((row,idx)=>{
-    const y=152+idx*42;
-    if(idx>0){ctx.strokeStyle='#F1F5F9';ctx.beginPath();ctx.moveTo(34,y-24);ctx.lineTo(W-34,y-24);ctx.stroke();}
-    ctx.fillStyle='#64748B';ctx.font='500 12.5px sans-serif';ctx.textAlign='left';ctx.fillText(row[0],36,y);
-    if(row[0]==='Payment'&&data.detectedBrand){
+    const y=246+idx*41;
+    if(idx>0){ctx.strokeStyle='#F1F5F9';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(32,y-25);ctx.lineTo(W-32,y-25);ctx.stroke();}
+    ctx.fillStyle='#64748B';ctx.font='600 12.5px sans-serif';ctx.textAlign='left';ctx.fillText(row[0],32,y);
+
+    if(row[0]==='Payment Method'&&data.detectedBrand){
+      ctx.font='bold 12.5px sans-serif';
+      const payTxt=String(row[1]);
+      const payW=ctx.measureText(payTxt).width;
       if(data.detectedBrand==='VISA'){
         ctx.fillStyle='#1A1F71';ctx.font='italic bold 13px sans-serif';ctx.textAlign='right';
-        ctx.fillText('VISA  '+row[1],W-36,y);
+        ctx.fillText('VISA',W-32-payW-8,y);
       }else{
-        ctx.fillStyle='#EB001B';ctx.beginPath();ctx.arc(W-176,y-4,6,0,Math.PI*2);ctx.fill();
-        ctx.fillStyle='#F79E1B';ctx.beginPath();ctx.arc(W-168,y-4,6,0,Math.PI*2);ctx.fill();
-        ctx.fillStyle='#0F172A';ctx.font='bold 12.5px sans-serif';ctx.textAlign='right';ctx.fillText(row[1],W-36,y);
+        ctx.fillStyle='#EB001B';ctx.beginPath();ctx.arc(W-32-payW-22,y-4,6,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#F79E1B';ctx.beginPath();ctx.arc(W-32-payW-14,y-4,6,0,Math.PI*2);ctx.fill();
       }
+      ctx.fillStyle='#0F172A';ctx.font='bold 12.5px sans-serif';ctx.textAlign='right';ctx.fillText(payTxt,W-32,y);
     }else if(row[0]==='Pack'){
-      ctx.fillStyle='#DCFCE7';ctx.beginPath();ctx.roundRect(W-136,y-15,100,22,11);ctx.fill();
-      ctx.fillStyle='#15803D';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText(row[1],W-86,y);
+      ctx.font='bold 12px sans-serif';
+      const pkTxt=String(row[1]).slice(0,26);
+      const pkW=Math.max(82,ctx.measureText(pkTxt).width+22);
+      ctx.fillStyle='#DCFCE7';ctx.beginPath();ctx.roundRect(W-32-pkW,y-15,pkW,22,11);ctx.fill();
+      ctx.fillStyle='#15803D';ctx.textAlign='center';ctx.fillText(pkTxt,W-32-pkW/2,y);
     }else{
-      ctx.fillStyle=row[0]==='Status'?pillFg:'#0F172A';ctx.font='bold 12.5px sans-serif';ctx.textAlign='right';
-      ctx.fillText(String(row[1]).slice(0,30),W-36,y);
+      ctx.fillStyle=row[0]==='Order Status'?pillFg:'#0F172A';
+      ctx.font='bold 12.5px sans-serif';ctx.textAlign='right';
+      ctx.fillText(String(row[1]).slice(0,32),W-32,y);
     }
   });
   ctx.textAlign='left';
+
+  let footerTop=612;
   if(hasFail){
-    ctx.fillStyle='#FEF2F2';ctx.beginPath();ctx.roundRect(20,530,W-40,70,10);ctx.fill();
-    ctx.strokeStyle='#FCA5A5';ctx.stroke();
-    ctx.fillStyle='#7F1D1D';ctx.font='bold 12px sans-serif';ctx.fillText('Failure Reason:',34,552);
-    ctx.fillStyle='#991B1B';ctx.font='11.5px sans-serif';ctx.fillText(String(data.reasonText||'').slice(0,56),34,572);
+    ctx.fillStyle='#FEF2F2';ctx.beginPath();ctx.roundRect(32,610,W-64,62,10);ctx.fill();
+    ctx.strokeStyle='#FCA5A5';ctx.lineWidth=1;ctx.stroke();
+    ctx.fillStyle='#7F1D1D';ctx.font='bold 12px sans-serif';ctx.fillText('Failure Reason:',44,632);
+    ctx.fillStyle='#991B1B';ctx.font='11.5px sans-serif';ctx.fillText(String(data.reasonText||'Payment could not be completed').slice(0,56),44,652);
+    footerTop=684;
   }
-  ctx.fillStyle='#94A3B8';ctx.font='11px sans-serif';ctx.textAlign='center';
-  ctx.fillText('Thank you for shopping with Deal Store',W/2,H-20);
+
+  // Subtle Receipt Barcode + Footer Note
+  const bx=110,bw=W-220;
+  for(let x=0;x<bw;x+=5){
+    const barW=(x%15===0)?2.5:1.2;
+    ctx.fillStyle='#CBD5E1';
+    ctx.fillRect(bx+x,footerTop,barW,22);
+  }
+  ctx.fillStyle='#64748B';ctx.font='600 10.5px sans-serif';ctx.textAlign='center';
+  ctx.fillText(`Thank you for shopping with ${brandTitle} • Verified Receipt`,W/2,H-28);
   return c.toDataURL('image/png');
 }
 async function downloadOrderReceiptPng(){
   if(!lastReceiptData)return;
   const filename=`DealStore-Receipt-${lastReceiptData.orderId}.png`;
   try{
-    const target=document.getElementById('dsResultCard');
-    if(window.html2canvas&&target){
-      const canvas=await window.html2canvas(target,{scale:3,backgroundColor:'#FFFFFF',useCORS:true,allowTaint:false,logging:false});
-      const url=canvas.toDataURL('image/png');
-      const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
-      showDsToast('Receipt saved');
-      return;
-    }
-  }catch(e){}
-  try{
     const url=renderReceiptCanvas3x(lastReceiptData);
     const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
-    showDsToast('Receipt saved');
+    showDsToast('Official receipt saved');
   }catch(e){
     showDsToast('Could not save receipt');
   }
@@ -4644,13 +4901,16 @@ function renderBalanceDashboard(){
   const elUid=document.getElementById('dashProfUid');if(elUid)elUid.textContent=userProfile.uid||'5308075875';
   const elSt=document.getElementById('dashProfStatus');if(elSt)elSt.textContent=userProfile.status||'● VERIFIED';
   const elBal=document.getElementById('dashAvailBalance');
-  if(elBal)elBal.textContent='$'+Number(walletBalance).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const fmtBal='$'+Number(walletBalance).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  if(elBal){elBal.dataset.realBal=fmtBal;elBal.textContent=fmtBal;}
 
   const allTxs=getUnifiedTxs();
   const credited=allTxs.filter(t=>t.type==='Credit').reduce((s,t)=>s+Number(t.amount||0),0);
   const spent=allTxs.filter(t=>t.type!=='Credit').reduce((s,t)=>s+Number(t.amount||0),0);
-  const elSc=document.getElementById('dashStatCredited');if(elSc)elSc.textContent='$'+credited.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-  const elSs=document.getElementById('dashStatSpent');if(elSs)elSs.textContent='$'+spent.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const fmtCr='$'+credited.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const fmtSp='$'+spent.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const elSc=document.getElementById('dashStatCredited');if(elSc){elSc.dataset.realBal=fmtCr;elSc.textContent=fmtCr;}
+  const elSs=document.getElementById('dashStatSpent');if(elSs){elSs.dataset.realBal=fmtSp;elSs.textContent=fmtSp;}
   const elSn=document.getElementById('dashStatCount');if(elSn)elSn.textContent=allTxs.length;
 
   // Render Swipeable 10-Card Vault synced 1:1 with Store Checkout
@@ -4664,34 +4924,188 @@ function renderBalanceDashboard(){
     const bankTxt=prefCard.bank?prefCard.bank.toUpperCase()+' • ':'';
     activeBadge.textContent=`CHECKOUT CARD: ${bankTxt}${prefCard.brand||'VISA'} •••• ${formatCardMask(prefCard.num,prefCard.brand).slice(-4)}`;
   }
+  // Render Featured 3D Stacked Physical Card Deck + Controls
+  const heroHub=document.getElementById('dashHeroCardHub');
+  if(heroHub&&prefCard){
+    const hcTier=prefCard.tier||'prism';
+    const hcBrand=prefCard.brand||'VISA';
+    const hcLast4=formatCardMask(prefCard.num,hcBrand).slice(-4);
+    const hcFull=formatFullCardNum(prefCard.num,hcBrand);
+    const hcHolder=(prefCard.name||defaultCardName||userProfile.name||'ABDULLAH YUSUF').trim();
+    const hcPin=prefCard.pin||'4829';
+    const hcCvv=prefCard.cvv||'842';
+    const hcLimit=Number(prefCard.limit||3000);
+    const hcSpent=Math.min(hcLimit,Number(prefCard.spent!=null?prefCard.spent:Math.min(spent,hcLimit*0.6)));
+    const hcLeft=Math.max(0,hcLimit-hcSpent);
+    const hcPct=hcLimit>0?Math.min(100,Math.round((hcSpent/hcLimit)*100)):0;
+    const HERO_THEMES=[
+      {id:'prism',name:'Prism',sw:'linear-gradient(135deg,#312e81,#f472b6)'},
+      {id:'aurora',name:'Aurora',sw:'linear-gradient(135deg,#312e81,#ec4899)'},
+      {id:'ocean',name:'Ocean',sw:'linear-gradient(135deg,#0369a1,#22d3ee)'},
+      {id:'blaze',name:'Blaze',sw:'linear-gradient(135deg,#9a3412,#fbbf24)'},
+      {id:'emerald',name:'Emerald',sw:'linear-gradient(135deg,#065f46,#34d399)'},
+      {id:'obsidian',name:'Obsidian',sw:'linear-gradient(135deg,#09090b,#52525b)'}
+    ];
+    const totalN=savedCards.length;
+    const stackHtml=savedCards.map((c,i)=>{
+      const offset=(i-preferredCheckoutCardGlobalIdx+totalN)%totalN;
+      const isActive=offset===0;
+      let tr='',op=1,zi=totalN-offset,flt='none';
+      if(isActive){tr='translate3d(0,0,0) scale(1)';op=1;zi=totalN+5;}
+      else if(offset===1){tr='translate3d(0,-16px,-40px) scale(0.95)';op=0.88;flt='brightness(0.84)';}
+      else if(offset===2){tr='translate3d(0,-30px,-80px) scale(0.9)';op=0.68;flt='brightness(0.7)';}
+      else{tr='translate3d(0,-42px,-110px) scale(0.85)';op=0;zi=0;}
+      const cTier=c.tier||'prism';
+      const cBrand=c.brand||'VISA';
+      const cBank=(c.bank||cardBrandLabel||storeName||'LADLA').trim().toUpperCase().slice(0,16);
+      const cHolder=(c.name||defaultCardName||userProfile.name||'ABDULLAH YUSUF').trim();
+      const cLast4=formatCardMask(c.num,cBrand).slice(-4);
+      const cFull=formatFullCardNum(c.num,cBrand);
+      const cExp=c.exp||'08/32';
+      const cCvv=c.cvv||'842';
+      const cLogo=cBrand==='MASTERCARD'?`<span class="real-mc-logo"><i></i><i></i></span>`:`<span class="real-visa-logo">VISA</span>`;
+      const cTypeLbl='CREDIT CARD';
+      const cStatus=c.blocked?`<div class="card-blocked-overlay"><div class="card-blocked-pill">🚫 BLOCKED</div></div>`:c.frozen?`<div class="card-frozen-overlay">${iceFrostSvg()}<div class="card-frozen-pill">❄️ Frozen</div></div>`:'';
+      const cPhoto=c.photo?`background-image:linear-gradient(180deg,rgba(8,9,11,0.28),rgba(8,9,11,0.68)),url('${c.photo}');background-size:cover;background-position:center;color:#fff`:'';
+      return `<div class="hero-stack-card ${isActive?'is-active':''} ${isActive&&heroCardFlipped?'is-flipped':''}" style="transform:${tr};opacity:${op};z-index:${zi};filter:${flt}" onclick="onHeroStackClick(${i})">
+        <div class="hero-flip-inner">
+          <div class="hero-card-face tier-${cTier}" style="${cPhoto}">
+            ${realCardWavesSvg()}
+            ${cStatus}
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2">
+              <div>
+                <div style="font-size:13.5px;font-weight:900;letter-spacing:.08em;opacity:.98">${cBank}</div>
+                <div style="font-size:7.5px;font-weight:800;letter-spacing:.14em;opacity:.82;margin-top:2px">${cTypeLbl}</div>
+              </div>
+              <span style="font-size:9px;font-weight:800;letter-spacing:.12em;opacity:.88">${cTier.toUpperCase()}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;position:relative;z-index:2">
+              ${realEmvChipSvg(44,32)}
+              ${realNfcSvg(21)}
+            </div>
+            <div class="real-card-emboss" style="font-size:15.5px;letter-spacing:.14em;position:relative;z-index:2">•••• •••• •••• ${cLast4}</div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:2">
+              <div>
+                <div class="hero-sig-name">${cHolder}</div>
+                <div style="font-size:10px;font-family:'JetBrains Mono',monospace;opacity:.82;margin-top:2px">EXP ${cExp}</div>
+              </div>
+              ${cLogo}
+            </div>
+          </div>
+          <div class="hero-card-face hero-card-back tier-${cTier}">
+            ${realCardWavesSvg()}
+            <div class="card-mag-stripe"></div>
+            <div class="card-sig-row">
+              <div class="card-sig-strip">${cHolder}</div>
+              <div class="card-cvv-box">${cCvv}</div>
+            </div>
+            <div style="padding:16px 20px 16px;margin-top:auto;position:relative;z-index:2">
+              <div class="real-card-emboss" style="font-size:15px;letter-spacing:.13em;margin-bottom:10px">${cFull}</div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-end">
+                <div>
+                  <div style="font-size:7.5px;opacity:.78;letter-spacing:.08em">VALID THRU</div>
+                  <div class="mono" style="font-size:12px;font-weight:700">${cExp}</div>
+                </div>
+                ${cLogo}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    const dotsHtml=savedCards.map((_,i)=>`<button type="button" class="hero-dot ${i===preferredCheckoutCardGlobalIdx?'active':''}" aria-label="Select card ${i+1}" onclick="selectDashboardCard(${i})"></button>`).join('');
+    heroHub.innerHTML=`
+      <div class="dash-hero-stage" id="heroCardStage">
+        <div class="hero-card-stack" id="heroCardStack">${stackHtml}</div>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:2px">
+          <button type="button" class="hero-nav-arrow" onclick="cycleHeroStack(-1)" aria-label="Previous card">‹</button>
+          <div class="hero-dots-row">${dotsHtml}</div>
+          <button type="button" class="hero-nav-arrow" onclick="cycleHeroStack(1)" aria-label="Next card">›</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;justify-content:center">
+          <button type="button" class="hero-copy-pill" style="padding:9px 12px" aria-label="Copy card number" title="Copy card number" onclick="copyHeroCardNumber('${hcFull.replace(/\s+/g,'')}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="hero-copy-pill" style="padding:9px 12px" aria-label="${heroCardFlipped?'Show Front':'Flip Card'}" title="${heroCardFlipped?'Show Front':'Flip Card'}" onclick="flipHeroCard()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></button>
+        </div>
+        ${prefCard.frozen?`<div style="font-size:12px;color:#BAE6FD;font-weight:600">❄️ Frozen. Payments are paused</div>`:''}
+      </div>
+      <div class="dash-hero-controls">
+        <div class="hero-act-grid">
+          <button type="button" class="hero-act-btn" onclick="switchMainView('store')">
+            <div class="hero-act-circle">💳</div>
+            <span>Pay</span>
+          </button>
+          <button type="button" class="hero-act-btn ${prefCard.frozen?'active':''}" onclick="toggleCardFreeze(${preferredCheckoutCardGlobalIdx})">
+            <div class="hero-act-circle">❄️</div>
+            <span>${prefCard.frozen?'Unfreeze':'Freeze'}</span>
+          </button>
+          <button type="button" class="hero-act-btn ${heroDetailsOpen?'active':''}" onclick="toggleHeroDetails()">
+            <div class="hero-act-circle">🪪</div>
+            <span>Details</span>
+          </button>
+          <button type="button" class="hero-act-btn" onmousedown="showPinToast('${hcPin}')" ontouchstart="showPinToast('${hcPin}')" onclick="showPinToast('${hcPin}')">
+            <div class="hero-act-circle">🔢</div>
+            <span>Hold for PIN</span>
+          </button>
+        </div>
+        <div class="hero-details-drawer ${heroDetailsOpen?'open':''}" id="heroDetailsDrawer">
+          <div class="hero-detail-row"><span>Card Network</span><b>${hcBrand} CREDIT</b></div>
+          <div class="hero-detail-row"><span>Tokenized Card ID</span><b>tok_live_${hcLast4}_v2</b></div>
+          <div class="hero-detail-row"><span>Cardholder</span><b>${hcHolder.toUpperCase()}</b></div>
+          <div class="hero-detail-row"><span>Status</span><b>${prefCard.frozen?'❄️ FROZEN • PAUSED':'● ACTIVE • NFC READY'}</b></div>
+          <div class="hero-detail-row"><span>Security CVV</span><b>${heroCardFlipped?hcCvv:'••• (Flip Card)'}</b></div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px">Card Finish &amp; Gradient</div>
+          <div class="hero-design-grid">
+            ${HERO_THEMES.map(t=>`<button type="button" class="hero-swatch-btn ${hcTier===t.id?'active':''}" onclick="setHeroCardTier(${preferredCheckoutCardGlobalIdx},'${t.id}')"><div class="hero-swatch-circle" style="background:${t.sw}"></div><span>${t.name}</span></button>`).join('')}
+          </div>
+        </div>
+        <div class="limit-box">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13px">
+            <span><b style="font-size:16px">$${hcSpent.toLocaleString()}</b> <span id="heroLimitOfTxt" style="color:var(--text-muted)">of $${hcLimit.toLocaleString()}</span></span>
+            <span id="heroLimitLeftTxt" style="color:${hcLeft>0?'#047857':'#B91C1C'};font-weight:700">$${hcLeft.toLocaleString()} left</span>
+          </div>
+          <div class="limit-bar-track"><div class="limit-bar-fill" id="heroLimitBarFill" style="width:${hcPct}%"></div></div>
+          <div style="font-size:11.5px;font-weight:700;color:var(--text);margin-bottom:6px">Credit Card Spending Limit</div>
+          <div class="limit-edit-row">
+            <input type="range" id="heroLimitRange" min="500" max="25000" step="100" value="${hcLimit}" oninput="previewHeroCardLimit(this.value,${hcSpent})" onchange="saveHeroCardLimit(${preferredCheckoutCardGlobalIdx})">
+            <b class="mono" id="heroLimitVal" style="font-size:12px;min-width:64px;text-align:right">$${hcLimit.toLocaleString()}</b>
+            <button type="button" class="btn-small" style="background:#6366f1;color:#fff;border:0;padding:6px 12px" onclick="saveHeroCardLimit(${preferredCheckoutCardGlobalIdx})">Set Limit</button>
+          </div>
+        </div>
+      </div>`;
+    bindHeroSwipe();
+  }
+
   if(cardGrid){
     const defaultBrandTop=(cardBrandLabel||storeName||'LADLA').trim().toUpperCase().slice(0,14);
     cardGrid.innerHTML=savedCards.map((c,i)=>{
-      const tier=c.tier||'gold';
+      const tier=c.tier||'prism';
       const brand=c.brand||'VISA';
       const bankLabel=(c.bank||defaultBrandTop).trim().toUpperCase().slice(0,18);
+      const cardTypeLbl='CREDIT CARD';
       const holder=(c.name||defaultCardName||userProfile.name||'CARD HOLDER').trim().toUpperCase();
       const mask=formatCardMask(c.num,brand);
       const exp=c.exp||'09/29';
       const isActive=i===preferredCheckoutCardGlobalIdx;
       const photoBg=c.photo?`background-image:linear-gradient(180deg,rgba(8,9,11,0.34),rgba(8,9,11,0.72)),url('${c.photo}');background-size:cover;background-position:center;color:#fff`:'';
       const logoHtml=brand==='MASTERCARD'?`<span class="real-mc-logo"><i></i><i></i></span>`:`<span class="real-visa-logo">VISA</span>`;
-      const statusOverlay=c.blocked?`<div class="card-blocked-overlay"><div class="card-blocked-pill">🚫 BLOCKED</div></div>`:c.frozen?`<div class="card-frozen-overlay"><div class="card-frozen-pill">❄️ FROZEN</div></div>`:'';
+      const statusOverlay=c.blocked?`<div class="card-blocked-overlay"><div class="card-blocked-pill">🚫 BLOCKED</div></div>`:c.frozen?`<div class="card-frozen-overlay">${iceFrostSvg()}<div class="card-frozen-pill">❄️ Frozen</div></div>`:'';
       const statusPill=c.blocked?'BLOCKED':c.frozen?'FROZEN':isActive?'ACTIVE':'TAP TO USE';
       return `<div class="dash-card-slot">
         <div class="dash-vcard tier-${tier}" onclick="selectDashboardCard(${i})" style="${isActive?'outline:2px solid var(--accent);outline-offset:-2px;':''}${photoBg}">
           ${realCardWavesSvg()}
           ${statusOverlay}
-          <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2">
             <div>
-              <div style="font-size:13px;font-weight:900;letter-spacing:.08em;opacity:.96">${bankLabel}</div>
-              <div class="mono" style="font-size:8px;font-weight:700;letter-spacing:.12em;opacity:.78">${tier.toUpperCase()}</div>
+              <div style="font-size:13px;font-weight:900;letter-spacing:.08em;opacity:.98">${bankLabel}</div>
+              <div style="font-size:7.5px;font-weight:800;letter-spacing:.14em;opacity:.82;margin-top:2px">${cardTypeLbl}</div>
             </div>
             <span class="mono" style="font-size:9.5px;padding:3px 7px;border-radius:2px;background:${isActive?'var(--accent)':'rgba(0,0,0,0.48)'};color:${isActive?'var(--btn-text)':'#fff'};font-weight:700">${statusPill}</span>
           </div>
           <div style="display:flex;align-items:center;gap:10px;position:relative;z-index:2">
-            <div class="real-chip"></div>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="opacity:.88"><path d="M8.5 14.5A4 4 0 0 1 8.5 9.5"/><path d="M11.5 17A7.5 7.5 0 0 1 11.5 7"/><path d="M14.5 19.5A11 11 0 0 1 14.5 4.5"/></svg>
+            ${realEmvChipSvg(40,30)}
+            ${realNfcSvg(18)}
           </div>
           <div class="real-card-emboss" style="font-size:16px;letter-spacing:.13em;position:relative;z-index:2">${mask}</div>
           <div style="display:flex;justify-content:space-between;align-items:flex-end;font-size:10.5px;position:relative;z-index:2">
@@ -4738,14 +5152,84 @@ function renderBalanceDashboard(){
       </div>`;
     }).join('')||`<div style="padding:36px;text-align:center;color:var(--text-muted);font-size:13px">No matching transactions found.</div>`;
   }
+  applyBalanceVisibility();
 }
 
+let heroCardFlipped=false,heroDetailsOpen=false,heroSwipeStartX=null;
+function flipHeroCard(){
+  heroCardFlipped=!heroCardFlipped;
+  const el=document.querySelector('#heroCardStack .hero-stack-card.is-active');
+  if(el)el.classList.toggle('is-flipped',heroCardFlipped);
+  renderBalanceDashboard();
+}
+function onHeroStackClick(i){
+  if(i!==preferredCheckoutCardGlobalIdx){selectDashboardCard(i);}
+  else{flipHeroCard();}
+}
+function cycleHeroStack(dir){
+  if(!savedCards.length)return;
+  preferredCheckoutCardGlobalIdx=(preferredCheckoutCardGlobalIdx+dir+savedCards.length)%savedCards.length;
+  heroCardFlipped=false;
+  idbSet('deal_pref_card_idx',preferredCheckoutCardGlobalIdx);
+  renderBalanceDashboard();
+}
+function toggleHeroDetails(){
+  heroDetailsOpen=!heroDetailsOpen;
+  renderBalanceDashboard();
+}
+function bindHeroSwipe(){
+  const st=document.getElementById('heroCardStack');
+  if(!st||st.dataset.bound)return;
+  st.dataset.bound='1';
+  st.addEventListener('pointerdown',e=>{heroSwipeStartX=e.clientX;});
+  st.addEventListener('pointerup',e=>{
+    if(heroSwipeStartX===null)return;
+    const dx=e.clientX-heroSwipeStartX;
+    heroSwipeStartX=null;
+    if(Math.abs(dx)>42)cycleHeroStack(dx<0?1:-1);
+  });
+}
+function copyHeroCardNumber(num){
+  try{navigator.clipboard.writeText(num);}catch(e){}
+  showDsToast('Card number copied');
+}
+function showPinToast(pin){
+  showDsToast('Card PIN: '+pin);
+}
+function previewHeroCardLimit(val,spent){
+  const lim=Number(val)||3000;
+  const sp=Number(spent)||0;
+  const left=Math.max(0,lim-sp);
+  const pct=lim>0?Math.min(100,Math.round((Math.min(sp,lim)/lim)*100)):0;
+  const v=document.getElementById('heroLimitVal');if(v)v.textContent='$'+lim.toLocaleString();
+  const o=document.getElementById('heroLimitOfTxt');if(o)o.textContent='of $'+lim.toLocaleString();
+  const l=document.getElementById('heroLimitLeftTxt');if(l){l.textContent='$'+left.toLocaleString()+' left';l.style.color=left>0?'#047857':'#B91C1C';}
+  const b=document.getElementById('heroLimitBarFill');if(b)b.style.width=pct+'%';
+}
+function saveHeroCardLimit(idx){
+  const rng=document.getElementById('heroLimitRange');
+  if(!savedCards[idx]||!rng)return;
+  savedCards[idx].limit=Number(rng.value)||3000;
+  safeLSSet('deal_saved_cards',JSON.stringify(savedCards));
+  idbSet('deal_saved_cards',savedCards);
+  renderBalanceDashboard();
+  showDsToast('Card limit updated to $'+savedCards[idx].limit.toLocaleString());
+}
+function setHeroCardTier(idx,tier){
+  if(!savedCards[idx])return;
+  savedCards[idx].tier=tier;
+  safeLSSet('deal_saved_cards',JSON.stringify(savedCards));
+  idbSet('deal_saved_cards',savedCards);
+  renderBalanceDashboard();
+  if(document.getElementById('page2')?.style.display==='block')renderSlateCarousel();
+}
 function scrollDashCards(dir){
   const g=document.getElementById('dashCardVaultGrid');
   if(g)g.scrollBy({left:dir*310,behavior:'smooth'});
 }
 function selectDashboardCard(idx){
   preferredCheckoutCardGlobalIdx=idx;
+  heroCardFlipped=false;
   idbSet('deal_pref_card_idx',idx);
   renderBalanceDashboard();
 }
@@ -4766,19 +5250,23 @@ function toggleCardBlock(idx){
   if(document.getElementById('page2')?.style.display==='block')renderSlateCarousel();
 }
 let balanceHidden=safeLSGet('deal_balance_hidden','1')!=='0';
+const bankEyeSvg=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+const bankEyeOffSvg=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+function maskBankVal(el,dots){
+  if(!el)return;
+  if(!el.dataset.realBal)el.dataset.realBal=el.textContent.trim();
+  el.classList.toggle('bal-masked',balanceHidden);
+  el.textContent=balanceHidden?dots:el.dataset.realBal;
+}
 function applyBalanceVisibility(){
-  const balEl=document.getElementById('dashAvailBalance');
-  const crEl=document.getElementById('dashStatCredited');
-  const spEl=document.getElementById('dashStatSpent');
-  const hdrEl=document.getElementById('headerBalText');
+  maskBankVal(document.getElementById('dashAvailBalance'),'$••••••');
+  maskBankVal(document.getElementById('dashStatCredited'),'$••••');
+  maskBankVal(document.getElementById('dashStatSpent'),'$••••');
+  maskBankVal(document.getElementById('headerBalText'),'$••••');
   const btn=document.getElementById('dashBalEyeBtn');
   const hdrEye=document.getElementById('headerEyeIcon');
-  if(balEl)balEl.classList.toggle('bal-blurred',balanceHidden);
-  if(crEl)crEl.classList.toggle('bal-blurred',balanceHidden);
-  if(spEl)spEl.classList.toggle('bal-blurred',balanceHidden);
-  if(hdrEl)hdrEl.classList.toggle('bal-blurred-sm',balanceHidden);
-  if(btn)btn.innerHTML=balanceHidden?'👁 SHOW':'🙈 HIDE';
-  if(hdrEye)hdrEye.textContent=balanceHidden?'👁':'🙈';
+  if(btn)btn.innerHTML=balanceHidden?`${bankEyeSvg} Show`:`${bankEyeOffSvg} Hide`;
+  if(hdrEye)hdrEye.innerHTML=balanceHidden?bankEyeOffSvg:bankEyeSvg;
 }
 function toggleBalanceVisibility(){
   balanceHidden=!balanceHidden;
@@ -4804,9 +5292,14 @@ function exportDashTxCsv(){
 
 function updateHeaderBalanceUI(){
   const hb=document.getElementById('headerBalText');
-  if(hb)hb.textContent='$'+Number(walletBalance).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  if(hb){
+    const fmt='$'+Number(walletBalance).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    hb.dataset.realBal=fmt;
+    hb.textContent=fmt;
+  }
   const sb=document.getElementById('sideBalCount');
   if(sb)sb.textContent='$'+Math.round(walletBalance).toLocaleString('en-US');
+  applyBalanceVisibility();
 }
 
 function renderAdminWalletUI(){
