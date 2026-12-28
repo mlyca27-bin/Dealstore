@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#08090B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
- <link rel="manifest" href="./manifest.json">
+<link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3327,6 +3327,8 @@ function addGame(){let name=document.getElementById('newName').value.trim();if(!
 function deleteGame(i){if(!confirm('Delete '+games[i].name+'?'))return;games.splice(i,1);idbSet('deal_games',games);renderAll();}
 function uploadGameIcon(e,i){const f=e.target.files[0];if(!f)return;compressImageFile(f,500,0.8,(d)=>{collectGames();games[i].iconPhoto=d;idbSet('deal_games',games);renderAll();});}
 function removeGameIcon(i){collectGames();games[i].iconPhoto="";idbSet('deal_games',games);renderAll();}
+function uploadGameBanner(e,i){const files=Array.from(e.target.files||[]);if(!files.length)return;let done=0;const list=[];files.forEach(f=>{compressImageFile(f,1200,0.85,(d)=>{list.push(d);done++;if(done===files.length){collectGames();games[i].banners=list;idbSet('deal_games',games);renderAll();alert('✅ Top Banner Saved for '+games[i].name);}});});e.target.value='';}
+function removeGameBanner(i){collectGames();games[i].banners=[];idbSet('deal_games',games);renderAll();}
 function uploadPackPhoto(e,gi,pi){const f=e.target.files&&e.target.files[0];if(!f)return;compressImageFile(f,800,0.85,(d)=>{collectGames();games[gi].packs[pi].photo=d;idbSet('deal_games',games);const th=document.getElementById('pack-thumb-'+gi+'-'+pi);if(th)th.innerHTML=`<img src="${d}" style="object-fit:contain">`;else renderAll();});}
 function removePackPhoto(gi,pi){collectGames();games[gi].packs[pi].photo="";idbSet('deal_games',games);const th=document.getElementById('pack-thumb-'+gi+'-'+pi);if(th)th.innerHTML=`<span style="color:#aaa;font-size:11px">No Pack Photo</span>`;else renderAll();}
 function uploadAllPackPhotos(e,gi){const files=Array.from(e.target.files||[]).slice(0,8);if(!files.length)return;let done=0;files.forEach((f,idx)=>{compressImageFile(f,800,0.85,(d)=>{collectGames();if(games[gi].packs[idx])games[gi].packs[idx].photo=d;done++;if(done===files.length){idbSet('deal_games',games);renderAll();}});});e.target.value='';}
@@ -3418,7 +3420,7 @@ function renderAll(){
   renderOrders();renderThemeGrid();renderLayoutGrid();updateDefaultUI();renderBannerPhotosList();
   const qs=document.getElementById('quickGameSelect');
   if(qs)qs.innerHTML=`<option value="">Jump to a game...</option>`+games.map((g,i)=>`<option value="${i}">${i+1}. ${g.name}</option>`).join('');
-  document.getElementById('gamesEditor').innerHTML=games.map((g,i)=>`<div class="game-edit" id="game-edit-${i}"><div style="display:flex;justify-content:space-between;align-items:center"><b>Box ${i+1} - ${g.name}</b><button class="btn-red" onclick="deleteGame(${i})">🗑️ Delete</button></div><div class="preview" style="height:80px">${(g.iconPhoto||g.photo)?`<img src="${g.iconPhoto||g.photo}">`:`<span style="color:#fff;font-size:12px">No Icon Photo</span>`}</div><div style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="file" accept="image/*" style="margin:0;flex:1" onchange="uploadGameIcon(event,${i})"><button class="btn-small" onclick="removeGameIcon(${i})">🗑️ Clear</button></div><input type="text" value="${g.name}" data-name="${i}"><div class="row2"><input type="text" value="${g.cat}" data-cat="${i}"><input type="text" value="${g.price}" data-price="${i}"></div><div class="row2"><input type="text" value="${g.badge}" data-badge="${i}"><input type="text" value="${g.icon}" data-icon="${i}"></div><input type="text" value="${g.userLabel}" data-userlabel="${i}"><div class="row2"><input type="text" value="${g.fixedUser}" data-fixeduser="${i}"><input type="text" value="${g.fixedUid}" data-fixeduid="${i}"></div><div class="pack-edit" style="border-style:dashed"><b style="font-size:12px">📷 Upload All 8 Pack Photos at Once</b><input type="file" accept="image/*" multiple style="margin-top:6px" onchange="uploadAllPackPhotos(event,${i})"></div>${g.packs.map((p,pi)=>`<div class="pack-edit"><div style="display:flex;justify-content:space-between;align-items:center"><b>📦 Pack ${pi+1} (${p.name})</b><button class="btn-small" onclick="removePackPhoto(${i},${pi})">🗑️ Remove Photo</button></div><div class="p-thumb" id="pack-thumb-${i}-${pi}">${p.photo?`<img src="${p.photo}" style="object-fit:contain">`:`<span style="color:#aaa;font-size:11px">No Pack Photo</span>`}</div><input type="file" accept="image/*" onchange="uploadPackPhoto(event,${i},${pi})"><div class="row2"><input type="text" value="${p.name}" data-packname="${i}-${pi}"><input type="text" value="${p.price}" data-packprice="${i}-${pi}"></div></div>`).join('')}<button onclick="saveGame(${i})" class="btn-save">✅ SAVE THIS GAME</button></div>`).join('');
+  document.getElementById('gamesEditor').innerHTML=games.map((g,i)=>`<div class="game-edit" id="game-edit-${i}"><div style="display:flex;justify-content:space-between;align-items:center"><b>Box ${i+1} - ${g.name}</b><button class="btn-red" onclick="deleteGame(${i})">🗑️ Delete</button></div><div class="preview" style="height:80px">${(g.iconPhoto||g.photo)?`<img src="${g.iconPhoto||g.photo}">`:`<span style="color:#fff;font-size:12px">No Icon Photo</span>`}</div><div style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="file" accept="image/*" style="margin:0;flex:1" onchange="uploadGameIcon(event,${i})"><button class="btn-small" onclick="removeGameIcon(${i})">🗑️ Clear</button></div><div class="pack-edit" style="border-style:dashed"><b style="font-size:12px">🖼️ Top Banner Photo (Shows at Top of Game Pack Page)</b><div class="p-thumb" style="height:90px">${(g.banners&&g.banners.length)?`<img src="${g.banners[0]}" style="object-fit:cover">`:`<span style="color:#aaa;font-size:11px">No Custom Top Banner (uses game/store banner)</span>`}</div><div style="display:flex;gap:8px;align-items:center"><input type="file" accept="image/*" multiple style="margin:0;flex:1" onchange="uploadGameBanner(event,${i})"><button class="btn-small" onclick="removeGameBanner(${i})">🗑️ Clear</button></div></div><input type="text" value="${g.name}" data-name="${i}"><div class="row2"><input type="text" value="${g.cat}" data-cat="${i}"><input type="text" value="${g.price}" data-price="${i}"></div><div class="row2"><input type="text" value="${g.badge}" data-badge="${i}"><input type="text" value="${g.icon}" data-icon="${i}"></div><input type="text" value="${g.userLabel}" data-userlabel="${i}"><div class="row2"><input type="text" value="${g.fixedUser}" data-fixeduser="${i}"><input type="text" value="${g.fixedUid}" data-fixeduid="${i}"></div><div class="pack-edit" style="border-style:dashed"><b style="font-size:12px">📷 Upload All 8 Pack Photos at Once</b><input type="file" accept="image/*" multiple style="margin-top:6px" onchange="uploadAllPackPhotos(event,${i})"></div>${g.packs.map((p,pi)=>`<div class="pack-edit"><div style="display:flex;justify-content:space-between;align-items:center"><b>📦 Pack ${pi+1} (${p.name})</b><button class="btn-small" onclick="removePackPhoto(${i},${pi})">🗑️ Remove Photo</button></div><div class="p-thumb" id="pack-thumb-${i}-${pi}">${p.photo?`<img src="${p.photo}" style="object-fit:contain">`:`<span style="color:#aaa;font-size:11px">No Pack Photo</span>`}</div><input type="file" accept="image/*" onchange="uploadPackPhoto(event,${i},${pi})"><div class="row2"><input type="text" value="${p.name}" data-packname="${i}-${pi}"><input type="text" value="${p.price}" data-packprice="${i}-${pi}"></div></div>`).join('')}<button onclick="saveGame(${i})" class="btn-save">✅ SAVE THIS GAME</button></div>`).join('');
 }
 
 function renderOrders(){
@@ -3455,8 +3457,24 @@ function openGame(idx){
   curGame=games[idx];verifiedUid=false;verifiedUser="";verifiedTargetId="";curPack=curGame.packs[0];
   if(gameBannerTimer)clearInterval(gameBannerTimer);
   document.getElementById('p1Title').textContent=curGame.name;
-  let bannerEl=document.getElementById('p1Banner'),banners=(curGame.banners&&curGame.banners.length)?curGame.banners:(curGame.photo?[curGame.photo]:[]);
-  bannerEl.innerHTML=(banners.length?`<img id="gameBannerImg" src="${banners[0]}">`:'')+`<div class="db-overlay"></div><div class="db-text"><h1>${curGame.name.toUpperCase()}</h1><p>FAST &amp; SECURE ${isEmailDelivery(curGame)?'EMAIL DELIVERY':'TOP-UP'} 🔥</p></div>`;
+  let bannerEl=document.getElementById('p1Banner');
+  let banners=(curGame.banners&&curGame.banners.length)?curGame.banners.slice():[];
+  if(!banners.length && curGame.photo) banners=[curGame.photo];
+  if(!banners.length && curGame.iconPhoto) banners=[curGame.iconPhoto];
+  if(!banners.length && Array.isArray(mainBannerPhotos) && mainBannerPhotos.length) banners=mainBannerPhotos.slice();
+  if(!banners.length){
+    const firstPackPhoto = (curGame.packs||[]).find(p=>p.photo)?.photo;
+    if(firstPackPhoto) banners=[firstPackPhoto];
+  }
+  let bannerIdx=0;
+  bannerEl.innerHTML=(banners.length?`<img id="gameBannerImg" src="${banners[0]}" alt="${curGame.name} banner">`:'')+`<div class="db-overlay"></div><div class="db-text"><h1>${curGame.name.toUpperCase()}</h1><p>FAST &amp; SECURE ${isEmailDelivery(curGame)?'EMAIL DELIVERY':'TOP-UP'} 🔥</p></div>`;
+  if(banners.length>1){
+    gameBannerTimer=setInterval(()=>{
+      bannerIdx=(bannerIdx+1)%banners.length;
+      const img=document.getElementById('gameBannerImg');
+      if(img)img.src=banners[bannerIdx];
+    },4000);
+  }
   document.getElementById('packsTitle').textContent=`${curGame.icon} SELECT PACK`;
   document.getElementById('packGrid').innerHTML=curGame.packs.slice(0,8).map((p,pi)=>p.photo?`<div class="pack has-photo ${pi===0?'sel':''}" onclick="selectPack(${pi})"><img src="${p.photo}"><span class="pk-check">✓</span></div>`:`<div class="pack no-photo ${pi===0?'sel':''}" onclick="selectPack(${pi})"><span class="pk-check">✓</span><span style="font-size:30px">${curGame.icon}</span><b style="font-size:12px">${p.name}</b></div>`).join('');
   const emailMode=isEmailDelivery(curGame);
@@ -4157,7 +4175,7 @@ async function initStore(){
     gsap.from('.hero-editorial,.hero-matrix,.quad-strip',{y:12,opacity:0,duration:0.45,stagger:0.06,ease:'power2.out',clearProps:'transform,opacity'});
   }
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('sw.js').catch(()=>{});
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
   }
 }
 window.addEventListener('DOMContentLoaded',initStore);
