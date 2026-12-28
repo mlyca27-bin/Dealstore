@@ -2724,6 +2724,117 @@ footer{background:var(--surface-1);border-top:1px solid var(--border-subtle)}
   .search-kbd{display:none}
 }
 </style>
+<style data-stitch-original-href="51920a0e2c22b0a1===responsive.css">/* Responsive Layout Overrides — Ladla Game Store
+   Mobile (<=480px) | Tablet (481px–1024px) | Desktop (>=1025px) */
+
+/* Base Chrome Desktop-Mode & Viewport Safety */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* =========================================================
+   MOBILE (up to 480px) — Preserve existing mobile layout
+   ========================================================= */
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+
+/* =========================================================
+   TABLET (481px to 1024px) — Centered 900px, 3-col grid
+   ========================================================= */
+@media (min-width: 481px) and (max-width: 1024px) {
+  .arch-container,
+  #dashboardView {
+    max-width: 900px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+
+  .card,
+  .game-card,
+  button,
+  .hero-cta-primary,
+  .hero-cta-ghost {
+    font-size: 14px;
+  }
+
+  .dash-hero-card-hub {
+    max-width: 860px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* =========================================================
+   DESKTOP / PC (1025px and up) — Full-width header,
+   1200px centered store, 4-5 col grid, centered Card/Balance
+   ========================================================= */
+@media (min-width: 1025px) {
+  body {
+    font-size: 15px;
+  }
+
+  header.top-header {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 32px !important;
+  }
+
+  .horiz-nav {
+    display: flex !important;
+  }
+
+  .mobile-menu-btn,
+  .mobile-bottom-nav,
+  #mobileBottomNav {
+    display: none !important;
+  }
+
+  .arch-container,
+  #dashboardView {
+    max-width: 1200px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+
+  .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+  }
+
+  .dash-cards-section,
+  .dash-hero-card-hub {
+    max-width: 1060px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .dash-hero-card-hub {
+    grid-template-columns: 1.05fr 0.95fr !important;
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .work-giant-title {
+    font-size: 32px !important;
+  }
+}
+</style>
 </head>
 <body class="concept-1 theme-light">
 
