@@ -2724,7 +2724,7 @@ footer{background:var(--surface-1);border-top:1px solid var(--border-subtle)}
   .search-kbd{display:none}
 }
 </style>
-<style data-stitch-original-href="51920a0e2c22b0a1===responsive.css">/* Responsive Layout Overrides — Ladla Game Store
+<style data-stitch-original-href="f2ddb97fd6b2097f===responsive.css">/* Responsive Layout Overrides — Ladla Game Store
    Mobile (<=480px) | Tablet (481px–1024px) | Desktop (>=1025px) */
 
 /* Base Chrome Desktop-Mode & Viewport Safety */
@@ -2774,6 +2774,44 @@ html, body {
     max-width: 860px;
     margin-left: auto;
     margin-right: auto;
+  }
+
+  /* Product Detail Page (#page1) — Tablet */
+  #page1 .pageBox {
+    max-width: 900px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 0 18px 36px !important;
+  }
+
+  #page1 .pack-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  #page1 .pack.no-photo {
+    min-height: 136px !important;
+    padding: 18px 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+  }
+
+  #page1 .pack.no-photo > span:not(.pk-check) {
+    font-size: 34px !important;
+    line-height: 1.1 !important;
+  }
+
+  #page1 .pack.no-photo b {
+    font-size: 13.5px !important;
+    line-height: 1.35 !important;
+  }
+
+  #page1 .search-player {
+    max-width: 640px;
   }
 }
 
@@ -2832,6 +2870,82 @@ html, body {
 
   .work-giant-title {
     font-size: 32px !important;
+  }
+
+  /* Product Detail Page (#page1) — Desktop / PC */
+  #page1 .pageBox {
+    max-width: 1200px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 0 24px 42px !important;
+  }
+
+  #page1 .detail-banner {
+    height: 240px !important;
+    border-radius: 12px;
+    margin-top: 12px;
+  }
+
+  #page1 .search-player {
+    max-width: 680px;
+    padding: 18px 0 0 !important;
+  }
+
+  #page1 .search-row {
+    gap: 10px !important;
+  }
+
+  #page1 .search-row input {
+    padding: 12px 14px !important;
+    font-size: 15px !important;
+  }
+
+  #page1 .search-row button {
+    padding: 12px 24px !important;
+    font-size: 14px !important;
+  }
+
+  #page1 .packs-wrap {
+    padding: 20px 0 0 !important;
+  }
+
+  #page1 .pack-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+
+  #page1 .pack.has-photo {
+    aspect-ratio: 1 / 1;
+    max-height: 240px;
+    width: 100%;
+  }
+
+  #page1 .pack.no-photo {
+    min-height: 148px !important;
+    padding: 20px 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+  }
+
+  #page1 .pack.no-photo > span:not(.pk-check) {
+    font-size: 36px !important;
+    line-height: 1.1 !important;
+  }
+
+  #page1 .pack.no-photo b {
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+  }
+
+  #page1 #verifiedCard,
+  #page1 #afterVerify {
+    max-width: 680px;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
   }
 }
 </style>
