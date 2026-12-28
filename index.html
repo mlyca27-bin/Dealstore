@@ -14,7 +14,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<style data-stitch-css-vh="702970338a5e787d===
+<style data-stitch-css-vh="3bafe8aec1496e65===
 :root{
   --bg-base:#FFFFFF;
   --surface-1:#F8FAFC;
@@ -699,13 +699,35 @@ button:active{transform:scale(.98)}
 .packs-wrap h2{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .packs-wrap h2:before{content:&#39;&#39;;width:3px;height:16px;background:var(--accent);display:block}
 .pack-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.pack{border-radius:4px;border:1px solid var(--border-subtle);background:var(--surface-1);cursor:pointer;overflow:hidden;position:relative;transition:border-color .15s}
-.pack.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.pack{border-radius:8px;border:1.5px solid var(--border-subtle);background:var(--surface-1);cursor:pointer;overflow:hidden;position:relative;transition:all .18s ease}
+.pack.sel{
+  border:2px solid var(--accent);
+  box-shadow:0 0 0 2px rgba(var(--accent-rgb),0.28), 0 0 22px rgba(var(--accent-rgb),0.48), inset 0 0 14px rgba(var(--accent-rgb),0.14);
+  transform:translateY(-2px);
+}
+.pack.sel::after{
+  content:&#39;&#39;;position:absolute;inset:0;pointer-events:none;border-radius:6px;
+  box-shadow:inset 0 0 18px rgba(var(--accent-rgb),0.22);
+}
 .pack.has-photo{padding:4px;aspect-ratio:1 / 1;display:flex;align-items:center;justify-content:center;background:var(--input-bg)}
 .pack.has-photo img{width:100%;height:100%;object-fit:contain;display:block}
 .pack.no-photo{padding:16px 12px;text-align:center;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
-.pack .pk-check{position:absolute;top:8px;right:8px;background:var(--accent);color:var(--bg-base);width:22px;height:22px;border-radius:2px;display:none;align-items:center;justify-content:center;font-size:12px;font-weight:800;z-index:3}
+.pack .pk-check{position:absolute;top:8px;right:8px;background:var(--accent);color:#FFFFFF;width:24px;height:24px;border-radius:999px;display:none;align-items:center;justify-content:center;font-size:12px;font-weight:800;z-index:3;box-shadow:0 0 10px rgba(var(--accent-rgb),0.7)}
 .pack.sel .pk-check{display:flex}
+.top-continue-bar{
+  position:sticky;top:56px;z-index:9;margin:10px 16px 0;padding:11px 14px;border-radius:10px;
+  background:var(--surface-1);border:1.5px solid var(--accent);
+  box-shadow:0 6px 20px rgba(var(--accent-rgb),0.18);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.top-continue-bar .tcb-info{display:flex;flex-direction:column;gap:2px}
+.top-continue-bar .tcb-info b{font-size:13.5px;color:var(--text)}
+.top-continue-bar .tcb-info span{font-size:11.5px;color:var(--accent);font-weight:700}
+.top-continue-bar .tcb-btn{
+  background:var(--accent);color:#FFFFFF;border:0;padding:10px 16px;border-radius:8px;
+  font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;width:auto;
+  box-shadow:0 0 14px rgba(var(--accent-rgb),0.45);
+}
 .trust-box{background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:4px;padding:14px;margin:14px 0;font-size:12px;line-height:1.9;color:var(--text-muted)}
 
 .co-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--surface-1);border-bottom:1px solid var(--border-subtle);position:sticky;top:0;z-index:20}
@@ -1748,13 +1770,35 @@ button:active{transform:scale(.98)}
 .packs-wrap h2{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .packs-wrap h2:before{content:'';width:3px;height:16px;background:var(--accent);display:block}
 .pack-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.pack{border-radius:4px;border:1px solid var(--border-subtle);background:var(--surface-1);cursor:pointer;overflow:hidden;position:relative;transition:border-color .15s}
-.pack.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.pack{border-radius:8px;border:1.5px solid var(--border-subtle);background:var(--surface-1);cursor:pointer;overflow:hidden;position:relative;transition:all .18s ease}
+.pack.sel{
+  border:2px solid var(--accent);
+  box-shadow:0 0 0 2px rgba(var(--accent-rgb),0.28), 0 0 22px rgba(var(--accent-rgb),0.48), inset 0 0 14px rgba(var(--accent-rgb),0.14);
+  transform:translateY(-2px);
+}
+.pack.sel::after{
+  content:'';position:absolute;inset:0;pointer-events:none;border-radius:6px;
+  box-shadow:inset 0 0 18px rgba(var(--accent-rgb),0.22);
+}
 .pack.has-photo{padding:4px;aspect-ratio:1 / 1;display:flex;align-items:center;justify-content:center;background:var(--input-bg)}
 .pack.has-photo img{width:100%;height:100%;object-fit:contain;display:block}
 .pack.no-photo{padding:16px 12px;text-align:center;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
-.pack .pk-check{position:absolute;top:8px;right:8px;background:var(--accent);color:var(--bg-base);width:22px;height:22px;border-radius:2px;display:none;align-items:center;justify-content:center;font-size:12px;font-weight:800;z-index:3}
+.pack .pk-check{position:absolute;top:8px;right:8px;background:var(--accent);color:#FFFFFF;width:24px;height:24px;border-radius:999px;display:none;align-items:center;justify-content:center;font-size:12px;font-weight:800;z-index:3;box-shadow:0 0 10px rgba(var(--accent-rgb),0.7)}
 .pack.sel .pk-check{display:flex}
+.top-continue-bar{
+  position:sticky;top:56px;z-index:9;margin:10px 16px 0;padding:11px 14px;border-radius:10px;
+  background:var(--surface-1);border:1.5px solid var(--accent);
+  box-shadow:0 6px 20px rgba(var(--accent-rgb),0.18);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.top-continue-bar .tcb-info{display:flex;flex-direction:column;gap:2px}
+.top-continue-bar .tcb-info b{font-size:13.5px;color:var(--text)}
+.top-continue-bar .tcb-info span{font-size:11.5px;color:var(--accent);font-weight:700}
+.top-continue-bar .tcb-btn{
+  background:var(--accent);color:#FFFFFF;border:0;padding:10px 16px;border-radius:8px;
+  font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;width:auto;
+  box-shadow:0 0 14px rgba(var(--accent-rgb),0.45);
+}
 .trust-box{background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:4px;padding:14px;margin:14px 0;font-size:12px;line-height:1.9;color:var(--text-muted)}
 
 .co-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--surface-1);border-bottom:1px solid var(--border-subtle);position:sticky;top:0;z-index:20}
@@ -2841,6 +2885,13 @@ footer{background:var(--surface-1);border-top:1px solid var(--border-subtle)}
     <p id="usernameLabel" style="color:var(--text-muted);font-size:12px;margin-top:6px">Player ID</p>
   </div>
   <div id="verifiedCard" style="display:none;padding:0 16px"></div>
+  <div id="topContinueBar" class="top-continue-bar" style="display:none">
+    <div class="tcb-info">
+      <b id="tcbPackName">Selected Pack</b>
+      <span id="tcbPackPrice">$0.00</span>
+    </div>
+    <button type="button" class="tcb-btn" onclick="goToPayment()">Continue to Checkout →</button>
+  </div>
   <div class="packs-wrap"><h2 id="packsTitle">💎 SELECT PACK</h2><div class="pack-grid" id="packGrid"></div></div>
   <div id="afterVerify" style="display:none;padding:0 16px">
     <div class="trust-box">
@@ -3493,7 +3544,19 @@ function openGame(idx){
   inp.value='';
   document.getElementById('usernameError').style.display='none';document.getElementById('usernameOk').style.display='none';
   document.getElementById('verifiedCard').style.display='none';document.getElementById('afterVerify').style.display='none';
+  document.getElementById('topContinueBar').style.display='none';
   document.getElementById('page1').style.display='block';window.scrollTo(0,0);
+}
+function updateTopContinueBar(){
+  const bar=document.getElementById('topContinueBar');
+  if(!bar)return;
+  if(verifiedUid && curPack){
+    document.getElementById('tcbPackName').textContent=`${curGame?curGame.name+' • ':''}${curPack.name}`;
+    document.getElementById('tcbPackPrice').textContent=curPack.price||'';
+    bar.style.display='flex';
+  }else{
+    bar.style.display='none';
+  }
 }
 function verifyUid(){
   const v=document.getElementById('usernameInput').value.trim();
@@ -3506,10 +3569,12 @@ function verifyUid(){
       document.getElementById('verifiedCard').style.display='block';
       document.getElementById('verifiedCard').innerHTML=`<div class="verify-card"><div class="v-left"><b>📧 ${v}</b><p class="mono">Delivery Email Confirmed</p></div><button class="v-arrow" onclick="logoutAccount()">⇄</button></div>`;
       document.getElementById('afterVerify').style.display='block';
+      updateTopContinueBar();
     }else{
       errEl.textContent='❌ Please enter a valid email address!';
       errEl.style.display='block';document.getElementById('usernameOk').style.display='none';
       document.getElementById('verifiedCard').style.display='none';document.getElementById('afterVerify').style.display='none';
+      updateTopContinueBar();
     }
     return;
   }
@@ -3520,14 +3585,16 @@ function verifyUid(){
     document.getElementById('verifiedCard').style.display='block';
     document.getElementById('verifiedCard').innerHTML=`<div class="verify-card"><div class="v-left"><b>≡ ${curGame.fixedUser} ≡</b><p class="mono">Player ID: ${curGame.fixedUid}</p></div><button class="v-arrow" onclick="logoutAccount()">⇄</button></div>`;
     document.getElementById('afterVerify').style.display='block';
+    updateTopContinueBar();
   }else{
     errEl.textContent='❌ Wrong ID!';
     errEl.style.display='block';document.getElementById('usernameOk').style.display='none';
     document.getElementById('verifiedCard').style.display='none';document.getElementById('afterVerify').style.display='none';
+    updateTopContinueBar();
   }
 }
-function logoutAccount(){verifiedUid=false;verifiedUser="";verifiedTargetId="";document.getElementById('verifiedCard').style.display='none';document.getElementById('afterVerify').style.display='none';document.getElementById('usernameOk').style.display='none';document.getElementById('usernameInput').value='';}
-function selectPack(pi){curPack=curGame.packs[pi];document.querySelectorAll('#packGrid .pack').forEach((el,i)=>el.classList.toggle('sel',i===pi));}
+function logoutAccount(){verifiedUid=false;verifiedUser="";verifiedTargetId="";document.getElementById('verifiedCard').style.display='none';document.getElementById('afterVerify').style.display='none';document.getElementById('usernameOk').style.display='none';document.getElementById('usernameInput').value='';updateTopContinueBar();}
+function selectPack(pi){curPack=curGame.packs[pi];document.querySelectorAll('#packGrid .pack').forEach((el,i)=>el.classList.toggle('sel',i===pi));updateTopContinueBar();}
 function closeFlow(){['page1','page2','page3','page4'].forEach(id=>document.getElementById(id).style.display='none');if(gameBannerTimer)clearInterval(gameBannerTimer);}
 function backToPage1(){document.getElementById('page2').style.display='none';document.getElementById('page4').style.display='none';document.getElementById('page1').style.display='block';}
 
