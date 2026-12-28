@@ -14,7 +14,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<style data-stitch-css-vh="3bafe8aec1496e65===
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<style data-stitch-css-vh="428546038eca3f21===
 :root{
   --bg-base:#FFFFFF;
   --surface-1:#F8FAFC;
@@ -709,8 +710,8 @@ button:active{transform:scale(.98)}
   content:&#39;&#39;;position:absolute;inset:0;pointer-events:none;border-radius:6px;
   box-shadow:inset 0 0 18px rgba(var(--accent-rgb),0.22);
 }
-.pack.has-photo{padding:4px;aspect-ratio:1 / 1;display:flex;align-items:center;justify-content:center;background:var(--input-bg)}
-.pack.has-photo img{width:100%;height:100%;object-fit:contain;display:block}
+.pack.has-photo{padding:0;aspect-ratio:1 / 1;display:block;background:var(--input-bg);overflow:hidden}
+.pack.has-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .pack.no-photo{padding:16px 12px;text-align:center;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .pack .pk-check{position:absolute;top:8px;right:8px;background:var(--accent);color:#FFFFFF;width:24px;height:24px;border-radius:999px;display:none;align-items:center;justify-content:center;font-size:12px;font-weight:800;z-index:3;box-shadow:0 0 10px rgba(var(--accent-rgb),0.7)}
 .pack.sel .pk-check{display:flex}
@@ -793,9 +794,9 @@ button:active{transform:scale(.98)}
   border:1px solid rgba(255,255,255,0.28);cursor:pointer;transition:transform .2s,box-shadow .2s;
 }
 .dash-vcard:hover{transform:translateY(-2px)}
-.dash-vcard.tier-platinum{background:linear-gradient(135deg,#1e293b 0%,#475569 38%,#94a3b8 72%,#0f172a 100%);color:#F8FAFC}
-.dash-vcard.tier-silver{background:linear-gradient(135deg,#cbd5e1 0%,#f8fafc 38%,#e2e8f0 70%,#94a3b8 100%);color:#0F172A}
-.dash-vcard.tier-gold{background:linear-gradient(135deg,#78350f 0%,#d97706 38%,#f59e0b 68%,#451a03 100%);color:#FFFBEB}
+.dash-vcard.tier-platinum{background:linear-gradient(125deg,#0f2a7a 0%,#1d4ed8 42%,#6366f1 72%,#c7d2fe 100%);color:#F8FAFC}
+.dash-vcard.tier-silver{background:linear-gradient(125deg,#1e293b 0%,#475569 44%,#94a3b8 78%,#e2e8f0 100%);color:#F8FAFC}
+.dash-vcard.tier-gold{background:linear-gradient(125deg,#6b2f06 0%,#b45309 42%,#d97706 72%,#fde68a 100%);color:#FFFBEB}
 .dash-card-actions{display:flex;gap:6px;width:320px}
 .dash-card-act-btn{
   flex:1;padding:7px 8px;font-family:&#39;JetBrains Mono&#39;,monospace;font-size:10.5px;font-weight:700;
@@ -808,26 +809,30 @@ button:active{transform:scale(.98)}
 .slate-tier-head{margin-bottom:8px}
 .slate-tier-title{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--text);line-height:1.15}
 .slate-tier-sub{font-size:11.5px;color:var(--text-muted);margin-top:3px}
-.slate-carousel{position:relative;height:326px;display:flex;align-items:center;justify-content:center;perspective:1100px;cursor:grab;margin:4px 0 10px}
+.slate-carousel{position:relative;height:218px;display:flex;align-items:center;justify-content:center;perspective:1100px;cursor:grab;margin:6px 0 10px}
 .slate-carousel:active{cursor:grabbing}
-.slate-vcard{position:absolute;width:214px;height:316px;border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .45s ease,filter .45s ease,box-shadow .45s ease;will-change:transform;overflow:hidden;border:1px solid rgba(255,255,255,.38);text-align:left}
-.slate-vcard::before{content:&#39;&#39;;position:absolute;inset:0;background:repeating-linear-gradient(108deg,rgba(255,255,255,.05) 0 1.5px,transparent 1.5px 4px);pointer-events:none}
-.slate-vcard::after{content:&#39;&#39;;position:absolute;inset:-40% -20%;background:linear-gradient(125deg,transparent 35%,rgba(255,255,255,.24) 49%,transparent 62%);pointer-events:none}
-.slate-vcard.tier-platinum{background:linear-gradient(145deg,#1e293b 0%,#475569 38%,#94a3b8 72%,#0f172a 100%);color:#f8fafc}
-.slate-vcard.tier-silver{background:linear-gradient(145deg,#cbd5e1 0%,#f8fafc 32%,#e2e8f0 58%,#ffffff 82%,#94a3b8 100%);color:#0f172a}
-.slate-vcard.tier-gold{background:linear-gradient(145deg,#78350f 0%,#d97706 38%,#f59e0b 68%,#451a03 100%);color:#fffbeb}
-.slate-vcard[data-pos=&#34;center&#34;]{transform:translateX(0) translateZ(0) scale(1) rotateY(0deg);z-index:4;opacity:1;filter:brightness(1);box-shadow:0 24px 48px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.65);cursor:pointer}
-.slate-vcard[data-pos=&#34;left&#34;]{transform:translateX(-154px) translateZ(-90px) scale(.84) rotateY(18deg);z-index:3;opacity:.72;filter:brightness(.76);box-shadow:0 14px 28px rgba(0,0,0,.45);cursor:pointer}
-.slate-vcard[data-pos=&#34;right&#34;]{transform:translateX(154px) translateZ(-90px) scale(.84) rotateY(-18deg);z-index:3;opacity:.72;filter:brightness(.76);box-shadow:0 14px 28px rgba(0,0,0,.45);cursor:pointer}
-.slate-vcard[data-pos=&#34;hidden-left&#34;]{transform:translateX(-240px) translateZ(-180px) scale(.68) rotateY(24deg);z-index:1;opacity:0;pointer-events:none}
-.slate-vcard[data-pos=&#34;hidden-right&#34;]{transform:translateX(240px) translateZ(-180px) scale(.68) rotateY(-24deg);z-index:1;opacity:0;pointer-events:none}
-.svc-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
-.svc-nfc{opacity:.78;display:inline-flex;align-items:center}
-.svc-mid{flex:1;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 0;position:relative;z-index:1}
-.svc-holder-vert{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.88;max-height:164px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.svc-exp{font-family:&#39;JetBrains Mono&#39;,monospace;font-size:10.5px;font-weight:700;opacity:.78;letter-spacing:.06em}
-.svc-bot{display:flex;align-items:flex-end;justify-content:space-between;position:relative;z-index:1;gap:6px}
-.svc-num-line{font-family:&#39;JetBrains Mono&#39;,monospace;font-size:11px;font-weight:700;letter-spacing:.7px;opacity:.9;white-space:nowrap}
+.slate-vcard{position:absolute;width:304px;height:190px;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .45s ease,filter .45s ease,box-shadow .45s ease;will-change:transform;overflow:hidden;border:1px solid rgba(255,255,255,.35);text-align:left}
+.slate-vcard::before{content:&#39;&#39;;position:absolute;inset:0;background:radial-gradient(circle at 88% 18%,rgba(255,255,255,0.34),transparent 54%);pointer-events:none;z-index:1}
+.slate-vcard::after{content:&#39;&#39;;position:absolute;inset:-45% -20%;background:linear-gradient(125deg,transparent 35%,rgba(255,255,255,.20) 49%,transparent 62%);pointer-events:none;z-index:1}
+.slate-vcard.tier-platinum{background:linear-gradient(125deg,#0f2a7a 0%,#1d4ed8 42%,#6366f1 72%,#c7d2fe 100%);color:#f8fafc}
+.slate-vcard.tier-silver{background:linear-gradient(125deg,#1e293b 0%,#475569 44%,#94a3b8 78%,#e2e8f0 100%);color:#f8fafc}
+.slate-vcard.tier-gold{background:linear-gradient(125deg,#6b2f06 0%,#b45309 42%,#d97706 72%,#fde68a 100%);color:#fffbeb}
+.slate-vcard[data-pos=&#34;center&#34;]{transform:translateX(0) translateZ(0) scale(1) rotateY(0deg);z-index:4;opacity:1;filter:brightness(1);box-shadow:0 22px 44px rgba(15,23,42,.38),inset 0 1px 0 rgba(255,255,255,.55);cursor:pointer}
+.slate-vcard[data-pos=&#34;left&#34;]{transform:translateX(-168px) translateZ(-90px) scale(.82) rotateY(16deg);z-index:3;opacity:.65;filter:brightness(.78);box-shadow:0 14px 28px rgba(0,0,0,.35);cursor:pointer}
+.slate-vcard[data-pos=&#34;right&#34;]{transform:translateX(168px) translateZ(-90px) scale(.82) rotateY(-16deg);z-index:3;opacity:.65;filter:brightness(.78);box-shadow:0 14px 28px rgba(0,0,0,.35);cursor:pointer}
+.slate-vcard[data-pos=&#34;hidden-left&#34;]{transform:translateX(-250px) translateZ(-180px) scale(.66) rotateY(22deg);z-index:1;opacity:0;pointer-events:none}
+.slate-vcard[data-pos=&#34;hidden-right&#34;]{transform:translateX(250px) translateZ(-180px) scale(.66) rotateY(-22deg);z-index:1;opacity:0;pointer-events:none}
+.real-card-waves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.34}
+.real-card-emboss{
+  font-family:&#39;JetBrains Mono&#39;,monospace;font-weight:700;letter-spacing:.12em;
+  text-shadow:0 1.5px 2px rgba(0,0,0,0.55),0 -0.7px 0 rgba(255,255,255,0.42);
+}
+.svc-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.svc-nfc{opacity:.9;display:inline-flex;align-items:center}
+.svc-mid{display:flex;align-items:center;gap:10px;position:relative;z-index:2}
+.svc-exp{font-family:&#39;JetBrains Mono&#39;,monospace;font-size:11px;font-weight:700;opacity:.92;letter-spacing:.06em;text-shadow:0 1px 2px rgba(0,0,0,0.4)}
+.svc-bot{display:flex;align-items:flex-end;justify-content:space-between;position:relative;z-index:2;gap:8px}
+.svc-num-line{font-family:&#39;JetBrains Mono&#39;,monospace;font-size:15.5px;font-weight:700;letter-spacing:.12em;white-space:nowrap;position:relative;z-index:2;text-shadow:0 1.5px 2px rgba(0,0,0,0.55),0 -0.7px 0 rgba(255,255,255,0.42)}
 .svc-brand{font-weight:900;font-size:15px;letter-spacing:.04em;font-style:italic;line-height:1;flex-shrink:0}
 .slate-dots{display:flex;justify-content:center;gap:6px;margin:2px 0 10px}
 .slate-dot{width:7px;height:7px;border-radius:99px;background:rgba(128,128,128,.35);transition:all .25s;cursor:pointer}
@@ -876,10 +881,15 @@ button:active{transform:scale(.98)}
 .pos-screen{height:58px;border-radius:8px;background:#0a0d14;border:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#C2CCFF;font-family:&#39;JetBrains Mono&#39;,monospace;font-size:11px;font-weight:700;gap:3px}
 .pos-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
 .pos-keypad i{height:12px;border-radius:3px;background:rgba(255,255,255,0.12);display:block}
-.pos-tap-card{position:absolute;width:132px;height:82px;border-radius:10px;padding:10px;box-shadow:0 18px 34px rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.4);transform:translate(-34px,-46px) rotate(-14deg);animation:cardTapPos 1.6s cubic-bezier(.25,.9,.3,1) forwards;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
-.pos-tap-card.tier-platinum{background:linear-gradient(135deg,#1e293b,#475569);color:#f8fafc}
-.pos-tap-card.tier-silver{background:linear-gradient(135deg,#cbd5e1,#f8fafc);color:#0f172a}
-.pos-tap-card.tier-gold{background:linear-gradient(135deg,#b45309,#f59e0b);color:#fffbeb}
+.pos-tap-card{position:absolute;width:196px;height:124px;border-radius:13px;padding:12px 14px;box-shadow:0 20px 38px rgba(0,0,0,0.48),inset 0 1px 0 rgba(255,255,255,0.55);border:1px solid rgba(255,255,255,0.42);transform:translate(-34px,-46px) rotate(-14deg);animation:cardTapPos 1.6s cubic-bezier(.25,.9,.3,1) forwards;display:flex;flex-direction:column;justify-content:space-between;text-align:left;overflow:hidden;background-size:cover;background-position:center}
+.pos-tap-card::before{content:&#39;&#39;;position:absolute;inset:0;background:radial-gradient(circle at 88% 18%,rgba(255,255,255,0.3),transparent 54%);pointer-events:none;z-index:1}
+.pos-tap-card::after{content:&#39;&#39;;position:absolute;inset:-45% -20%;background:linear-gradient(125deg,transparent 35%,rgba(255,255,255,0.24) 49%,transparent 62%);pointer-events:none;z-index:1}
+.pos-tap-card.tier-platinum{background:linear-gradient(125deg,#0f2a7a 0%,#1d4ed8 42%,#6366f1 72%,#c7d2fe 100%);color:#f8fafc}
+.pos-tap-card.tier-silver{background:linear-gradient(125deg,#1e293b 0%,#475569 44%,#94a3b8 78%,#e2e8f0 100%);color:#f8fafc}
+.pos-tap-card.tier-gold{background:linear-gradient(125deg,#6b2f06 0%,#b45309 42%,#d97706 72%,#fde68a 100%);color:#fffbeb}
+.pos-card-chip{width:24px;height:17px;border-radius:3px;background:linear-gradient(135deg,#f6e27a,#d4af37 55%,#aa820a);border:1px solid rgba(0,0,0,0.24);position:relative;flex-shrink:0}
+.pos-card-chip::before{content:&#39;&#39;;position:absolute;inset:3px 4px;border:1px solid rgba(0,0,0,0.22);border-radius:1.5px}
+.pos-card-chip::after{content:&#39;&#39;;position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,0.22)}
 @keyframes cardTapPos{0%{transform:translate(-75px,-88px) rotate(-24deg) scale(1.06);opacity:0}35%{transform:translate(-16px,-36px) rotate(-10deg) scale(1);opacity:1}65%{transform:translate(-4px,-26px) rotate(-6deg) scale(.97)}100%{transform:translate(-18px,-40px) rotate(-12deg) scale(1);opacity:1}}
 
 /* DARK SLATE THERMAL PRINTER &amp; RECEIPT */
@@ -897,6 +907,177 @@ button:active{transform:scale(.98)}
 @keyframes stampThap{0%{transform:rotate(-18deg) scale(2.8);opacity:0}60%{transform:rotate(-18deg) scale(.92);opacity:1}100%{transform:rotate(-18deg) scale(1);opacity:1}}
 .stamp.paid{border:4px double #087443;color:#087443}.stamp.pending{border:4px double #8a5b00;color:#8a5b00}.stamp.failed{border:4px double #b4232a;color:#b4232a}
 .barcode2{height:42px;margin-top:10px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px)}
+
+/* DEAL STORE 3-STATE ORDER RESULT MODAL */
+#page4.ds-result-overlay{
+  background:rgba(15,23,42,0.56);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  padding:18px 14px;overflow-y:auto;
+}
+#page4.ds-result-overlay .pageBox{
+  background:transparent;border:0;box-shadow:none;max-width:440px;margin:16px auto;padding:0;
+}
+.ds-modal-card{
+  background:#FFFFFF;color:#0F172A;border-radius:22px;padding:20px 18px 22px;
+  box-shadow:0 28px 70px rgba(15,23,42,0.28);border:1px solid #E2E8F0;
+  position:relative;overflow:hidden;text-align:left;
+  animation:dsModalUp .42s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes dsModalUp{
+  from{opacity:0;transform:translateY(34px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.ds-modal-card.is-shake{animation:dsModalUp .36s cubic-bezier(.16,1,.3,1) both,dsShakeOnce .45s ease .36s}
+@keyframes dsShakeOnce{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-7px)}
+  40%{transform:translateX(7px)}
+  60%{transform:translateX(-5px)}
+  80%{transform:translateX(5px)}
+}
+.ds-top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ds-brand-lockup{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:#0F172A;letter-spacing:-0.02em}
+.ds-brand-bag{
+  width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#22C55E,#16A34A);
+  display:inline-flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;
+  box-shadow:0 4px 10px rgba(22,163,74,0.28);
+}
+.ds-help-btn{
+  width:28px;height:28px;border-radius:50%;border:1px solid #E2E8F0;background:#F8FAFC;
+  color:#64748B;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;padding:0;box-shadow:none;
+}
+.ds-help-btn:hover{background:#F1F5F9;color:#0F172A}
+
+.ds-hero-wrap{position:relative;text-align:center;padding:8px 8px 16px}
+.ds-confetti-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.ds-confetti-piece{
+  position:absolute;top:-10px;width:7px;height:11px;border-radius:2px;opacity:0;
+  animation:dsConfettiFall 1.5s cubic-bezier(.2,.7,.3,1) forwards;
+}
+@keyframes dsConfettiFall{
+  0%{opacity:1;transform:translateY(0) rotate(0deg) scale(1)}
+  80%{opacity:1}
+  100%{opacity:0;transform:translateY(170px) rotate(320deg) scale(.85)}
+}
+.ds-icon-stage{
+  position:relative;width:84px;height:84px;margin:0 auto 14px;
+  display:flex;align-items:center;justify-content:center;z-index:3;
+}
+.ds-pulse-ring{
+  position:absolute;inset:-6px;border-radius:50%;opacity:0;pointer-events:none;
+}
+.ds-pulse-ring.r1{animation:dsPulseOut 2.2s ease-out infinite}
+.ds-pulse-ring.r2{animation:dsPulseOut 2.2s ease-out .9s infinite}
+.ds-state-success .ds-pulse-ring{border:2px solid rgba(34,197,94,0.45);background:rgba(34,197,94,0.08)}
+.ds-state-pending .ds-pulse-ring{border:2px dashed rgba(245,158,11,0.55);background:rgba(245,158,11,0.08)}
+.ds-state-pending .ds-pulse-ring.r1{animation:dsPulseSpin 3.4s linear infinite}
+.ds-state-failed .ds-pulse-ring{border:2px solid rgba(239,68,68,0.35);background:rgba(239,68,68,0.06)}
+@keyframes dsPulseOut{
+  0%{transform:scale(.82);opacity:.85}
+  100%{transform:scale(1.42);opacity:0}
+}
+@keyframes dsPulseSpin{
+  0%{transform:scale(1) rotate(0deg);opacity:.85}
+  50%{transform:scale(1.12) rotate(180deg);opacity:.45}
+  100%{transform:scale(1) rotate(360deg);opacity:.85}
+}
+.ds-circle-badge{
+  width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  position:relative;z-index:2;animation:dsScalePop .46s cubic-bezier(.16,1.35,.3,1) both;
+}
+@keyframes dsScalePop{
+  0%{transform:scale(.45);opacity:0}
+  100%{transform:scale(1);opacity:1}
+}
+.ds-state-success .ds-circle-badge{background:linear-gradient(135deg,#22C55E,#16A34A);box-shadow:0 12px 26px rgba(22,163,74,0.32)}
+.ds-state-pending .ds-circle-badge{background:linear-gradient(135deg,#FBBF24,#F59E0B);box-shadow:0 12px 26px rgba(245,158,11,0.32)}
+.ds-state-failed .ds-circle-badge{background:linear-gradient(135deg,#F87171,#EF4444);box-shadow:0 12px 26px rgba(239,68,68,0.32)}
+
+.ds-svg-draw{stroke-dasharray:80;stroke-dashoffset:80;animation:dsStrokeDraw .55s ease-out .22s forwards}
+@keyframes dsStrokeDraw{to{stroke-dashoffset:0}}
+
+.ds-hero-title{font-size:20px;font-weight:800;color:#0F172A;letter-spacing:-0.025em;line-height:1.25;margin-bottom:4px}
+.ds-hero-sub{font-size:13px;color:#64748B;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.ds-dots{display:inline-flex;gap:3px;margin-left:2px}
+.ds-dots i{width:4px;height:4px;border-radius:50%;background:#F59E0B;display:inline-block;animation:dsDotBounce 1.2s infinite ease-in-out}
+.ds-dots i:nth-child(2){animation-delay:.2s}
+.ds-dots i:nth-child(3){animation-delay:.4s}
+@keyframes dsDotBounce{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-3px);opacity:1}}
+
+.ds-receipt-card{
+  background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:6px 14px;
+  box-shadow:0 4px 18px rgba(15,23,42,0.05);margin-bottom:14px;
+}
+.ds-r-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 0;border-bottom:1px solid #F1F5F9;font-size:12.5px;
+  opacity:0;transform:translateY(6px);
+  animation:dsRowFadeIn .32s ease forwards;
+}
+.ds-r-row:last-child{border-bottom:0}
+@keyframes dsRowFadeIn{to{opacity:1;transform:translateY(0)}}
+.ds-r-left{display:flex;align-items:center;gap:8px;color:#64748B;font-weight:500;flex-shrink:0}
+.ds-r-ico{
+  width:22px;height:22px;border-radius:6px;background:#F1F5F9;color:#475569;
+  display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;
+}
+.ds-r-val{
+  display:flex;align-items:center;justify-content:flex-end;gap:6px;
+  color:#0F172A;font-weight:600;text-align:right;min-width:0;word-break:break-word;
+}
+.ds-copy-btn{
+  width:24px;height:24px;border-radius:6px;border:1px solid #E2E8F0;background:#F8FAFC;
+  color:#475569;display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;padding:0;flex-shrink:0;transition:background .15s,color .15s;
+}
+.ds-copy-btn:hover{background:#E2E8F0;color:#0F172A}
+.ds-game-thumb{width:22px;height:22px;border-radius:6px;object-fit:cover;flex-shrink:0;border:1px solid #E2E8F0}
+.ds-pack-pill{
+  display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;
+  background:#DCFCE7;color:#15803D;font-size:11.5px;font-weight:700;
+}
+.ds-status-pill{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;
+  font-size:11.5px;font-weight:700;
+}
+.ds-status-pill.is-success{background:#DCFCE7;color:#15803D}
+.ds-status-pill.is-pending{background:#FEF3C7;color:#B45309}
+.ds-status-pill.is-failed{background:#FEE2E2;color:#B91C1C}
+
+.ds-reason-box{
+  background:#FEF2F2;border:1px solid #FCA5A5;border-radius:12px;
+  padding:11px 13px;margin-bottom:14px;display:flex;align-items:flex-start;gap:9px;
+  color:#991B1B;font-size:12px;line-height:1.45;text-align:left;
+}
+.ds-reason-box b{display:block;font-size:12px;color:#7F1D1D;margin-bottom:2px}
+
+.ds-actions-stack{display:flex;flex-direction:column;gap:9px}
+.ds-btn-primary{
+  width:100%;padding:13px 16px;border-radius:12px;border:0;font-size:14.5px;font-weight:700;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .15s,filter .15s;
+}
+.ds-btn-primary:hover{filter:brightness(1.04)}
+.ds-btn-primary:active{transform:scale(.99)}
+.ds-btn-primary.is-success{background:linear-gradient(135deg,#22C55E,#16A34A);color:#FFFFFF;box-shadow:0 8px 20px rgba(22,163,74,0.28)}
+.ds-btn-primary.is-pending{background:linear-gradient(135deg,#FBBF24,#F59E0B);color:#0F172A;box-shadow:0 8px 20px rgba(245,158,11,0.28)}
+.ds-btn-primary.is-failed{background:linear-gradient(135deg,#F87171,#EF4444);color:#FFFFFF;box-shadow:0 8px 20px rgba(239,68,68,0.28)}
+.ds-btn-outline{
+  width:100%;padding:12px 16px;border-radius:12px;border:1.5px solid #CBD5E1;background:#FFFFFF;
+  color:#0F172A;font-size:13.5px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:background .15s,border-color .15s;
+}
+.ds-btn-outline:hover{background:#F8FAFC;border-color:#94A3B8}
+
+.ds-toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);
+  background:#0F172A;color:#FFFFFF;padding:10px 18px;border-radius:999px;
+  font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(15,23,42,0.3);
+  z-index:9999;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;
+}
+.ds-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* UPGRADED PROFESSIONAL ARCHITECTURAL FOOTER */
 footer{background:var(--surface-1);border-top:1px solid var(--border-subtle)}
@@ -1780,8 +1961,8 @@ button:active{transform:scale(.98)}
   content:'';position:absolute;inset:0;pointer-events:none;border-radius:6px;
   box-shadow:inset 0 0 18px rgba(var(--accent-rgb),0.22);
 }
-.pack.has-photo{padding:4px;aspect-ratio:1 / 1;display:flex;align-items:center;justify-content:center;background:var(--input-bg)}
-.pack.has-photo img{width:100%;height:100%;object-fit:contain;display:block}
+.pack.has-photo{padding:0;aspect-ratio:1 / 1;display:block;background:var(--input-bg);overflow:hidden}
+.pack.has-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .pack.no-photo{padding:16px 12px;text-align:center;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .pack .pk-check{position:absolute;top:8px;right:8px;background:var(--accent);color:#FFFFFF;width:24px;height:24px;border-radius:999px;display:none;align-items:center;justify-content:center;font-size:12px;font-weight:800;z-index:3;box-shadow:0 0 10px rgba(var(--accent-rgb),0.7)}
 .pack.sel .pk-check{display:flex}
@@ -1864,9 +2045,9 @@ button:active{transform:scale(.98)}
   border:1px solid rgba(255,255,255,0.28);cursor:pointer;transition:transform .2s,box-shadow .2s;
 }
 .dash-vcard:hover{transform:translateY(-2px)}
-.dash-vcard.tier-platinum{background:linear-gradient(135deg,#1e293b 0%,#475569 38%,#94a3b8 72%,#0f172a 100%);color:#F8FAFC}
-.dash-vcard.tier-silver{background:linear-gradient(135deg,#cbd5e1 0%,#f8fafc 38%,#e2e8f0 70%,#94a3b8 100%);color:#0F172A}
-.dash-vcard.tier-gold{background:linear-gradient(135deg,#78350f 0%,#d97706 38%,#f59e0b 68%,#451a03 100%);color:#FFFBEB}
+.dash-vcard.tier-platinum{background:linear-gradient(125deg,#0f2a7a 0%,#1d4ed8 42%,#6366f1 72%,#c7d2fe 100%);color:#F8FAFC}
+.dash-vcard.tier-silver{background:linear-gradient(125deg,#1e293b 0%,#475569 44%,#94a3b8 78%,#e2e8f0 100%);color:#F8FAFC}
+.dash-vcard.tier-gold{background:linear-gradient(125deg,#6b2f06 0%,#b45309 42%,#d97706 72%,#fde68a 100%);color:#FFFBEB}
 .dash-card-actions{display:flex;gap:6px;width:320px}
 .dash-card-act-btn{
   flex:1;padding:7px 8px;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;
@@ -1879,26 +2060,30 @@ button:active{transform:scale(.98)}
 .slate-tier-head{margin-bottom:8px}
 .slate-tier-title{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--text);line-height:1.15}
 .slate-tier-sub{font-size:11.5px;color:var(--text-muted);margin-top:3px}
-.slate-carousel{position:relative;height:326px;display:flex;align-items:center;justify-content:center;perspective:1100px;cursor:grab;margin:4px 0 10px}
+.slate-carousel{position:relative;height:218px;display:flex;align-items:center;justify-content:center;perspective:1100px;cursor:grab;margin:6px 0 10px}
 .slate-carousel:active{cursor:grabbing}
-.slate-vcard{position:absolute;width:214px;height:316px;border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .45s ease,filter .45s ease,box-shadow .45s ease;will-change:transform;overflow:hidden;border:1px solid rgba(255,255,255,.38);text-align:left}
-.slate-vcard::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(108deg,rgba(255,255,255,.05) 0 1.5px,transparent 1.5px 4px);pointer-events:none}
-.slate-vcard::after{content:'';position:absolute;inset:-40% -20%;background:linear-gradient(125deg,transparent 35%,rgba(255,255,255,.24) 49%,transparent 62%);pointer-events:none}
-.slate-vcard.tier-platinum{background:linear-gradient(145deg,#1e293b 0%,#475569 38%,#94a3b8 72%,#0f172a 100%);color:#f8fafc}
-.slate-vcard.tier-silver{background:linear-gradient(145deg,#cbd5e1 0%,#f8fafc 32%,#e2e8f0 58%,#ffffff 82%,#94a3b8 100%);color:#0f172a}
-.slate-vcard.tier-gold{background:linear-gradient(145deg,#78350f 0%,#d97706 38%,#f59e0b 68%,#451a03 100%);color:#fffbeb}
-.slate-vcard[data-pos="center"]{transform:translateX(0) translateZ(0) scale(1) rotateY(0deg);z-index:4;opacity:1;filter:brightness(1);box-shadow:0 24px 48px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.65);cursor:pointer}
-.slate-vcard[data-pos="left"]{transform:translateX(-154px) translateZ(-90px) scale(.84) rotateY(18deg);z-index:3;opacity:.72;filter:brightness(.76);box-shadow:0 14px 28px rgba(0,0,0,.45);cursor:pointer}
-.slate-vcard[data-pos="right"]{transform:translateX(154px) translateZ(-90px) scale(.84) rotateY(-18deg);z-index:3;opacity:.72;filter:brightness(.76);box-shadow:0 14px 28px rgba(0,0,0,.45);cursor:pointer}
-.slate-vcard[data-pos="hidden-left"]{transform:translateX(-240px) translateZ(-180px) scale(.68) rotateY(24deg);z-index:1;opacity:0;pointer-events:none}
-.slate-vcard[data-pos="hidden-right"]{transform:translateX(240px) translateZ(-180px) scale(.68) rotateY(-24deg);z-index:1;opacity:0;pointer-events:none}
-.svc-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
-.svc-nfc{opacity:.78;display:inline-flex;align-items:center}
-.svc-mid{flex:1;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 0;position:relative;z-index:1}
-.svc-holder-vert{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.88;max-height:164px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.svc-exp{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;opacity:.78;letter-spacing:.06em}
-.svc-bot{display:flex;align-items:flex-end;justify-content:space-between;position:relative;z-index:1;gap:6px}
-.svc-num-line{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.7px;opacity:.9;white-space:nowrap}
+.slate-vcard{position:absolute;width:304px;height:190px;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .45s ease,filter .45s ease,box-shadow .45s ease;will-change:transform;overflow:hidden;border:1px solid rgba(255,255,255,.35);text-align:left}
+.slate-vcard::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 88% 18%,rgba(255,255,255,0.34),transparent 54%);pointer-events:none;z-index:1}
+.slate-vcard::after{content:'';position:absolute;inset:-45% -20%;background:linear-gradient(125deg,transparent 35%,rgba(255,255,255,.20) 49%,transparent 62%);pointer-events:none;z-index:1}
+.slate-vcard.tier-platinum{background:linear-gradient(125deg,#0f2a7a 0%,#1d4ed8 42%,#6366f1 72%,#c7d2fe 100%);color:#f8fafc}
+.slate-vcard.tier-silver{background:linear-gradient(125deg,#1e293b 0%,#475569 44%,#94a3b8 78%,#e2e8f0 100%);color:#f8fafc}
+.slate-vcard.tier-gold{background:linear-gradient(125deg,#6b2f06 0%,#b45309 42%,#d97706 72%,#fde68a 100%);color:#fffbeb}
+.slate-vcard[data-pos="center"]{transform:translateX(0) translateZ(0) scale(1) rotateY(0deg);z-index:4;opacity:1;filter:brightness(1);box-shadow:0 22px 44px rgba(15,23,42,.38),inset 0 1px 0 rgba(255,255,255,.55);cursor:pointer}
+.slate-vcard[data-pos="left"]{transform:translateX(-168px) translateZ(-90px) scale(.82) rotateY(16deg);z-index:3;opacity:.65;filter:brightness(.78);box-shadow:0 14px 28px rgba(0,0,0,.35);cursor:pointer}
+.slate-vcard[data-pos="right"]{transform:translateX(168px) translateZ(-90px) scale(.82) rotateY(-16deg);z-index:3;opacity:.65;filter:brightness(.78);box-shadow:0 14px 28px rgba(0,0,0,.35);cursor:pointer}
+.slate-vcard[data-pos="hidden-left"]{transform:translateX(-250px) translateZ(-180px) scale(.66) rotateY(22deg);z-index:1;opacity:0;pointer-events:none}
+.slate-vcard[data-pos="hidden-right"]{transform:translateX(250px) translateZ(-180px) scale(.66) rotateY(-22deg);z-index:1;opacity:0;pointer-events:none}
+.real-card-waves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.34}
+.real-card-emboss{
+  font-family:'JetBrains Mono',monospace;font-weight:700;letter-spacing:.12em;
+  text-shadow:0 1.5px 2px rgba(0,0,0,0.55),0 -0.7px 0 rgba(255,255,255,0.42);
+}
+.svc-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.svc-nfc{opacity:.9;display:inline-flex;align-items:center}
+.svc-mid{display:flex;align-items:center;gap:10px;position:relative;z-index:2}
+.svc-exp{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;opacity:.92;letter-spacing:.06em;text-shadow:0 1px 2px rgba(0,0,0,0.4)}
+.svc-bot{display:flex;align-items:flex-end;justify-content:space-between;position:relative;z-index:2;gap:8px}
+.svc-num-line{font-family:'JetBrains Mono',monospace;font-size:15.5px;font-weight:700;letter-spacing:.12em;white-space:nowrap;position:relative;z-index:2;text-shadow:0 1.5px 2px rgba(0,0,0,0.55),0 -0.7px 0 rgba(255,255,255,0.42)}
 .svc-brand{font-weight:900;font-size:15px;letter-spacing:.04em;font-style:italic;line-height:1;flex-shrink:0}
 .slate-dots{display:flex;justify-content:center;gap:6px;margin:2px 0 10px}
 .slate-dot{width:7px;height:7px;border-radius:99px;background:rgba(128,128,128,.35);transition:all .25s;cursor:pointer}
@@ -1947,10 +2132,15 @@ button:active{transform:scale(.98)}
 .pos-screen{height:58px;border-radius:8px;background:#0a0d14;border:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#C2CCFF;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;gap:3px}
 .pos-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
 .pos-keypad i{height:12px;border-radius:3px;background:rgba(255,255,255,0.12);display:block}
-.pos-tap-card{position:absolute;width:132px;height:82px;border-radius:10px;padding:10px;box-shadow:0 18px 34px rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.4);transform:translate(-34px,-46px) rotate(-14deg);animation:cardTapPos 1.6s cubic-bezier(.25,.9,.3,1) forwards;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
-.pos-tap-card.tier-platinum{background:linear-gradient(135deg,#1e293b,#475569);color:#f8fafc}
-.pos-tap-card.tier-silver{background:linear-gradient(135deg,#cbd5e1,#f8fafc);color:#0f172a}
-.pos-tap-card.tier-gold{background:linear-gradient(135deg,#b45309,#f59e0b);color:#fffbeb}
+.pos-tap-card{position:absolute;width:196px;height:124px;border-radius:13px;padding:12px 14px;box-shadow:0 20px 38px rgba(0,0,0,0.48),inset 0 1px 0 rgba(255,255,255,0.55);border:1px solid rgba(255,255,255,0.42);transform:translate(-34px,-46px) rotate(-14deg);animation:cardTapPos 1.6s cubic-bezier(.25,.9,.3,1) forwards;display:flex;flex-direction:column;justify-content:space-between;text-align:left;overflow:hidden;background-size:cover;background-position:center}
+.pos-tap-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 88% 18%,rgba(255,255,255,0.3),transparent 54%);pointer-events:none;z-index:1}
+.pos-tap-card::after{content:'';position:absolute;inset:-45% -20%;background:linear-gradient(125deg,transparent 35%,rgba(255,255,255,0.24) 49%,transparent 62%);pointer-events:none;z-index:1}
+.pos-tap-card.tier-platinum{background:linear-gradient(125deg,#0f2a7a 0%,#1d4ed8 42%,#6366f1 72%,#c7d2fe 100%);color:#f8fafc}
+.pos-tap-card.tier-silver{background:linear-gradient(125deg,#1e293b 0%,#475569 44%,#94a3b8 78%,#e2e8f0 100%);color:#f8fafc}
+.pos-tap-card.tier-gold{background:linear-gradient(125deg,#6b2f06 0%,#b45309 42%,#d97706 72%,#fde68a 100%);color:#fffbeb}
+.pos-card-chip{width:24px;height:17px;border-radius:3px;background:linear-gradient(135deg,#f6e27a,#d4af37 55%,#aa820a);border:1px solid rgba(0,0,0,0.24);position:relative;flex-shrink:0}
+.pos-card-chip::before{content:'';position:absolute;inset:3px 4px;border:1px solid rgba(0,0,0,0.22);border-radius:1.5px}
+.pos-card-chip::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,0.22)}
 @keyframes cardTapPos{0%{transform:translate(-75px,-88px) rotate(-24deg) scale(1.06);opacity:0}35%{transform:translate(-16px,-36px) rotate(-10deg) scale(1);opacity:1}65%{transform:translate(-4px,-26px) rotate(-6deg) scale(.97)}100%{transform:translate(-18px,-40px) rotate(-12deg) scale(1);opacity:1}}
 
 /* DARK SLATE THERMAL PRINTER & RECEIPT */
@@ -1968,6 +2158,177 @@ button:active{transform:scale(.98)}
 @keyframes stampThap{0%{transform:rotate(-18deg) scale(2.8);opacity:0}60%{transform:rotate(-18deg) scale(.92);opacity:1}100%{transform:rotate(-18deg) scale(1);opacity:1}}
 .stamp.paid{border:4px double #087443;color:#087443}.stamp.pending{border:4px double #8a5b00;color:#8a5b00}.stamp.failed{border:4px double #b4232a;color:#b4232a}
 .barcode2{height:42px;margin-top:10px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px)}
+
+/* DEAL STORE 3-STATE ORDER RESULT MODAL */
+#page4.ds-result-overlay{
+  background:rgba(15,23,42,0.56);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  padding:18px 14px;overflow-y:auto;
+}
+#page4.ds-result-overlay .pageBox{
+  background:transparent;border:0;box-shadow:none;max-width:440px;margin:16px auto;padding:0;
+}
+.ds-modal-card{
+  background:#FFFFFF;color:#0F172A;border-radius:22px;padding:20px 18px 22px;
+  box-shadow:0 28px 70px rgba(15,23,42,0.28);border:1px solid #E2E8F0;
+  position:relative;overflow:hidden;text-align:left;
+  animation:dsModalUp .42s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes dsModalUp{
+  from{opacity:0;transform:translateY(34px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.ds-modal-card.is-shake{animation:dsModalUp .36s cubic-bezier(.16,1,.3,1) both,dsShakeOnce .45s ease .36s}
+@keyframes dsShakeOnce{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-7px)}
+  40%{transform:translateX(7px)}
+  60%{transform:translateX(-5px)}
+  80%{transform:translateX(5px)}
+}
+.ds-top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ds-brand-lockup{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:#0F172A;letter-spacing:-0.02em}
+.ds-brand-bag{
+  width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#22C55E,#16A34A);
+  display:inline-flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;
+  box-shadow:0 4px 10px rgba(22,163,74,0.28);
+}
+.ds-help-btn{
+  width:28px;height:28px;border-radius:50%;border:1px solid #E2E8F0;background:#F8FAFC;
+  color:#64748B;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;padding:0;box-shadow:none;
+}
+.ds-help-btn:hover{background:#F1F5F9;color:#0F172A}
+
+.ds-hero-wrap{position:relative;text-align:center;padding:8px 8px 16px}
+.ds-confetti-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.ds-confetti-piece{
+  position:absolute;top:-10px;width:7px;height:11px;border-radius:2px;opacity:0;
+  animation:dsConfettiFall 1.5s cubic-bezier(.2,.7,.3,1) forwards;
+}
+@keyframes dsConfettiFall{
+  0%{opacity:1;transform:translateY(0) rotate(0deg) scale(1)}
+  80%{opacity:1}
+  100%{opacity:0;transform:translateY(170px) rotate(320deg) scale(.85)}
+}
+.ds-icon-stage{
+  position:relative;width:84px;height:84px;margin:0 auto 14px;
+  display:flex;align-items:center;justify-content:center;z-index:3;
+}
+.ds-pulse-ring{
+  position:absolute;inset:-6px;border-radius:50%;opacity:0;pointer-events:none;
+}
+.ds-pulse-ring.r1{animation:dsPulseOut 2.2s ease-out infinite}
+.ds-pulse-ring.r2{animation:dsPulseOut 2.2s ease-out .9s infinite}
+.ds-state-success .ds-pulse-ring{border:2px solid rgba(34,197,94,0.45);background:rgba(34,197,94,0.08)}
+.ds-state-pending .ds-pulse-ring{border:2px dashed rgba(245,158,11,0.55);background:rgba(245,158,11,0.08)}
+.ds-state-pending .ds-pulse-ring.r1{animation:dsPulseSpin 3.4s linear infinite}
+.ds-state-failed .ds-pulse-ring{border:2px solid rgba(239,68,68,0.35);background:rgba(239,68,68,0.06)}
+@keyframes dsPulseOut{
+  0%{transform:scale(.82);opacity:.85}
+  100%{transform:scale(1.42);opacity:0}
+}
+@keyframes dsPulseSpin{
+  0%{transform:scale(1) rotate(0deg);opacity:.85}
+  50%{transform:scale(1.12) rotate(180deg);opacity:.45}
+  100%{transform:scale(1) rotate(360deg);opacity:.85}
+}
+.ds-circle-badge{
+  width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  position:relative;z-index:2;animation:dsScalePop .46s cubic-bezier(.16,1.35,.3,1) both;
+}
+@keyframes dsScalePop{
+  0%{transform:scale(.45);opacity:0}
+  100%{transform:scale(1);opacity:1}
+}
+.ds-state-success .ds-circle-badge{background:linear-gradient(135deg,#22C55E,#16A34A);box-shadow:0 12px 26px rgba(22,163,74,0.32)}
+.ds-state-pending .ds-circle-badge{background:linear-gradient(135deg,#FBBF24,#F59E0B);box-shadow:0 12px 26px rgba(245,158,11,0.32)}
+.ds-state-failed .ds-circle-badge{background:linear-gradient(135deg,#F87171,#EF4444);box-shadow:0 12px 26px rgba(239,68,68,0.32)}
+
+.ds-svg-draw{stroke-dasharray:80;stroke-dashoffset:80;animation:dsStrokeDraw .55s ease-out .22s forwards}
+@keyframes dsStrokeDraw{to{stroke-dashoffset:0}}
+
+.ds-hero-title{font-size:20px;font-weight:800;color:#0F172A;letter-spacing:-0.025em;line-height:1.25;margin-bottom:4px}
+.ds-hero-sub{font-size:13px;color:#64748B;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.ds-dots{display:inline-flex;gap:3px;margin-left:2px}
+.ds-dots i{width:4px;height:4px;border-radius:50%;background:#F59E0B;display:inline-block;animation:dsDotBounce 1.2s infinite ease-in-out}
+.ds-dots i:nth-child(2){animation-delay:.2s}
+.ds-dots i:nth-child(3){animation-delay:.4s}
+@keyframes dsDotBounce{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-3px);opacity:1}}
+
+.ds-receipt-card{
+  background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:6px 14px;
+  box-shadow:0 4px 18px rgba(15,23,42,0.05);margin-bottom:14px;
+}
+.ds-r-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 0;border-bottom:1px solid #F1F5F9;font-size:12.5px;
+  opacity:0;transform:translateY(6px);
+  animation:dsRowFadeIn .32s ease forwards;
+}
+.ds-r-row:last-child{border-bottom:0}
+@keyframes dsRowFadeIn{to{opacity:1;transform:translateY(0)}}
+.ds-r-left{display:flex;align-items:center;gap:8px;color:#64748B;font-weight:500;flex-shrink:0}
+.ds-r-ico{
+  width:22px;height:22px;border-radius:6px;background:#F1F5F9;color:#475569;
+  display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;
+}
+.ds-r-val{
+  display:flex;align-items:center;justify-content:flex-end;gap:6px;
+  color:#0F172A;font-weight:600;text-align:right;min-width:0;word-break:break-word;
+}
+.ds-copy-btn{
+  width:24px;height:24px;border-radius:6px;border:1px solid #E2E8F0;background:#F8FAFC;
+  color:#475569;display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;padding:0;flex-shrink:0;transition:background .15s,color .15s;
+}
+.ds-copy-btn:hover{background:#E2E8F0;color:#0F172A}
+.ds-game-thumb{width:22px;height:22px;border-radius:6px;object-fit:cover;flex-shrink:0;border:1px solid #E2E8F0}
+.ds-pack-pill{
+  display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;
+  background:#DCFCE7;color:#15803D;font-size:11.5px;font-weight:700;
+}
+.ds-status-pill{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;
+  font-size:11.5px;font-weight:700;
+}
+.ds-status-pill.is-success{background:#DCFCE7;color:#15803D}
+.ds-status-pill.is-pending{background:#FEF3C7;color:#B45309}
+.ds-status-pill.is-failed{background:#FEE2E2;color:#B91C1C}
+
+.ds-reason-box{
+  background:#FEF2F2;border:1px solid #FCA5A5;border-radius:12px;
+  padding:11px 13px;margin-bottom:14px;display:flex;align-items:flex-start;gap:9px;
+  color:#991B1B;font-size:12px;line-height:1.45;text-align:left;
+}
+.ds-reason-box b{display:block;font-size:12px;color:#7F1D1D;margin-bottom:2px}
+
+.ds-actions-stack{display:flex;flex-direction:column;gap:9px}
+.ds-btn-primary{
+  width:100%;padding:13px 16px;border-radius:12px;border:0;font-size:14.5px;font-weight:700;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .15s,filter .15s;
+}
+.ds-btn-primary:hover{filter:brightness(1.04)}
+.ds-btn-primary:active{transform:scale(.99)}
+.ds-btn-primary.is-success{background:linear-gradient(135deg,#22C55E,#16A34A);color:#FFFFFF;box-shadow:0 8px 20px rgba(22,163,74,0.28)}
+.ds-btn-primary.is-pending{background:linear-gradient(135deg,#FBBF24,#F59E0B);color:#0F172A;box-shadow:0 8px 20px rgba(245,158,11,0.28)}
+.ds-btn-primary.is-failed{background:linear-gradient(135deg,#F87171,#EF4444);color:#FFFFFF;box-shadow:0 8px 20px rgba(239,68,68,0.28)}
+.ds-btn-outline{
+  width:100%;padding:12px 16px;border-radius:12px;border:1.5px solid #CBD5E1;background:#FFFFFF;
+  color:#0F172A;font-size:13.5px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:background .15s,border-color .15s;
+}
+.ds-btn-outline:hover{background:#F8FAFC;border-color:#94A3B8}
+
+.ds-toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);
+  background:#0F172A;color:#FFFFFF;padding:10px 18px;border-radius:999px;
+  font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(15,23,42,0.3);
+  z-index:9999;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;
+}
+.ds-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* UPGRADED PROFESSIONAL ARCHITECTURAL FOOTER */
 footer{background:var(--surface-1);border-top:1px solid var(--border-subtle)}
@@ -2937,8 +3298,34 @@ footer{background:var(--surface-1);border-top:1px solid var(--border-subtle)}
         <div class="pos-keypad"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="pos-tap-card tier-gold" id="p3TapCard">
-        <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:800"><span id="p3CardHolderMini">CARD HOLDER</span><span style="font-style:italic" id="p3CardBrandMini">VISA</span></div>
-        <div style="font-family:&#39;JetBrains Mono&#39;,monospace;font-size:10px;font-weight:700" id="p3CardTierMini">GOLD METAL</div>
+        <svg class="real-card-waves" viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-20,165 C55,95 140,210 215,120 C265,60 300,85 340,45" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"></path>
+          <path d="M-20,175 C60,108 145,218 220,130 C270,70 305,96 340,58" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="1.1"></path>
+          <path d="M-20,185 C65,120 150,226 225,140 C275,82 310,108 340,72" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="1"></path>
+          <path d="M-20,145 C50,80 135,192 210,102 C260,42 295,68 340,28" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="1"></path>
+          <path d="M-20,125 C45,65 130,172 205,84 C255,26 290,52 340,14" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.9"></path>
+        </svg>
+        <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2">
+          <span style="font-size:10px;font-weight:900;letter-spacing:.08em;opacity:.95" id="p3CardTierMini">LADLA BANK</span>
+          <span style="font-size:7.5px;font-weight:700;letter-spacing:.12em;opacity:.8">PLATINUM</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;position:relative;z-index:2">
+          <div class="pos-card-chip"></div>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="opacity:.88"><path d="M8.5 14.5A4 4 0 0 1 8.5 9.5"></path><path d="M11.5 17A7.5 7.5 0 0 1 11.5 7"></path><path d="M14.5 19.5A11 11 0 0 1 14.5 4.5"></path></svg>
+        </div>
+        <div class="real-card-emboss" style="font-size:11.5px;letter-spacing:.1em;position:relative;z-index:2;white-space:nowrap" id="p3CardNumMini">4242 4242 4242 4242</div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:2;gap:6px">
+          <div style="min-width:0">
+            <div style="font-size:9px;font-weight:800;letter-spacing:.05em;max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" id="p3CardHolderMini">CARD HOLDER</div>
+          </div>
+          <div style="display:flex;align-items:flex-end;gap:7px;flex-shrink:0">
+            <div style="text-align:right;line-height:1.1">
+              <div style="font-size:5.5px;opacity:.75;letter-spacing:.06em">VALID THRU</div>
+              <span class="mono" style="font-size:8px;opacity:.92;font-weight:700" id="p3CardExpMini">09/29</span>
+            </div>
+            <span id="p3CardBrandMini" style="display:inline-flex;align-items:center;font-weight:900;font-style:italic;font-size:12px">VISA</span>
+          </div>
+        </div>
       </div>
     </div>
     <h2 style="font-size:24px;margin:8px 0 4px" id="p3StatusTitle">Order placed</h2>
@@ -2955,10 +3342,11 @@ footer{background:var(--surface-1);border-top:1px solid var(--border-subtle)}
   </div>
 </div></div>
 
-<!-- PAGE 4: SLATE THERMAL RECEIPT -->
-<div class="overlayPage" id="page4"><div class="pageBox" style="text-align:center;padding:22px 14px">
+<!-- PAGE 4: DEAL STORE ORDER RESULT MODAL -->
+<div class="overlayPage ds-result-overlay" id="page4"><div class="pageBox">
   <div id="resultBox"></div>
 </div></div>
+<div class="ds-toast" id="dsToast" role="status" aria-live="polite"></div>
 
 <!-- CONFIRM SHEET MODAL -->
 <div class="confirmModal" id="confirmModal"><div class="confirmBox">
@@ -3354,10 +3742,14 @@ function deleteAdminCard(i){
   renderAdminCards();
 }
 function savePaymentSettings(){
-  safeLSSet('deal_payCard',document.getElementById('payCard').checked?'1':'0');
-  safeLSSet('deal_payApple',document.getElementById('payApple').checked?'1':'0');
-  safeLSSet('deal_payUsdt',document.getElementById('payUsdt').checked?'1':'0');
-  safeLSSet('deal_payBtc',document.getElementById('payBtc').checked?'1':'0');
+  const pCard=document.getElementById('payCard').checked?'1':'0';
+  const pApple=document.getElementById('payApple').checked?'1':'0';
+  const pUsdt=document.getElementById('payUsdt').checked?'1':'0';
+  const pBtc=document.getElementById('payBtc').checked?'1':'0';
+  safeLSSet('deal_payCard',pCard);idbSet('deal_payCard',pCard);
+  safeLSSet('deal_payApple',pApple);idbSet('deal_payApple',pApple);
+  safeLSSet('deal_payUsdt',pUsdt);idbSet('deal_payUsdt',pUsdt);
+  safeLSSet('deal_payBtc',pBtc);idbSet('deal_payBtc',pBtc);
   defaultCardName=(document.getElementById('defaultCardNameInput')?.value||'').trim();
   cardBrandLabel=(document.getElementById('cardBrandLabelInput')?.value||'').trim();
   collectAdminCards();
@@ -3471,7 +3863,7 @@ function renderAll(){
   renderOrders();renderThemeGrid();renderLayoutGrid();updateDefaultUI();renderBannerPhotosList();
   const qs=document.getElementById('quickGameSelect');
   if(qs)qs.innerHTML=`<option value="">Jump to a game...</option>`+games.map((g,i)=>`<option value="${i}">${i+1}. ${g.name}</option>`).join('');
-  document.getElementById('gamesEditor').innerHTML=games.map((g,i)=>`<div class="game-edit" id="game-edit-${i}"><div style="display:flex;justify-content:space-between;align-items:center"><b>Box ${i+1} - ${g.name}</b><button class="btn-red" onclick="deleteGame(${i})">🗑️ Delete</button></div><div class="preview" style="height:80px">${(g.iconPhoto||g.photo)?`<img src="${g.iconPhoto||g.photo}">`:`<span style="color:#fff;font-size:12px">No Icon Photo</span>`}</div><div style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="file" accept="image/*" style="margin:0;flex:1" onchange="uploadGameIcon(event,${i})"><button class="btn-small" onclick="removeGameIcon(${i})">🗑️ Clear</button></div><div class="pack-edit" style="border-style:dashed"><b style="font-size:12px">🖼️ Top Banner Photo (Shows at Top of Game Pack Page)</b><div class="p-thumb" style="height:90px">${(g.banners&&g.banners.length)?`<img src="${g.banners[0]}" style="object-fit:cover">`:`<span style="color:#aaa;font-size:11px">No Custom Top Banner (uses game/store banner)</span>`}</div><div style="display:flex;gap:8px;align-items:center"><input type="file" accept="image/*" multiple style="margin:0;flex:1" onchange="uploadGameBanner(event,${i})"><button class="btn-small" onclick="removeGameBanner(${i})">🗑️ Clear</button></div></div><input type="text" value="${g.name}" data-name="${i}"><div class="row2"><input type="text" value="${g.cat}" data-cat="${i}"><input type="text" value="${g.price}" data-price="${i}"></div><div class="row2"><input type="text" value="${g.badge}" data-badge="${i}"><input type="text" value="${g.icon}" data-icon="${i}"></div><input type="text" value="${g.userLabel}" data-userlabel="${i}"><div class="row2"><input type="text" value="${g.fixedUser}" data-fixeduser="${i}"><input type="text" value="${g.fixedUid}" data-fixeduid="${i}"></div><div class="pack-edit" style="border-style:dashed"><b style="font-size:12px">📷 Upload All 8 Pack Photos at Once</b><input type="file" accept="image/*" multiple style="margin-top:6px" onchange="uploadAllPackPhotos(event,${i})"></div>${g.packs.map((p,pi)=>`<div class="pack-edit"><div style="display:flex;justify-content:space-between;align-items:center"><b>📦 Pack ${pi+1} (${p.name})</b><button class="btn-small" onclick="removePackPhoto(${i},${pi})">🗑️ Remove Photo</button></div><div class="p-thumb" id="pack-thumb-${i}-${pi}">${p.photo?`<img src="${p.photo}" style="object-fit:contain">`:`<span style="color:#aaa;font-size:11px">No Pack Photo</span>`}</div><input type="file" accept="image/*" onchange="uploadPackPhoto(event,${i},${pi})"><div class="row2"><input type="text" value="${p.name}" data-packname="${i}-${pi}"><input type="text" value="${p.price}" data-packprice="${i}-${pi}"></div></div>`).join('')}<button onclick="saveGame(${i})" class="btn-save">✅ SAVE THIS GAME</button></div>`).join('');
+  document.getElementById('gamesEditor').innerHTML=games.map((g,i)=>`<div class="game-edit" id="game-edit-${i}"><div style="display:flex;justify-content:space-between;align-items:center"><b>Box ${i+1} - ${g.name}</b><button class="btn-red" onclick="deleteGame(${i})">🗑️ Delete</button></div><div class="preview" style="height:80px">${(g.iconPhoto||g.photo)?`<img src="${g.iconPhoto||g.photo}">`:`<span style="color:#fff;font-size:12px">No Icon Photo</span>`}</div><div style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="file" accept="image/*" style="margin:0;flex:1" onchange="uploadGameIcon(event,${i})"><button class="btn-small" onclick="removeGameIcon(${i})">🗑️ Clear</button></div><div class="pack-edit" style="border-style:dashed"><b style="font-size:12px">🖼️ Top Banner Photo (Shows at Top of Game Pack Page)</b><div class="p-thumb" style="height:90px">${(g.banners&&g.banners.length)?`<img src="${g.banners[0]}" style="object-fit:cover">`:`<span style="color:#aaa;font-size:11px">No Custom Top Banner (uses game/store banner)</span>`}</div><div style="display:flex;gap:8px;align-items:center"><input type="file" accept="image/*" multiple style="margin:0;flex:1" onchange="uploadGameBanner(event,${i})"><button class="btn-small" onclick="removeGameBanner(${i})">🗑️ Clear</button></div></div><input type="text" value="${g.name}" data-name="${i}"><div class="row2"><input type="text" value="${g.cat}" data-cat="${i}"><input type="text" value="${g.price}" data-price="${i}"></div><div class="row2"><input type="text" value="${g.badge}" data-badge="${i}"><input type="text" value="${g.icon}" data-icon="${i}"></div><input type="text" value="${g.userLabel}" data-userlabel="${i}"><div class="row2"><input type="text" value="${g.fixedUser}" data-fixeduser="${i}"><input type="text" value="${g.fixedUid}" data-fixeduid="${i}"></div><div class="pack-edit" style="border-style:dashed"><b style="font-size:12px">📷 Upload All 8 Pack Photos at Once</b><input type="file" accept="image/*" multiple style="margin-top:6px" onchange="uploadAllPackPhotos(event,${i})"></div>${g.packs.map((p,pi)=>`<div class="pack-edit"><div style="display:flex;justify-content:space-between;align-items:center"><b>📦 Pack ${pi+1} (${p.name})</b><button class="btn-small" onclick="removePackPhoto(${i},${pi})">🗑️ Remove Photo</button></div><div class="p-thumb" id="pack-thumb-${i}-${pi}">${p.photo?`<img src="${p.photo}" style="object-fit:cover">`:`<span style="color:#aaa;font-size:11px">No Pack Photo</span>`}</div><input type="file" accept="image/*" onchange="uploadPackPhoto(event,${i},${pi})"><div class="row2"><input type="text" value="${p.name}" data-packname="${i}-${pi}"><input type="text" value="${p.price}" data-packprice="${i}-${pi}"></div></div>`).join('')}<button onclick="saveGame(${i})" class="btn-save">✅ SAVE THIS GAME</button></div>`).join('');
 }
 
 function renderOrders(){
@@ -3479,8 +3871,15 @@ function renderOrders(){
   if(!orders.length){el.innerHTML=`<p style="color:var(--text-muted);font-size:12px">No orders yet.</p>`;return;}
   el.innerHTML=orders.slice().reverse().map((o,revIdx)=>{
     const i=orders.length-1-revIdx;
-    return `<div class="order-row st-${o.status}"><div style="display:flex;justify-content:space-between"><b>${o.game} • ${o.pack}</b><b>${o.price}</b></div><div style="font-size:11px;color:#475569;margin:4px 0">🆔 ${o.id} • 👤 ${o.username} | UID: ${o.uid} | 💳 ${o.pay}</div><div style="display:flex;gap:6px;margin-top:6px"><button onclick="setOrderStatus(${i},'Success')" style="flex:1;background:#10b981;box-shadow:none;padding:7px;font-size:11px">✅ Success</button><button onclick="setOrderStatus(${i},'Pending')" style="flex:1;background:#facc15;color:#000;box-shadow:none;padding:7px;font-size:11px">⏳ Pending</button><button onclick="setOrderStatus(${i},'Failed')" style="flex:1;background:#ef4444;box-shadow:none;padding:7px;font-size:11px">❌ Failed</button></div></div>`;
+    const safeDesc=(o.desc||'').replace(/"/g,'&quot;');
+    return `<div class="order-row st-${o.status}"><div style="display:flex;justify-content:space-between"><b>${o.game} • ${o.pack}</b><b>${o.price}</b></div><div style="font-size:11px;color:#475569;margin:4px 0">🆔 ${o.id} • 👤 ${o.username} | UID: ${o.uid} | 💳 ${o.pay}</div><div style="display:flex;gap:6px;margin-top:6px"><button onclick="setOrderStatus(${i},'Success')" style="flex:1;background:#10b981;box-shadow:none;padding:7px;font-size:11px">✅ Success</button><button onclick="setOrderStatus(${i},'Pending')" style="flex:1;background:#facc15;color:#000;box-shadow:none;padding:7px;font-size:11px">⏳ Pending</button><button onclick="setOrderStatus(${i},'Failed')" style="flex:1;background:#ef4444;box-shadow:none;padding:7px;font-size:11px">❌ Failed</button></div><div style="display:flex;gap:6px;margin-top:6px;align-items:center"><input type="text" value="${safeDesc}" onchange="updateOrderReason(${i},this.value)" placeholder="Failed / status reason..." style="margin:0;padding:6px 8px;font-size:11px;flex:1"></div></div>`;
   }).join('');
+}
+function updateOrderReason(i,val){
+  if(!orders[i])return;
+  orders[i].desc=(val||'').trim();
+  idbSet('deal_orders',orders);
+  renderBalanceDashboard();
 }
 function setOrderStatus(i,s){
   const o=orders[i];if(!o)return;
@@ -3624,6 +4023,17 @@ function formatCardMask(num,brand){
   const end=digits.length>=4?digits.slice(-4):'4821';
   return `${start} •••• •••• ${end}`;
 }
+function realCardWavesSvg(){
+  return `<svg class="real-card-waves" viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20,165 C55,95 140,210 215,120 C265,60 300,85 340,45" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+    <path d="M-20,175 C60,108 145,218 220,130 C270,70 305,96 340,58" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="1.1"/>
+    <path d="M-20,185 C65,120 150,226 225,140 C275,82 310,108 340,72" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="1"/>
+    <path d="M-20,145 C50,80 135,192 210,102 C260,42 295,68 340,28" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="1"/>
+    <path d="M-20,125 C45,65 130,172 205,84 C255,26 290,52 340,14" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.9"/>
+    <path d="M-20,105 C40,52 125,152 200,68 C250,12 285,38 340,2" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="0.8"/>
+    <path d="M-20,200 C80,140 165,235 240,158 C288,108 318,132 340,105" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="0.9"/>
+  </svg>`;
+}
 function renderSlateCarousel(){
   activeCards=getActiveBrandCards();
   if(curCardIdx>=activeCards.length)curCardIdx=0;
@@ -3637,26 +4047,31 @@ function renderSlateCarousel(){
     const exp=c.exp||'09/29';
     const brand=c.brand||'VISA';
     const bankLabel=(c.bank||defaultBrandTop).trim().toUpperCase().slice(0,16);
-    const photoStyle=c.photo?`background-image:linear-gradient(180deg,rgba(0,0,0,0.28),rgba(0,0,0,0.58)),url('${c.photo}');background-size:cover;background-position:center;color:#fff`:'';
+    const photoStyle=c.photo?`background-image:linear-gradient(180deg,rgba(0,0,0,0.24),rgba(0,0,0,0.56)),url('${c.photo}');background-size:cover;background-position:center;color:#fff`:'';
     const logoHtml=brand==='MASTERCARD'?`<span class="real-mc-logo"><i></i><i></i></span>`:`<span class="real-visa-logo">VISA</span>`;
     const statusOverlay=c.blocked?`<div class="card-blocked-overlay"><div class="card-blocked-pill">🚫 BLOCKED</div></div>`:c.frozen?`<div class="card-frozen-overlay"><div class="card-frozen-pill">❄️ FROZEN</div></div>`:'';
     return `<div class="slate-vcard tier-${tier}" data-idx="${i}" onclick="onSlateCardTap(${i})" style="${photoStyle}">
+      ${realCardWavesSvg()}
       ${statusOverlay}
       <div class="svc-top">
-        <div style="display:flex;align-items:center;gap:8px">
-          <div class="real-chip" style="width:32px;height:23px"></div>
-          <span class="svc-nfc" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A4 4 0 0 1 8.5 9.5"/><path d="M11.5 17A7.5 7.5 0 0 1 11.5 7"/><path d="M14.5 19.5A11 11 0 0 1 14.5 4.5"/></svg></span>
-        </div>
-        <div style="text-align:right">
-          <div style="font-size:10px;font-weight:800;letter-spacing:.08em;opacity:.92">${bankLabel}</div>
-          <div style="font-size:8.5px;font-weight:700;letter-spacing:.12em;opacity:.82">CREDIT CARD</div>
-        </div>
+        <div style="font-size:13px;font-weight:900;letter-spacing:.08em;opacity:.96">${bankLabel}</div>
+        <div style="font-size:8.5px;font-weight:700;letter-spacing:.12em;opacity:.82">${tier.toUpperCase()}</div>
       </div>
       <div class="svc-mid">
-        <div class="svc-holder-vert">${holder}</div>
-        <div class="svc-exp">${exp}</div>
+        <div class="real-chip" style="width:36px;height:26px"></div>
+        <span class="svc-nfc" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8.5 14.5A4 4 0 0 1 8.5 9.5"/><path d="M11.5 17A7.5 7.5 0 0 1 11.5 7"/><path d="M14.5 19.5A11 11 0 0 1 14.5 4.5"/></svg></span>
       </div>
-      <div class="svc-bot"><span class="svc-num-line">${numMask}</span>${logoHtml}</div>
+      <div class="svc-num-line real-card-emboss">${numMask}</div>
+      <div class="svc-bot">
+        <div style="font-size:11px;font-weight:800;letter-spacing:.06em;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${holder}</div>
+        <div style="display:flex;align-items:flex-end;gap:12px">
+          <div style="text-align:right;line-height:1.15">
+            <div style="font-size:7px;opacity:.75;letter-spacing:.06em">VALID THRU</div>
+            <div class="svc-exp">${exp}</div>
+          </div>
+          ${logoHtml}
+        </div>
+      </div>
     </div>`;
   }).join('');
   if(dots){
@@ -3743,9 +4158,25 @@ function goToPayment(){
   document.getElementById('page1').style.display='none';
   document.getElementById('p2UserTop').innerHTML=`<div class="co-account"><div><div style="font-size:11px;color:var(--text-muted)">${curGame.name}</div><b style="font-size:15px">${verifiedUser}</b><div class="mono" style="color:var(--text-muted);font-size:12px">${emailMode?'Email':'UID'}: ${targetId}</div></div><span class="co-verified-pill">✓ Verified</span></div>`;
   document.getElementById('p2Summary').innerHTML=`<div class="co-row"><span>Pack Value</span><b style="color:var(--text)">${curPack.name} (${curPack.price})</b></div><div class="co-row"><span>${emailMode?'Delivery Email':'UID Number'}</span><span class="mono" style="color:var(--text)">${targetId}</span></div><div class="co-row"><span>${emailMode?'Recipient':'Username'}</span><b style="color:var(--text)">${verifiedUser}</b></div><div class="co-row"><span>Delivery Speed</span><span style="color:var(--accent);font-weight:700">⚡ Instant (0–30s)</span></div><div class="co-row"><span>Order ID</span><span class="mono">${curOrderId}</span></div><div class="co-row total"><span>Total</span><span style="color:var(--accent)">${curPack.price}</span></div>`;
-  let methods=[{id:"Apple Pay",brand:"Apple Pay"},{id:"Visa Credit",brand:"VISA"},{id:"Debit Card",brand:"MASTERCARD"},{id:"USDT",brand:"USDT"},{id:"Bitcoin",brand:"Bitcoin"}];
+  const enableCard=safeLSGet('deal_payCard','1')!=='0';
+  const enableApple=safeLSGet('deal_payApple','1')!=='0';
+  const enableUsdt=safeLSGet('deal_payUsdt','1')!=='0';
+  const enableBtc=safeLSGet('deal_payBtc','1')!=='0';
+  let methods=[];
+  if(enableApple)methods.push({id:"Apple Pay",brand:"Apple Pay"});
+  if(enableCard){methods.push({id:"Visa Credit",brand:"VISA"});methods.push({id:"Debit Card",brand:"MASTERCARD"});}
+  if(enableUsdt)methods.push({id:"USDT",brand:"USDT"});
+  if(enableBtc)methods.push({id:"Bitcoin",brand:"Bitcoin"});
+  if(!methods.length){methods=[{id:"Visa Credit",brand:"VISA"},{id:"Debit Card",brand:"MASTERCARD"}];}
   const prefCard=savedCards[preferredCheckoutCardGlobalIdx]||savedCards[0];
-  const defaultMethodIdx=(prefCard&&prefCard.brand==='MASTERCARD')?2:1;
+  let defaultMethodIdx=0;
+  if(prefCard&&prefCard.brand==='MASTERCARD'){
+    const mcIdx=methods.findIndex(m=>m.id==='Debit Card');
+    if(mcIdx>=0)defaultMethodIdx=mcIdx;
+  }else{
+    const visaIdx=methods.findIndex(m=>m.id==='Visa Credit');
+    if(visaIdx>=0)defaultMethodIdx=visaIdx;
+  }
   curPay=methods[defaultMethodIdx].id;_curBrand=methods[defaultMethodIdx].brand;
   document.getElementById('payMethods').innerHTML=`<div class="pay-voltra">`+methods.map((m,mi)=>`<div class="pay-row ${mi===defaultMethodIdx?'sel':''}" onclick="selectVoltraPay(${mi},'${m.id}','${m.brand}')"><div class="pay-logo ${m.id==='Apple Pay'?'apple':m.id==='Visa Credit'?'visa':''}">${m.id==='Apple Pay'?'Pay':m.id==='Visa Credit'?'VISA':m.id==='Debit Card'?'<div class="mc-c"><i></i><i></i></div>':m.id==='USDT'?'₮':'₿'}</div><div><b style="font-size:14px">${m.id}</b></div><div class="pay-radio"></div></div>`).join('')+`</div>`;
   initSlateCarouselSwipe();
@@ -3787,11 +4218,36 @@ function confirmPayNow(){
     const isCard=(curPay==='Visa Credit'||curPay==='Debit Card');
     const card=isCard?getSelectedCard():null;
     const holder=((card&&card.name)||defaultCardName||'CARD HOLDER').trim().toUpperCase();
+    const detectedBrand=isCard?detectCardBrand(card,curPay):(_curBrand||curPay);
+    const numMask=isCard?formatCardMask(card.num,detectedBrand):curPay.toUpperCase();
+    const expStr=(card&&card.exp)||'09/29';
+    const bankOrTier=isCard?((card&&card.bank)?card.bank.trim().toUpperCase().slice(0,14):(curCardTier.toUpperCase()+' METAL')):curPay.toUpperCase();
     const emailMode=isEmailDelivery(curGame);
     const targetId=verifiedTargetId||curGame.fixedUid;
     document.getElementById('p3CardHolderMini').textContent=holder;
-    document.getElementById('p3CardBrandMini').textContent=isCard?card.brand:(_curBrand||curPay);
-    document.getElementById('p3CardTierMini').textContent=isCard?(curCardTier.toUpperCase()+' METAL'):curPay.toUpperCase();
+    document.getElementById('p3CardNumMini').textContent=numMask;
+    document.getElementById('p3CardExpMini').textContent=expStr;
+    document.getElementById('p3CardTierMini').textContent=bankOrTier;
+    const brandEl=document.getElementById('p3CardBrandMini');
+    if(brandEl){
+      if(detectedBrand==='MASTERCARD'){
+        brandEl.innerHTML=`<svg width="24" height="14" viewBox="0 0 36 22"><circle cx="13" cy="11" r="9" fill="#EB001B"/><circle cx="23" cy="11" r="9" fill="#F79E1B" fill-opacity="0.92"/></svg>`;
+      }else if(detectedBrand==='VISA'){
+        brandEl.innerHTML=`<span style="font-weight:900;font-style:italic;font-size:12px;letter-spacing:.03em">VISA</span>`;
+      }else{
+        brandEl.textContent=detectedBrand;
+      }
+    }
+    const tc=document.getElementById('p3TapCard');
+    if(tc){
+      if(isCard&&card&&card.photo){
+        tc.style.backgroundImage=`linear-gradient(180deg,rgba(8,9,11,0.32),rgba(8,9,11,0.68)),url('${card.photo}')`;
+        tc.style.color='#fff';
+      }else{
+        tc.style.backgroundImage='';
+        tc.style.color='';
+      }
+    }
     document.getElementById('p3PosIcon').textContent='⚡';
     document.getElementById('p3PosLabel').textContent='TAP CARD';
     document.getElementById('p3StatusTitle').textContent='Processing order...';
@@ -3799,34 +4255,86 @@ function confirmPayNow(){
     document.getElementById('p3SummaryCard').innerHTML=`<div class="co-row"><span>Pack Value</span><b style="color:var(--text)">${curPack.name} (${curPack.price})</b></div><div class="co-row"><span>${emailMode?'Delivery Email':'UID Number'}</span><b class="mono" style="color:var(--text)">${targetId}</b></div><div class="co-row"><span>${emailMode?'Recipient':'Username'}</span><b style="color:var(--text)">${verifiedUser||curGame.fixedUser}</b></div><div class="co-row"><span>Paid</span><b style="color:var(--accent)">${curPack.price}</b></div>`;
     document.getElementById('p3LoadingBarWrap').style.display='block';
     document.getElementById('p3ActionBtns').style.display='none';
-    const tc=document.getElementById('p3TapCard');if(tc){tc.style.animation='none';tc.offsetHeight;tc.style.animation='';}
+    if(tc){tc.style.animation='none';tc.offsetHeight;tc.style.animation='';}
     let pct=0,bar=document.getElementById('p3Bar'),pctEl=document.getElementById('p3Pct'),msg=document.getElementById('p3Msg');
+    bar.style.width='0%';pctEl.textContent='0%';msg.textContent='Authorizing contactless tap...';
     let timer=setInterval(()=>{
-      pct+=4;if(pct>100)pct=100;bar.style.width=pct+"%";pctEl.textContent=pct+"%";
-      if(pct<40)msg.textContent="Authorizing contactless tap...";
-      else if(pct<80)msg.textContent="Verifying 3D Secure...";
+      pct+=1;if(pct>100)pct=100;bar.style.width=pct+"%";pctEl.textContent=pct+"%";
+      if(pct<35)msg.textContent="Authorizing contactless tap...";
+      else if(pct<70)msg.textContent="Verifying 3D Secure...";
       else msg.textContent="Finalizing instant delivery...";
       if(pct>=100){
         clearInterval(timer);
         document.getElementById('p3PosIcon').textContent='✓';
         document.getElementById('p3PosLabel').textContent='APPROVED';
         document.getElementById('p3StatusTitle').textContent='Order placed';
-        document.getElementById('p3UidLine').textContent=emailMode?`Gift card code queued for ${targetId}.`:`We're processing your ${curPack.name} top-up.`;
+        document.getElementById('p3UidLine').textContent=emailMode?`Gift card code queued for ${targetId}.`:`Opening your receipt...`;
         document.getElementById('p3LoadingBarWrap').style.display='none';
-        document.getElementById('p3ActionBtns').style.display='flex';
+        setTimeout(()=>{showFinalReceipt();},420);
       }
-    },60);
+    },100);
   },950);
 }
+let lastReceiptData=null;
+function showDsToast(msg){
+  const t=document.getElementById('dsToast');
+  if(!t)return;
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(window._dsToastTimer);
+  window._dsToastTimer=setTimeout(()=>t.classList.remove('show'),2400);
+}
+function detectCardBrand(card,payMethod){
+  const digits=String((card&&card.num)||'').replace(/\D/g,'');
+  if(digits.startsWith('4'))return 'VISA';
+  if(digits.startsWith('5')||digits.startsWith('2'))return 'MASTERCARD';
+  if(card&&card.brand)return String(card.brand).toUpperCase();
+  if(payMethod==='Debit Card')return 'MASTERCARD';
+  if(payMethod==='Visa Credit')return 'VISA';
+  return '';
+}
+function getPaymentBrandSvg(brand){
+  if(brand==='VISA'){
+    return `<svg width="34" height="14" viewBox="0 0 48 16" aria-label="Visa" style="flex-shrink:0"><path d="M18.4 1.2L14.2 14.8H10.7L14.9 1.2H18.4ZM32.5 9.9L34.3 5L35.3 9.9H32.5ZM36.4 14.8H39.6L36.8 1.2H33.8C33.1 1.2 32.5 1.6 32.2 2.2L26.8 14.8H30.5L31.2 12.8H35.7L36.4 14.8ZM27.3 10.3C27.3 6.7 22.3 6.5 22.3 4.9C22.3 4.4 22.8 3.9 23.8 3.8C24.4 3.7 25.8 3.7 27.4 4.4L28 1.5C27.1 1.2 25.9 0.9 24.5 0.9C20.9 0.9 18.4 2.8 18.4 5.5C18.4 7.5 20.2 8.6 21.5 9.3C22.9 10 23.4 10.4 23.4 11C23.4 11.9 22.3 12.3 21.3 12.3C19.5 12.3 18.5 11.8 17.7 11.4L17 14.4C17.9 14.8 19.5 15.1 21 15.1C24.8 15.1 27.3 13.2 27.3 10.3ZM11.7 1.2L6.1 14.8H2.3L0.1 3.6C0 3.1 -0.1 2.9 -0.5 2.7C-1.2 2.3 -2.3 2 -3.2 1.8L-3.1 1.2H2.9C3.7 1.2 4.4 1.7 4.6 2.6L6 10.1L9.4 1.2H11.7Z" fill="#1A1F71"/></svg>`;
+  }
+  if(brand==='MASTERCARD'){
+    return `<svg width="30" height="18" viewBox="0 0 36 22" aria-label="Mastercard" style="flex-shrink:0"><circle cx="13" cy="11" r="9" fill="#EB001B"/><circle cx="23" cy="11" r="9" fill="#F79E1B" fill-opacity="0.92"/></svg>`;
+  }
+  return '';
+}
+function copyOrderId(id){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(id).then(()=>showDsToast('Order ID copied: '+id)).catch(()=>showDsToast('Order ID: '+id));
+  }else{
+    showDsToast('Order ID: '+id);
+  }
+}
+function retryFailedOrder(){
+  document.getElementById('page4').style.display='none';
+  document.getElementById('page2').style.display='block';
+  window.scrollTo(0,0);
+}
+function viewPendingOrder(){
+  closeFlow();
+  switchMainView('dashboard');
+}
 function showFinalReceipt(){
-  document.getElementById('page3').style.display='none';document.getElementById('page4').style.display='block';
-  let st=defaultStatus,statusText=st==="Success"?"PAID • APPROVED":st==="Failed"?"FAILED • DECLINED":"PENDING • WAITING",stampClass=st==="Success"?"paid":st==="Failed"?"failed":"pending",reason=st==="Pending"?pendingReason:st==="Failed"?failedReason:`Thank you for choosing ${storeName}`;
-  let d=new Date(),dateStr=d.toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'})+", "+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  document.getElementById('page3').style.display='none';
+  const p4=document.getElementById('page4');
+  p4.style.display='block';
+  p4.scrollTop=0;
+  const st=defaultStatus||'Success';
+  const stKey=st.toLowerCase();
+  const d=new Date();
+  const dateStr=d.toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'})+", "+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
   const isCard=(curPay==='Visa Credit'||curPay==='Debit Card');
   const card=isCard?getSelectedCard():null;
-  const bankPrefix=(card&&card.bank)?card.bank.trim().toUpperCase()+' ':'';
-  const cardLabel=isCard?`${curCardTier.charAt(0).toUpperCase()+curCardTier.slice(1)} (${bankPrefix}${card.brand} •••• ${formatCardMask(card.num,card.brand).slice(-4)})`:curPay;
+  const detectedBrand=isCard?detectCardBrand(card,curPay):'';
+  const last4=isCard?formatCardMask(card.num,detectedBrand||card.brand).slice(-4):'';
+  const payDisplayText=isCard?`Credit Card •••• ${last4}`:curPay;
+  const brandSvg=isCard?getPaymentBrandSvg(detectedBrand):'';
   const amt=parseFloat(String(curPack.price).replace(/[^0-9.]/g,''))||0;
+  const amtFormatted='$'+amt.toLocaleString('en-US',{minimumFractionDigits:amt%1===0?0:2,maximumFractionDigits:2});
   const shouldDeduct=amt>0;
   if(shouldDeduct){
     walletBalance=Math.max(0,Number((walletBalance-amt).toFixed(2)));
@@ -3834,15 +4342,200 @@ function showFinalReceipt(){
   }
   const emailMode=isEmailDelivery(curGame);
   const targetId=verifiedTargetId||curGame.fixedUid;
+  const playerUser=verifiedUser||curGame.fixedUser;
   const refundAt=(st==='Pending'||st==='Failed')?(Date.now()+(refundWindowSecs*1000)):null;
-  const refundNote=(st==='Pending'||st==='Failed')?` • Auto-refund in ${formatRefundLabel(refundWindowSecs)} if unresolved`:'';
-  document.getElementById('resultBox').innerHTML=`<div class="printer-dark-shell"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding:0 4px"><b style="font-size:17px">Receipt</b><span style="font-size:11px;color:#94a3b8">${curOrderId}</span></div><div class="printerTop"><div class="printerSlot"></div></div><div class="receiptWrap2"><div class="receiptPaper2" id="finalPaper"><h2 style="text-align:center;margin:2px 0 8px;letter-spacing:.08em;font-size:20px">${storeName}</h2><hr style="border:0;border-top:1px dashed #cbd5e1;margin-bottom:10px"><div class="r-row2"><span>Order ID</span><b class="mono">${curOrderId}</b></div><div class="r-row2"><span>Date &amp; Time</span><b>${dateStr}</b></div><div class="r-row2"><span>${emailMode?'Delivery Email':'UID Number'}</span><b class="mono">${targetId}</b></div><div class="r-row2"><span>${emailMode?'Recipient':'Username'}</span><b>${verifiedUser||curGame.fixedUser}</b></div><div class="r-row2"><span>Pack Value</span><b>${curPack.name} (${curPack.price})</b></div><div class="r-row2"><span>Card / Pay</span><b>${cardLabel}</b></div><div class="r-row2" style="font-size:15px;border-bottom:0;padding-top:12px"><span>TOTAL</span><b>${curPack.price} USD</b></div><div class="r-row2" style="border-bottom:0;padding-top:0"><span>STATUS</span><b>${statusText}</b></div><div style="position:relative;height:105px;margin-top:8px"><div id="finalStamp" class="stamp ${stampClass}">${st.toUpperCase()}</div><div class="barcode2" style="position:absolute;inset:0;top:30px"></div></div><div style="text-align:center;color:#64748b;font-size:11px;margin-top:6px">${reason}${refundNote}</div></div></div><p style="font-size:11.5px;color:#94a3b8;margin:4px 0 14px">🖨️ Printing your receipt...</p><div style="display:flex;gap:10px"><button onclick="replayReceipt()" style="flex:1;background:rgba(255,255,255,0.1);color:#fff;box-shadow:none;padding:13px">↻ Print again</button><button onclick="closeFlow()" style="flex:1;padding:13px">Done</button></div></div>`;
-  orders.push({game:curGame.name,pack:curPack.name,username:verifiedUser||curGame.fixedUser,uid:targetId,pay:cardLabel,price:curPack.price,amount:amt,id:curOrderId,time:dateStr,desc:reason,status:st,deducted:shouldDeduct,refunded:false,refundAt});
+  const reasonText=st==='Pending'?pendingReason:st==='Failed'?failedReason:`Thank you for choosing ${storeName}`;
+
+  lastReceiptData={
+    orderId:curOrderId,
+    gameName:curGame.name,
+    gamePhoto:curGame.iconPhoto||curGame.photo||'',
+    gameIcon:curGame.icon||'🎮',
+    packName:curPack.name,
+    playerUser,
+    targetId,
+    emailMode,
+    amtFormatted,
+    payDisplayText,
+    detectedBrand,
+    dateStr,
+    status:st,
+    reasonText
+  };
+
+  let heroIconHtml='',heroTitle='',heroSub='',statusBadgeHtml='',ctaHtml='';
+  if(st==='Success'){
+    heroIconHtml=`<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><path class="ds-svg-draw" d="M8 18.5L15 25.5L28 11.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    heroTitle='Congratulations! Order Successful';
+    heroSub=emailMode?'Gift card code delivered to your email':'Your instant top-up has been delivered';
+    statusBadgeHtml=`<span class="ds-status-pill is-success">Delivered ✓</span>`;
+    ctaHtml=`<button type="button" class="ds-btn-primary is-success" onclick="closeFlow()">Shop More →</button>`;
+  }else if(st==='Pending'){
+    heroIconHtml=`<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="11" stroke="#FFFFFF" stroke-width="2.8"/><path class="ds-svg-draw" d="M18 12V18.5L22.5 21" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    heroTitle='Order Pending';
+    heroSub=`Payment is being verified <span class="ds-dots"><i></i><i></i><i></i></span>`;
+    statusBadgeHtml=`<span class="ds-status-pill is-pending">Pending</span>`;
+    ctaHtml=`<button type="button" class="ds-btn-primary is-pending" onclick="viewPendingOrder()">View Order →</button>`;
+  }else{
+    heroIconHtml=`<svg width="32" height="32" viewBox="0 0 36 36" fill="none"><path class="ds-svg-draw" d="M11 11L25 25M25 11L11 25" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/></svg>`;
+    heroTitle='Order Failed';
+    heroSub='Payment could not be completed';
+    statusBadgeHtml=`<span class="ds-status-pill is-failed">Failed</span>`;
+    ctaHtml=`<button type="button" class="ds-btn-primary is-failed" onclick="retryFailedOrder()">Try Again ↻</button>`;
+  }
+
+  const gameThumbHtml=lastReceiptData.gamePhoto
+    ?`<img src="${lastReceiptData.gamePhoto}" alt="${curGame.name}" class="ds-game-thumb">`
+    :`<span style="font-size:15px;line-height:1">${lastReceiptData.gameIcon}</span>`;
+
+  const confettiHtml=st==='Success'?`<div class="ds-confetti-layer" id="dsConfettiLayer">${
+    Array.from({length:18}).map((_,ci)=>{
+      const colors=['#22C55E','#16A34A','#FBBF24','#3B82F6','#EC4899'];
+      const left=(5+((ci*19)%90))+'%';
+      const delay=((ci%6)*0.08).toFixed(2)+'s';
+      return `<span class="ds-confetti-piece" style="left:${left};background:${colors[ci%colors.length]};animation-delay:${delay}"></span>`;
+    }).join('')
+  }</div>`:'';
+
+  const reasonBoxHtml=st==='Failed'?`<div class="ds-reason-box"><span style="font-size:15px;line-height:1.2">⚠️</span><div><b>Failure Reason</b><span>${reasonText}</span></div></div>`:'';
+
+  const rows=[
+    {ico:'🆔',lbl:'Order ID',val:`<span class="mono" style="font-size:12px">${curOrderId}</span><button type="button" class="ds-copy-btn" onclick="copyOrderId('${curOrderId}')" title="Copy Order ID" aria-label="Copy Order ID"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>`},
+    {ico:'🎮',lbl:'Game',val:`${gameThumbHtml}<span>${curGame.name}</span>`},
+    {ico:'💎',lbl:'Pack',val:`<span class="ds-pack-pill">${curPack.name}</span>`},
+    {ico:'👤',lbl:emailMode?'Recipient':'Player Username',val:`<span>${playerUser}</span>`},
+    {ico:'🔑',lbl:emailMode?'Delivery Email':'Player ID',val:`<span class="mono" style="font-size:12px">${targetId}</span>`},
+    {ico:'💵',lbl:'Amount',val:`<span style="font-size:14px;font-weight:800">${amtFormatted}</span>`},
+    {ico:'💳',lbl:'Payment',val:`${brandSvg}<span>${payDisplayText}</span>`},
+    {ico:'🕒',lbl:'Date &amp; Time',val:`<span style="font-size:12px">${dateStr}</span>`},
+    {ico:'📌',lbl:'Status',val:statusBadgeHtml}
+  ];
+
+  document.getElementById('resultBox').innerHTML=`
+    <div class="ds-modal-card ds-state-${stKey} ${st==='Failed'?'is-shake':''}" id="dsResultCard">
+      <div class="ds-top-bar">
+        <div class="ds-brand-lockup">
+          <span class="ds-brand-bag" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/><path d="M13 11l-3 4h4l-2 3"/></svg>
+          </span>
+          <span>Deal Store</span>
+        </div>
+        <button type="button" class="ds-help-btn" onclick="showDsToast('24/7 Support • Auto-refund active on unresolved orders')" title="Help">?</button>
+      </div>
+      <div class="ds-hero-wrap">
+        ${confettiHtml}
+        <div class="ds-icon-stage">
+          <span class="ds-pulse-ring r1"></span>
+          <span class="ds-pulse-ring r2"></span>
+          <div class="ds-circle-badge">${heroIconHtml}</div>
+        </div>
+        <h2 class="ds-hero-title">${heroTitle}</h2>
+        <div class="ds-hero-sub">${heroSub}</div>
+      </div>
+      <div class="ds-receipt-card" id="dsReceiptCaptureArea">
+        ${rows.map((r,idx)=>`<div class="ds-r-row" style="animation-delay:${(0.05*idx).toFixed(2)}s"><div class="ds-r-left"><span class="ds-r-ico">${r.ico}</span><span>${r.lbl}</span></div><div class="ds-r-val">${r.val}</div></div>`).join('')}
+      </div>
+      ${reasonBoxHtml}
+      <div class="ds-actions-stack">
+        ${ctaHtml}
+        <button type="button" class="ds-btn-outline" onclick="downloadOrderReceiptPng()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Download Receipt</span>
+        </button>
+      </div>
+    </div>`;
+
+  const cardLabel=isCard?`${curCardTier.charAt(0).toUpperCase()+curCardTier.slice(1)} (${detectedBrand} •••• ${last4})`:curPay;
+  orders.push({game:curGame.name,pack:curPack.name,username:playerUser,uid:targetId,pay:cardLabel,price:curPack.price,amount:amt,id:curOrderId,time:dateStr,desc:reasonText,status:st,deducted:shouldDeduct,refunded:false,refundAt});
   idbSet('deal_orders',orders);updateHeaderBalanceUI();renderOrders();renderBalanceDashboard();
-  setTimeout(()=>document.getElementById('finalPaper').classList.add('show'),250);
-  setTimeout(()=>document.getElementById('finalStamp').classList.add('show'),1850);
 }
-function replayReceipt(){let p=document.getElementById('finalPaper'),s=document.getElementById('finalStamp');p.classList.remove('show');s.classList.remove('show');setTimeout(()=>p.classList.add('show'),250);setTimeout(()=>s.classList.add('show'),1850);}
+function renderReceiptCanvas3x(data){
+  const scale=3,W=420,hasFail=data.status==='Failed',H=hasFail?660:585;
+  const c=document.createElement('canvas');c.width=W*scale;c.height=H*scale;
+  const ctx=c.getContext('2d');ctx.scale(scale,scale);
+  ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,W,H);
+  // Header Deal Store logo
+  ctx.fillStyle='#16A34A';ctx.beginPath();ctx.roundRect(24,22,30,30,8);ctx.fill();
+  ctx.fillStyle='#FFFFFF';ctx.font='bold 16px sans-serif';ctx.fillText('⚡',31,43);
+  ctx.fillStyle='#0F172A';ctx.font='bold 18px sans-serif';ctx.fillText('Deal Store',64,43);
+  // Status pill top right
+  const pillBg=data.status==='Success'?'#DCFCE7':data.status==='Pending'?'#FEF3C7':'#FEE2E2';
+  const pillFg=data.status==='Success'?'#15803D':data.status==='Pending'?'#B45309':'#B91C1C';
+  const pillTxt=data.status==='Success'?'Delivered ✓':data.status;
+  ctx.fillStyle=pillBg;ctx.beginPath();ctx.roundRect(W-126,24,102,26,13);ctx.fill();
+  ctx.fillStyle=pillFg;ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText(pillTxt,W-75,41);ctx.textAlign='left';
+  // Heading
+  ctx.fillStyle='#0F172A';ctx.font='bold 20px sans-serif';
+  const hTxt=data.status==='Success'?'Order Successful':data.status==='Pending'?'Order Pending':'Order Failed';
+  ctx.fillText(hTxt,24,84);
+  ctx.fillStyle='#64748B';ctx.font='12px sans-serif';ctx.fillText('Official Digital Receipt',24,103);
+  // Receipt Card Box
+  ctx.strokeStyle='#E2E8F0';ctx.lineWidth=1.2;ctx.beginPath();ctx.roundRect(20,120,W-40,396,14);ctx.stroke();
+  const rList=[
+    ['Order ID',data.orderId],
+    ['Game',data.gameName],
+    ['Pack',data.packName],
+    [data.emailMode?'Recipient':'Player Username',data.playerUser],
+    [data.emailMode?'Delivery Email':'Player ID',data.targetId],
+    ['Amount',data.amtFormatted],
+    ['Payment',data.payDisplayText],
+    ['Date & Time',data.dateStr],
+    ['Status',pillTxt]
+  ];
+  rList.forEach((row,idx)=>{
+    const y=152+idx*42;
+    if(idx>0){ctx.strokeStyle='#F1F5F9';ctx.beginPath();ctx.moveTo(34,y-24);ctx.lineTo(W-34,y-24);ctx.stroke();}
+    ctx.fillStyle='#64748B';ctx.font='500 12.5px sans-serif';ctx.textAlign='left';ctx.fillText(row[0],36,y);
+    if(row[0]==='Payment'&&data.detectedBrand){
+      if(data.detectedBrand==='VISA'){
+        ctx.fillStyle='#1A1F71';ctx.font='italic bold 13px sans-serif';ctx.textAlign='right';
+        ctx.fillText('VISA  '+row[1],W-36,y);
+      }else{
+        ctx.fillStyle='#EB001B';ctx.beginPath();ctx.arc(W-176,y-4,6,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#F79E1B';ctx.beginPath();ctx.arc(W-168,y-4,6,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#0F172A';ctx.font='bold 12.5px sans-serif';ctx.textAlign='right';ctx.fillText(row[1],W-36,y);
+      }
+    }else if(row[0]==='Pack'){
+      ctx.fillStyle='#DCFCE7';ctx.beginPath();ctx.roundRect(W-136,y-15,100,22,11);ctx.fill();
+      ctx.fillStyle='#15803D';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText(row[1],W-86,y);
+    }else{
+      ctx.fillStyle=row[0]==='Status'?pillFg:'#0F172A';ctx.font='bold 12.5px sans-serif';ctx.textAlign='right';
+      ctx.fillText(String(row[1]).slice(0,30),W-36,y);
+    }
+  });
+  ctx.textAlign='left';
+  if(hasFail){
+    ctx.fillStyle='#FEF2F2';ctx.beginPath();ctx.roundRect(20,530,W-40,70,10);ctx.fill();
+    ctx.strokeStyle='#FCA5A5';ctx.stroke();
+    ctx.fillStyle='#7F1D1D';ctx.font='bold 12px sans-serif';ctx.fillText('Failure Reason:',34,552);
+    ctx.fillStyle='#991B1B';ctx.font='11.5px sans-serif';ctx.fillText(String(data.reasonText||'').slice(0,56),34,572);
+  }
+  ctx.fillStyle='#94A3B8';ctx.font='11px sans-serif';ctx.textAlign='center';
+  ctx.fillText('Thank you for shopping with Deal Store',W/2,H-20);
+  return c.toDataURL('image/png');
+}
+async function downloadOrderReceiptPng(){
+  if(!lastReceiptData)return;
+  const filename=`DealStore-Receipt-${lastReceiptData.orderId}.png`;
+  try{
+    const target=document.getElementById('dsResultCard');
+    if(window.html2canvas&&target){
+      const canvas=await window.html2canvas(target,{scale:3,backgroundColor:'#FFFFFF',useCORS:true,allowTaint:false,logging:false});
+      const url=canvas.toDataURL('image/png');
+      const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+      showDsToast('Receipt saved');
+      return;
+    }
+  }catch(e){}
+  try{
+    const url=renderReceiptCanvas3x(lastReceiptData);
+    const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+    showDsToast('Receipt saved');
+  }catch(e){
+    showDsToast('Could not save receipt');
+  }
+}
+function replayReceipt(){showFinalReceipt();}
 
 /* ================= UNIFIED BALANCE DASHBOARD & HIDDEN SETTINGS ================= */
 let currentMainView='store';
@@ -3987,22 +4680,24 @@ function renderBalanceDashboard(){
       const statusPill=c.blocked?'BLOCKED':c.frozen?'FROZEN':isActive?'ACTIVE':'TAP TO USE';
       return `<div class="dash-card-slot">
         <div class="dash-vcard tier-${tier}" onclick="selectDashboardCard(${i})" style="${isActive?'outline:2px solid var(--accent);outline-offset:-2px;':''}${photoBg}">
+          ${realCardWavesSvg()}
           ${statusOverlay}
           <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2">
-            <div style="display:flex;align-items:center;gap:10px">
-              <div class="real-chip"></div>
-              <div>
-                <div class="mono" style="font-size:10px;font-weight:700;letter-spacing:.08em">${bankLabel}</div>
-                <div class="mono" style="font-size:8.5px;font-weight:700;letter-spacing:.12em;opacity:.82">CREDIT CARD</div>
-              </div>
+            <div>
+              <div style="font-size:13px;font-weight:900;letter-spacing:.08em;opacity:.96">${bankLabel}</div>
+              <div class="mono" style="font-size:8px;font-weight:700;letter-spacing:.12em;opacity:.78">${tier.toUpperCase()}</div>
             </div>
             <span class="mono" style="font-size:9.5px;padding:3px 7px;border-radius:2px;background:${isActive?'var(--accent)':'rgba(0,0,0,0.48)'};color:${isActive?'var(--btn-text)':'#fff'};font-weight:700">${statusPill}</span>
           </div>
-          <div class="mono" style="font-size:16px;font-weight:700;letter-spacing:.13em;margin:10px 0 4px;position:relative;z-index:2">${mask}</div>
+          <div style="display:flex;align-items:center;gap:10px;position:relative;z-index:2">
+            <div class="real-chip"></div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="opacity:.88"><path d="M8.5 14.5A4 4 0 0 1 8.5 9.5"/><path d="M11.5 17A7.5 7.5 0 0 1 11.5 7"/><path d="M14.5 19.5A11 11 0 0 1 14.5 4.5"/></svg>
+          </div>
+          <div class="real-card-emboss" style="font-size:16px;letter-spacing:.13em;position:relative;z-index:2">${mask}</div>
           <div style="display:flex;justify-content:space-between;align-items:flex-end;font-size:10.5px;position:relative;z-index:2">
-            <div><div style="opacity:.72;font-size:8.5px;text-transform:uppercase;letter-spacing:.08em">${tier} • CARD HOLDER</div><b style="letter-spacing:.05em;font-size:11.5px">${holder}</b></div>
+            <div><b style="letter-spacing:.06em;font-size:11.5px">${holder}</b></div>
             <div style="display:flex;align-items:flex-end;gap:12px">
-              <div style="text-align:right"><div style="opacity:.72;font-size:8px;letter-spacing:.06em">VALID THRU</div><b class="mono" style="font-size:11px">${exp}</b></div>
+              <div style="text-align:right;line-height:1.15"><div style="opacity:.75;font-size:7.5px;letter-spacing:.06em">VALID THRU</div><b class="mono" style="font-size:11px">${exp}</b></div>
               ${logoHtml}
             </div>
           </div>
@@ -4220,6 +4915,8 @@ async function initStore(){
   const sth=await idbGet('deal_theme');if(sth)currentTheme=sth;
   const sc=await idbGet('deal_concept');if(sc)currentConcept=sc;
   const ss=await idbGet('deal_default_status');if(ss)defaultStatus=ss;
+  const prsn=await idbGet('deal_pending_reason');if(prsn)pendingReason=prsn;
+  const frsn=await idbGet('deal_failed_reason');if(frsn)failedReason=frsn;
   const dcn=await idbGet('deal_default_card_name');if(dcn)defaultCardName=dcn;
   const cbl=await idbGet('deal_card_brand_label');if(cbl)cardBrandLabel=cbl;
   const scards=await idbGet('deal_saved_cards');if(Array.isArray(scards)&&scards.length)savedCards=scards.slice(0,10);
@@ -4228,6 +4925,10 @@ async function initStore(){
   const wt=await idbGet('deal_wallet_txs');if(Array.isArray(wt))walletTxs=wt;
   const rs=await idbGet('deal_refund_secs');if(rs!==null&&!isNaN(Number(rs)))refundWindowSecs=Math.min(300,Math.max(30,Number(rs)));
   const pci=await idbGet('deal_pref_card_idx');if(pci!==null&&!isNaN(Number(pci)))preferredCheckoutCardGlobalIdx=Number(pci);
+  const pc=await idbGet('deal_payCard');if(pc!==null)safeLSSet('deal_payCard',pc);
+  const pa=await idbGet('deal_payApple');if(pa!==null)safeLSSet('deal_payApple',pa);
+  const pu=await idbGet('deal_payUsdt');if(pu!==null)safeLSSet('deal_payUsdt',pu);
+  const pb=await idbGet('deal_payBtc');if(pb!==null)safeLSSet('deal_payBtc',pb);
 
   processPendingRefunds();
   setInterval(processPendingRefunds,5000);
