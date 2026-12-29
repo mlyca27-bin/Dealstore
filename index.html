@@ -15,7 +15,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
-<style data-stitch-css-vh="dc5c7f3134fde11b===
+<style data-stitch-css-vh="adda06417a0202da===
 :root{
   --bg-base:#FFFFFF;
   --surface-1:#F8FAFC;
@@ -1158,8 +1158,11 @@ button:active{transform:scale(.98)}
   background:#FEF2F2;border:1px solid #FCA5A5;border-radius:12px;
   padding:11px 13px;margin-bottom:14px;display:flex;align-items:flex-start;gap:9px;
   color:#991B1B;font-size:12px;line-height:1.45;text-align:left;
+  height:auto;max-height:none;overflow:visible;
 }
 .ds-reason-box b{display:block;font-size:12px;color:#7F1D1D;margin-bottom:2px}
+.ds-reason-box-body{min-width:0;flex:1}
+.ds-reason-text{display:block;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
 
 .ds-actions-stack{display:flex;flex-direction:column;gap:9px}
 .ds-btn-primary{
@@ -1707,6 +1710,54 @@ body.wallet-mode .app-main{width:100% !important;margin:0 !important;padding:0 !
   width:32px;height:32px;border-radius:50%;border:1px solid #E2E8F0;
   background:#F8FAFC;color:#0F172A;display:flex;align-items:center;justify-content:center;cursor:pointer;
 }
+.wl-modal-backdrop.open .wl-modal-box{
+  animation:wlSheetUp .26s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes wlSheetUp{
+  from{transform:translateY(28px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+.wl-add-card-trigger{
+  width:100%;margin-top:14px;padding:13px 16px;border-radius:15px;
+  border:1.5px dashed #CBD5E1;background:#FFFFFF;color:#0F172A;
+  font-size:14px;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:border-color .15s,background .15s,color .15s;
+}
+.wl-add-card-trigger:hover{border-color:#2563EB;background:#EFF6FF;color:#2563EB}
+.wl-opt-list{display:flex;flex-direction:column;gap:10px}
+.wl-opt-card{
+  width:100%;text-align:left;padding:13px 14px;border-radius:15px;
+  border:1px solid #E2E8F0;background:#F8FAFC;color:#0F172A;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  cursor:pointer;transition:border-color .15s,background .15s,transform .12s;
+}
+.wl-opt-card:hover{border-color:#2563EB;background:#EFF6FF}
+.wl-opt-card:active{transform:scale(.99)}
+.wl-opt-left{display:flex;align-items:center;gap:12px;min-width:0}
+.wl-opt-ico{
+  width:40px;height:40px;border-radius:12px;background:#FFFFFF;border:1px solid #E2E8F0;
+  color:#2563EB;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.wl-opt-title{font-size:14px;font-weight:700;color:#0F172A}
+.wl-opt-sub{font-size:11.5px;color:#64748B;margin-top:2px}
+.wl-amt-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
+.wl-amt-chip{
+  padding:8px 4px;border-radius:10px;border:1px solid #E2E8F0;background:#F8FAFC;
+  color:#0F172A;font-size:12.5px;font-weight:700;cursor:pointer;text-align:center;
+}
+.wl-amt-chip.active{background:#2563EB;border-color:#2563EB;color:#FFFFFF}
+.wl-back-pill{
+  display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;
+  border:1px solid #E2E8F0;background:#F8FAFC;color:#475569;font-size:12px;font-weight:700;
+  cursor:pointer;
+}
+.wl-back-pill:hover{background:#F1F5F9;color:#0F172A}
+.wl-spinner{
+  width:44px;height:44px;border-radius:50%;border:3.5px solid #E2E8F0;border-top-color:#2563EB;
+  animation:wlSpin .8s linear infinite;margin:0 auto 14px;
+}
+@keyframes wlSpin{to{transform:rotate(360deg)}}
 
 /* RESPONSIVE */
 @media (max-width:1100px){
@@ -2892,8 +2943,11 @@ button:active{transform:scale(.98)}
   background:#FEF2F2;border:1px solid #FCA5A5;border-radius:12px;
   padding:11px 13px;margin-bottom:14px;display:flex;align-items:flex-start;gap:9px;
   color:#991B1B;font-size:12px;line-height:1.45;text-align:left;
+  height:auto;max-height:none;overflow:visible;
 }
 .ds-reason-box b{display:block;font-size:12px;color:#7F1D1D;margin-bottom:2px}
+.ds-reason-box-body{min-width:0;flex:1}
+.ds-reason-text{display:block;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
 
 .ds-actions-stack{display:flex;flex-direction:column;gap:9px}
 .ds-btn-primary{
@@ -3441,6 +3495,54 @@ body.wallet-mode .app-main{width:100% !important;margin:0 !important;padding:0 !
   width:32px;height:32px;border-radius:50%;border:1px solid #E2E8F0;
   background:#F8FAFC;color:#0F172A;display:flex;align-items:center;justify-content:center;cursor:pointer;
 }
+.wl-modal-backdrop.open .wl-modal-box{
+  animation:wlSheetUp .26s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes wlSheetUp{
+  from{transform:translateY(28px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+.wl-add-card-trigger{
+  width:100%;margin-top:14px;padding:13px 16px;border-radius:15px;
+  border:1.5px dashed #CBD5E1;background:#FFFFFF;color:#0F172A;
+  font-size:14px;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:border-color .15s,background .15s,color .15s;
+}
+.wl-add-card-trigger:hover{border-color:#2563EB;background:#EFF6FF;color:#2563EB}
+.wl-opt-list{display:flex;flex-direction:column;gap:10px}
+.wl-opt-card{
+  width:100%;text-align:left;padding:13px 14px;border-radius:15px;
+  border:1px solid #E2E8F0;background:#F8FAFC;color:#0F172A;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  cursor:pointer;transition:border-color .15s,background .15s,transform .12s;
+}
+.wl-opt-card:hover{border-color:#2563EB;background:#EFF6FF}
+.wl-opt-card:active{transform:scale(.99)}
+.wl-opt-left{display:flex;align-items:center;gap:12px;min-width:0}
+.wl-opt-ico{
+  width:40px;height:40px;border-radius:12px;background:#FFFFFF;border:1px solid #E2E8F0;
+  color:#2563EB;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.wl-opt-title{font-size:14px;font-weight:700;color:#0F172A}
+.wl-opt-sub{font-size:11.5px;color:#64748B;margin-top:2px}
+.wl-amt-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
+.wl-amt-chip{
+  padding:8px 4px;border-radius:10px;border:1px solid #E2E8F0;background:#F8FAFC;
+  color:#0F172A;font-size:12.5px;font-weight:700;cursor:pointer;text-align:center;
+}
+.wl-amt-chip.active{background:#2563EB;border-color:#2563EB;color:#FFFFFF}
+.wl-back-pill{
+  display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;
+  border:1px solid #E2E8F0;background:#F8FAFC;color:#475569;font-size:12px;font-weight:700;
+  cursor:pointer;
+}
+.wl-back-pill:hover{background:#F1F5F9;color:#0F172A}
+.wl-spinner{
+  width:44px;height:44px;border-radius:50%;border:3.5px solid #E2E8F0;border-top-color:#2563EB;
+  animation:wlSpin .8s linear infinite;margin:0 auto 14px;
+}
+@keyframes wlSpin{to{transform:rotate(360deg)}}
 
 /* RESPONSIVE */
 @media (max-width:1100px){
@@ -4077,46 +4179,10 @@ html, body {
             <div id="dashHeroCardHub"></div>
           </div>
 
-          <!-- Add New Card with Live Preview -->
-          <div class="wl-card-box" id="wlAddCardBox" style="margin-top:14px">
-            <div class="wl-sec-head" style="margin-bottom:10px">
-              <div class="wl-sec-title" style="font-size:15px">Add New Card</div>
-              <span class="wl-sec-sub">Live preview</span>
-            </div>
-            <div id="wlNewCardLivePreview" style="max-width:360px;margin:0 auto"></div>
-            <div class="wl-form-grid">
-              <div class="wl-field full">
-                <label for="wlNewCardNum">Card Number</label>
-                <input type="text" id="wlNewCardNum" inputmode="numeric" maxlength="19" placeholder="4532 8910 2345 6789" oninput="onNewCardInput()">
-              </div>
-              <div class="wl-field full">
-                <label for="wlNewCardName">Cardholder Name</label>
-                <input type="text" id="wlNewCardName" maxlength="28" placeholder="ABDULLAH YUSUF" oninput="onNewCardInput()">
-              </div>
-              <div class="wl-field">
-                <label for="wlNewCardExp">Expiry (MM/YY)</label>
-                <input type="text" id="wlNewCardExp" inputmode="numeric" maxlength="5" placeholder="08/30" oninput="onNewCardInput()">
-              </div>
-              <div class="wl-field">
-                <label for="wlNewCardCvv">CVV</label>
-                <input type="text" id="wlNewCardCvv" inputmode="numeric" maxlength="4" placeholder="842" oninput="onNewCardInput()">
-              </div>
-              <div class="wl-field full">
-                <label for="wlNewCardColor">Card Style</label>
-                <select id="wlNewCardColor" onchange="onNewCardInput()">
-                  <option value="orange">Sunset Orange</option>
-                  <option value="emerald">Emerald Green</option>
-                  <option value="navy">Midnight Navy</option>
-                  <option value="blue">Royal Blue</option>
-                  <option value="purple">Royal Violet</option>
-                </select>
-              </div>
-            </div>
-            <button type="button" class="wl-btn-primary" onclick="saveNewWalletCard()">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
-              <span>Save Card to Wallet</span>
-            </button>
-          </div>
+          <button type="button" class="wl-add-card-trigger" id="wlAddCardTriggerBtn" onclick="openAddCardSheet()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>Add New Card</span>
+          </button>
         </div>
 
         <!-- RECENT TRANSACTIONS SECTION -->
@@ -4308,6 +4374,23 @@ html, body {
             <button type="button" onclick="clearWalletBrandImg(&#39;photo&#39;)" class="btn-small">Clear Photo</button>
           </div>
           <button type="button" onclick="saveAdminWalletBranding()" class="btn-save" style="margin-top:10px">✅ SAVE WALLET BRANDING</button>
+        </div>
+
+        <div class="admin-card" style="border-color:var(--border-strong)">
+          <b style="color:var(--accent);font-size:13.5px">🪙 USDT / Crypto Deposit Settings</b>
+          <p style="font-size:11px;color:var(--text-muted);margin:3px 0 8px">Shows in Wallet → Add Money → QR Code. Updates live immediately after saving.</p>
+          <label>Network Name</label>
+          <input type="text" id="adminUsdtNetworkInput" placeholder="USDT (TRC20)" oninput="previewAdminUsdtSettings()">
+          <label>USDT Wallet Key / Address</label>
+          <input type="text" id="adminUsdtKeyInput" placeholder="Paste your TRC20 wallet address..." oninput="previewAdminUsdtSettings()">
+          <label>USDT QR Code (Image Upload)</label>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:4px">
+            <input type="file" id="adminUsdtQrInput" accept="image/*" style="margin:0;flex:1" onchange="uploadAdminUsdtQr(event)">
+            <button type="button" onclick="clearAdminUsdtQr()" class="btn-small">Clear QR</button>
+          </div>
+          <label style="margin-top:10px">Live Preview (How it looks in Add Money → QR Code)</label>
+          <div id="adminUsdtPreviewBox" style="margin-top:6px;padding:12px;border-radius:10px;background:#FFFFFF;border:1px solid #E2E8F0;color:#0F172A;text-align:center"></div>
+          <button type="button" onclick="saveAdminUsdtSettings()" class="btn-save" style="margin-top:10px">✅ SAVE USDT SETTINGS</button>
         </div>
 
         <div class="admin-card">
@@ -4660,7 +4743,7 @@ function openDB(){
 async function idbGet(key){
   try{const db=await openDB();if(!db)return null;return await new Promise(res=>{const req=db.transaction(DB_STORE,'readonly').objectStore(DB_STORE).get(key);req.onsuccess=()=>res(req.result!==undefined?req.result:null);req.onerror=()=>res(null);});}catch(e){return null;}
 }
-const SMALL_LS_KEYS=new Set(['deal_theme','deal_concept','deal_store_name','deal_store_tagline','deal_default_status','deal_contact','deal_address','deal_pending_reason','deal_failed_reason']);
+const SMALL_LS_KEYS=new Set(['deal_theme','deal_concept','deal_store_name','deal_store_tagline','deal_default_status','deal_contact','deal_address','deal_pending_reason','deal_failed_reason','deal_wallet_usdt_key','deal_wallet_usdt_network']);
 async function idbSet(key,val){
   try{const db=await openDB();if(db){await new Promise(res=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(val,key);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false);});}}catch(e){}
   if(SMALL_LS_KEYS.has(key)){try{localStorage.setItem(key,typeof val==='string'?val:JSON.stringify(val));}catch(e){}}
@@ -5769,7 +5852,8 @@ function showFinalReceipt(){
     }).join('')
   }</div>`:'';
 
-  const reasonBoxHtml=st==='Failed'?`<div class="ds-reason-box"><span style="display:inline-flex;align-items:center;color:#B91C1C;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div><b>Failure Reason</b><span>${reasonText}</span></div></div>`:'';
+  const safeReasonHtml=String(reasonText||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const reasonBoxHtml=st==='Failed'?`<div class="ds-reason-box"><span style="display:inline-flex;align-items:center;color:#B91C1C;flex-shrink:0;margin-top:2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div class="ds-reason-box-body"><b>Failure Reason</b><span class="ds-reason-text">${safeReasonHtml}</span></div></div>`:'';
 
   const rSvg=(d)=>`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const rows=[
@@ -5838,10 +5922,55 @@ function loadImgForReceipt(src){
     img.src=src;
   });
 }
+function wrapReceiptLines(ctx,text,maxWidth){
+  const raw=String(text||'Payment could not be completed').replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+  const paragraphs=raw.split('\n');
+  const lines=[];
+  for(const para of paragraphs){
+    if(para===''){lines.push('');continue;}
+    const words=para.split(' ');
+    let current='';
+    for(let i=0;i<words.length;i++){
+      const word=words[i];
+      const test=current===''?word:(current+' '+word);
+      if(ctx.measureText(test).width<=maxWidth){
+        current=test;
+      }else{
+        if(current!==''){lines.push(current);current='';}
+        if(ctx.measureText(word).width<=maxWidth){
+          current=word;
+        }else{
+          let chunk='';
+          for(const ch of word){
+            if(ctx.measureText(chunk+ch).width<=maxWidth){
+              chunk+=ch;
+            }else{
+              if(chunk)lines.push(chunk);
+              chunk=ch;
+            }
+          }
+          current=chunk;
+        }
+      }
+    }
+    if(current!==''||para===''){lines.push(current);}
+  }
+  return lines.length?lines:['Payment could not be completed'];
+}
 async function renderReceiptCanvas3x(data){
-  const scale=3,W=460,hasFail=data.status==='Failed',H=hasFail?760:690;
-  const c=document.createElement('canvas');c.width=W*scale;c.height=H*scale;
-  const ctx=c.getContext('2d');ctx.scale(scale,scale);
+  const scale=3,W=460,hasFail=data.status==='Failed';
+  const c=document.createElement('canvas');c.width=W*scale;
+  const ctx=c.getContext('2d');
+  let reasonLines=[],reasonBoxH=0,footerTop=612,H=690;
+  if(hasFail){
+    ctx.font='11.5px sans-serif';
+    reasonLines=wrapReceiptLines(ctx,data.reasonText||'Payment could not be completed',W-88);
+    reasonBoxH=Math.max(62,42+reasonLines.length*16+4);
+    footerTop=610+reasonBoxH+12;
+    H=footerTop+76;
+  }
+  c.height=H*scale;
+  ctx.scale(scale,scale);
   // Outer soft background + crisp white receipt sheet
   ctx.fillStyle='#F8FAFC';ctx.fillRect(0,0,W,H);
   ctx.fillStyle='#FFFFFF';
@@ -5953,13 +6082,14 @@ async function renderReceiptCanvas3x(data){
   });
   ctx.textAlign='left';
 
-  let footerTop=612;
   if(hasFail){
-    ctx.fillStyle='#FEF2F2';ctx.beginPath();ctx.roundRect(32,610,W-64,62,10);ctx.fill();
+    ctx.fillStyle='#FEF2F2';ctx.beginPath();ctx.roundRect(32,610,W-64,reasonBoxH,10);ctx.fill();
     ctx.strokeStyle='#FCA5A5';ctx.lineWidth=1;ctx.stroke();
     ctx.fillStyle='#7F1D1D';ctx.font='bold 12px sans-serif';ctx.fillText('Failure Reason:',44,632);
-    ctx.fillStyle='#991B1B';ctx.font='11.5px sans-serif';ctx.fillText(String(data.reasonText||'Payment could not be completed').slice(0,56),44,652);
-    footerTop=684;
+    ctx.fillStyle='#991B1B';ctx.font='11.5px sans-serif';
+    reasonLines.forEach((ln,idx)=>{
+      if(ln)ctx.fillText(ln,44,652+idx*16);
+    });
   }
 
   // Subtle Receipt Barcode + Footer Note
@@ -6011,9 +6141,80 @@ let walletLogoMode=safeLSGet('deal_wallet_logo_mode','text');
 let walletFont=safeLSGet('deal_wallet_font',"'Plus Jakarta Sans', sans-serif");
 let walletLogoPng=safeLSGet('deal_wallet_logo_png','');
 let walletLogoPhoto=safeLSGet('deal_wallet_logo_photo','');
+let walletUsdtQr=safeLSGet('deal_wallet_usdt_qr','');
+let walletUsdtKey=safeLSGet('deal_wallet_usdt_key','');
+let walletUsdtNetwork=safeLSGet('deal_wallet_usdt_network','USDT (TRC20)');
 let walletBottomTab='home';
 let heroLimitOpen=false;
 let lastDisplayedBalance=null;
+
+function renderAdminUsdtUI(){
+  const netInp=document.getElementById('adminUsdtNetworkInput');
+  const keyInp=document.getElementById('adminUsdtKeyInput');
+  if(netInp)netInp.value=walletUsdtNetwork||'USDT (TRC20)';
+  if(keyInp)keyInp.value=walletUsdtKey||'';
+  previewAdminUsdtSettings();
+}
+function previewAdminUsdtSettings(){
+  const box=document.getElementById('adminUsdtPreviewBox');
+  if(!box)return;
+  const net=(document.getElementById('adminUsdtNetworkInput')?.value||walletUsdtNetwork||'USDT (TRC20)').trim();
+  const key=(document.getElementById('adminUsdtKeyInput')?.value??walletUsdtKey??'').trim();
+  const esc=(v)=>String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  box.innerHTML=`
+    <div style="font-size:12px;font-weight:800;color:#0F172A;margin-bottom:8px">${esc(net)}</div>
+    ${walletUsdtQr
+      ?`<div style="display:inline-block;padding:8px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px"><img src="${walletUsdtQr}" alt="QR Preview" style="width:110px;height:110px;object-fit:contain;display:block"></div>`
+      :`<div style="padding:18px;background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:8px;color:#64748B;font-size:11px;font-weight:600">QR not set yet</div>`}
+    <div style="margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#334155;word-break:break-all">${key?esc(key):'<span style="color:#94A3B8">No wallet address set</span>'}</div>`;
+}
+function uploadAdminUsdtQr(ev){
+  const file=ev?.target?.files?.[0];
+  if(!file)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const dataUrl=e.target.result;
+    if(file.size<=1200000){
+      walletUsdtQr=dataUrl;
+      idbSet('deal_wallet_usdt_qr',walletUsdtQr);
+      previewAdminUsdtSettings();
+      if(document.getElementById('wlQrViewBox'))showAddMoneyQrView();
+    }else{
+      const img=new Image();
+      img.onload=()=>{
+        let w=img.width,h=img.height;
+        if(w>900){h=Math.round(h*900/w);w=900;}
+        const c=document.createElement('canvas');c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0,w,h);
+        walletUsdtQr=c.toDataURL('image/png');
+        idbSet('deal_wallet_usdt_qr',walletUsdtQr);
+        previewAdminUsdtSettings();
+        if(document.getElementById('wlQrViewBox'))showAddMoneyQrView();
+      };
+      img.src=dataUrl;
+    }
+  };
+  r.readAsDataURL(file);
+}
+function clearAdminUsdtQr(){
+  walletUsdtQr='';
+  idbSet('deal_wallet_usdt_qr','');
+  const inp=document.getElementById('adminUsdtQrInput');if(inp)inp.value='';
+  previewAdminUsdtSettings();
+  if(document.getElementById('wlQrViewBox'))showAddMoneyQrView();
+}
+async function saveAdminUsdtSettings(){
+  walletUsdtNetwork=(document.getElementById('adminUsdtNetworkInput')?.value||'').trim()||'USDT (TRC20)';
+  walletUsdtKey=(document.getElementById('adminUsdtKeyInput')?.value||'').trim();
+  safeLSSet('deal_wallet_usdt_network',walletUsdtNetwork);
+  safeLSSet('deal_wallet_usdt_key',walletUsdtKey);
+  await idbSet('deal_wallet_usdt_network',walletUsdtNetwork);
+  await idbSet('deal_wallet_usdt_key',walletUsdtKey);
+  await idbSet('deal_wallet_usdt_qr',walletUsdtQr||'');
+  previewAdminUsdtSettings();
+  if(document.getElementById('wlQrViewBox'))showAddMoneyQrView();
+  alert('✅ USDT Deposit Settings Saved!');
+}
 
 function walletEmvChipSvg(w=42,h=30){
   return `<svg width="${w}" height="${h}" viewBox="0 0 44 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -6232,7 +6433,8 @@ function getUnifiedTxs(){
       time:o.time||'Just now',
       status:st,
       type:o.refunded?'Credit':'Order',
-      amount:amt
+      amount:amt,
+      desc:o.desc||''
     };
   });
   return [...mappedOrders,...walletTxs];
@@ -6466,7 +6668,8 @@ function renderBalanceDashboard(){
       const icoSvg=isCredit
         ?`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>`
         :`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>`;
-      return `<div class="wl-tx-item">
+      const safeTxId=String(t.id||'').replace(/'/g,"\\'");
+      return `<div class="wl-tx-item" onclick="openWalletTxReceipt('${safeTxId}')" style="cursor:pointer" role="button" tabindex="0">
         <div class="wl-tx-left">
           <div class="wl-tx-ico ${isCredit?'in':'out'}">${icoSvg}</div>
           <div style="min-width:0">
@@ -6629,12 +6832,57 @@ async function saveNewWalletCard(){
   safeLSSet('deal_saved_cards',JSON.stringify(savedCards));
   await idbSet('deal_saved_cards',savedCards);
   await idbSet('deal_pref_card_idx',0);
-  document.getElementById('wlNewCardNum').value='';
-  document.getElementById('wlNewCardName').value='';
-  document.getElementById('wlNewCardExp').value='';
-  document.getElementById('wlNewCardCvv').value='';
+  const numEl=document.getElementById('wlNewCardNum');if(numEl)numEl.value='';
+  const nmEl=document.getElementById('wlNewCardName');if(nmEl)nmEl.value='';
+  const exEl=document.getElementById('wlNewCardExp');if(exEl)exEl.value='';
+  const cvEl=document.getElementById('wlNewCardCvv');if(cvEl)cvEl.value='';
+  closeWalletModal();
   renderBalanceDashboard();
   showDsToast('Card added to wallet');
+}
+
+function openAddCardSheet(){
+  const b=document.getElementById('wlModalBackdrop');
+  const c=document.getElementById('wlModalContent');
+  if(!b||!c)return;
+  const closeBtn=`<button type="button" class="wl-close-x" onclick="closeWalletModal()" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>`;
+  c.innerHTML=`
+    <div class="wl-modal-head"><h3>Add New Card</h3>${closeBtn}</div>
+    <div id="wlNewCardLivePreview" style="max-width:360px;margin:0 auto"></div>
+    <div class="wl-form-grid">
+      <div class="wl-field full">
+        <label for="wlNewCardNum">Card Number</label>
+        <input type="text" id="wlNewCardNum" inputmode="numeric" maxlength="19" placeholder="4532 8910 2345 6789" oninput="onNewCardInput()">
+      </div>
+      <div class="wl-field full">
+        <label for="wlNewCardName">Cardholder Name</label>
+        <input type="text" id="wlNewCardName" maxlength="28" placeholder="ABDULLAH YUSUF" oninput="onNewCardInput()">
+      </div>
+      <div class="wl-field">
+        <label for="wlNewCardExp">Expiry (MM/YY)</label>
+        <input type="text" id="wlNewCardExp" inputmode="numeric" maxlength="5" placeholder="08/30" oninput="onNewCardInput()">
+      </div>
+      <div class="wl-field">
+        <label for="wlNewCardCvv">CVV</label>
+        <input type="text" id="wlNewCardCvv" inputmode="numeric" maxlength="4" placeholder="842" oninput="onNewCardInput()">
+      </div>
+      <div class="wl-field full">
+        <label for="wlNewCardColor">Card Style</label>
+        <select id="wlNewCardColor" onchange="onNewCardInput()">
+          <option value="orange">Sunset Orange</option>
+          <option value="emerald">Emerald Green</option>
+          <option value="navy">Midnight Navy</option>
+          <option value="blue">Royal Blue</option>
+          <option value="purple">Royal Violet</option>
+        </select>
+      </div>
+    </div>
+    <button type="button" class="wl-btn-primary" onclick="saveNewWalletCard()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span>Save Card to Wallet</span>
+    </button>`;
+  b.classList.add('open');
+  onNewCardInput();
 }
 
 function setWalletBottomTab(tab,scrollToAdd=false){
@@ -6658,8 +6906,8 @@ function setWalletBottomTab(tab,scrollToAdd=false){
     if(secHist)secHist.style.display='block';
     if(secProf)secProf.style.display='none';
     if(tab==='cards'){
-      const target=scrollToAdd?document.getElementById('wlAddCardBox'):secCards;
-      if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+      if(secCards)secCards.scrollIntoView({behavior:'smooth',block:'start'});
+      if(scrollToAdd)openAddCardSheet();
     }else if(tab==='history'&&secHist){
       secHist.scrollIntoView({behavior:'smooth',block:'start'});
     }else{
@@ -6673,16 +6921,232 @@ function closeWalletModal(){
   if(b)b.classList.remove('open');
 }
 
+const wlCloseBtnHtml=`<button type="button" class="wl-close-x" onclick="closeWalletModal()" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>`;
+let appleDepositAmt=250;
+
+function showAddMoneyOptions(){
+  const c=document.getElementById('wlModalContent');if(!c)return;
+  const net=(walletUsdtNetwork||'USDT (TRC20)').trim();
+  const esc=(v)=>String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  c.innerHTML=`<div class="wl-modal-head"><h3>Add Money</h3>${wlCloseBtnHtml}</div>
+    <p style="font-size:12.5px;color:#64748B;margin:0 0 12px">Choose how you want to add funds to your wallet:</p>
+    <div class="wl-opt-list">
+      <button type="button" class="wl-opt-card" onclick="showAddMoneyBankForm()">
+        <div class="wl-opt-left">
+          <div class="wl-opt-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg></div>
+          <div><div class="wl-opt-title">Bank Transfer</div><div class="wl-opt-sub">Instant bank, linked card or Apple Pay</div></div>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button type="button" class="wl-opt-card" onclick="showAddMoneyQrView()">
+        <div class="wl-opt-left">
+          <div class="wl-opt-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M17 17h4v4h-4z"/><path d="M14 20h2"/></svg></div>
+          <div><div class="wl-opt-title">QR Code (${esc(net)})</div><div class="wl-opt-sub">Scan QR or copy TRC20 wallet address</div></div>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button type="button" class="wl-opt-card" onclick="showAddMoneyAppleStep1()">
+        <div class="wl-opt-left">
+          <div class="wl-opt-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+          <div><div class="wl-opt-title">Apple / iTunes Card</div><div class="wl-opt-sub">Redeem gift card balance directly</div></div>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>`;
+}
+
+function showAddMoneyBankForm(){
+  const c=document.getElementById('wlModalContent');if(!c)return;
+  c.innerHTML=`<div class="wl-modal-head"><div style="display:flex;align-items:center;gap:8px"><button type="button" class="wl-back-pill" onclick="showAddMoneyOptions()">← Back</button><h3 style="margin:0">Bank Transfer</h3></div>${wlCloseBtnHtml}</div>
+    <div class="wl-field"><label>Amount (USD)</label><input type="number" id="wlAddAmt" value="250" min="1" step="0.01"></div>
+    <div class="wl-field" style="margin-top:10px"><label>Deposit Method</label><select id="wlAddMethod"><option>Instant Bank Transfer</option><option>Linked Visa / Mastercard</option><option>Apple Pay Express</option></select></div>
+    <button type="button" class="wl-btn-primary" onclick="submitWalletAddMoney()">Confirm Deposit</button>`;
+}
+
+function showAddMoneyQrView(){
+  const c=document.getElementById('wlModalContent');if(!c)return;
+  const net=(walletUsdtNetwork||'USDT (TRC20)').trim();
+  const key=(walletUsdtKey||'').trim();
+  const esc=(v)=>String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  c.innerHTML=`<div class="wl-modal-head"><div style="display:flex;align-items:center;gap:8px"><button type="button" class="wl-back-pill" onclick="showAddMoneyOptions()">← Back</button><h3 style="margin:0">${esc(net)}</h3></div>${wlCloseBtnHtml}</div>
+    <div id="wlQrViewBox" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:18px 16px;text-align:center">
+      ${walletUsdtQr
+        ?`<div style="display:inline-block;background:#FFFFFF;padding:14px;border-radius:14px;border:1px solid #F1F5F9"><img id="wlUsdtQrImg" src="${walletUsdtQr}" alt="${esc(net)} QR Code" style="width:220px;height:220px;object-fit:contain;display:block;image-rendering:pixelated"></div>`
+        :`<div id="wlUsdtQrEmpty" style="padding:44px 16px;background:#F8FAFC;border:1.5px dashed #CBD5E1;border-radius:14px;color:#64748B;font-size:13.5px;font-weight:700">QR not set yet</div>`}
+      <div style="margin-top:14px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:10px 12px">
+        <div style="font-size:10.5px;font-weight:700;color:#64748B;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px">Wallet Address</div>
+        <div id="wlUsdtKeyDisplay" class="mono" style="font-size:12px;font-weight:700;color:#0F172A;word-break:break-all;user-select:all">${key?esc(key):'<span style="color:#94A3B8;font-weight:500">Address not set yet</span>'}</div>
+      </div>
+      <button type="button" class="wl-btn-primary" id="wlCopyUsdtBtn" style="margin-top:12px" onclick="copyUsdtWalletAddress()" ${key?'':'disabled'}>Copy Address</button>
+      <div style="margin-top:10px;font-size:11.5px;font-weight:600;color:#B45309;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:8px 10px">Send only USDT on TRC20 network to this address.</div>
+    </div>`;
+}
+
+function copyUsdtWalletAddress(){
+  const key=(walletUsdtKey||'').trim();
+  if(!key){showDsToast('Address not set yet');return;}
+  try{navigator.clipboard.writeText(key);}catch(e){}
+  const btn=document.getElementById('wlCopyUsdtBtn');
+  if(btn){
+    btn.textContent='Copied';
+    setTimeout(()=>{if(btn)btn.textContent='Copy Address';},2000);
+  }
+  showDsToast('Address copied');
+}
+
+function showAddMoneyAppleStep1(){
+  const c=document.getElementById('wlModalContent');if(!c)return;
+  const presets=[10,25,50,100,250];
+  c.innerHTML=`<div class="wl-modal-head"><div style="display:flex;align-items:center;gap:8px"><button type="button" class="wl-back-pill" onclick="showAddMoneyOptions()">← Back</button><h3 style="margin:0">Apple / iTunes Card</h3></div>${wlCloseBtnHtml}</div>
+    <p style="font-size:12.5px;color:#64748B;margin:0 0 10px">Step 1: Select or enter the card amount (USD)</p>
+    <div class="wl-amt-chips" id="wlAppleChips">
+      ${presets.map(p=>`<button type="button" class="wl-amt-chip ${appleDepositAmt===p?'active':''}" onclick="selectAppleAmtChip(${p},this)">$${p}</button>`).join('')}
+    </div>
+    <div class="wl-field"><label for="wlAppleAmtInput">Custom Amount (USD)</label><input type="number" id="wlAppleAmtInput" value="${appleDepositAmt}" min="1" step="0.01" oninput="document.querySelectorAll('#wlAppleChips .wl-amt-chip').forEach(b=>b.classList.remove('active'))"></div>
+    <button type="button" class="wl-btn-primary" onclick="showAddMoneyAppleStep2()">Continue</button>`;
+}
+
+function selectAppleAmtChip(val,btn){
+  appleDepositAmt=val;
+  const inp=document.getElementById('wlAppleAmtInput');
+  if(inp)inp.value=val;
+  document.querySelectorAll('#wlAppleChips .wl-amt-chip').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+}
+
+function showAddMoneyAppleStep2(){
+  const inp=document.getElementById('wlAppleAmtInput');
+  const amt=parseFloat(inp?inp.value:appleDepositAmt);
+  if(isNaN(amt)||amt<=0){showDsToast('Enter a valid amount');return;}
+  appleDepositAmt=amt;
+  const c=document.getElementById('wlModalContent');if(!c)return;
+  c.innerHTML=`<div class="wl-modal-head"><div style="display:flex;align-items:center;gap:8px"><button type="button" class="wl-back-pill" onclick="showAddMoneyAppleStep1()">← Back</button><h3 style="margin:0">Apple / iTunes Card</h3></div>${wlCloseBtnHtml}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:#EFF6FF;border:1px solid #BFDBFE;margin-bottom:12px;font-size:13px">
+      <span style="color:#1E40AF;font-weight:600">Redeem Amount</span>
+      <b class="mono" style="color:#1D4ED8;font-size:16px">$${amt.toFixed(2)}</b>
+    </div>
+    <div class="wl-field"><label for="wlAppleCodeInput">Step 2: Apple Card Number / Code</label><input type="text" id="wlAppleCodeInput" class="mono" placeholder="X000-0000-0000-0000" autocomplete="off"></div>
+    <button type="button" class="wl-btn-primary" onclick="submitAppleCardDeposit()">Redeem &amp; Add to Wallet</button>`;
+}
+
+function submitAppleCardDeposit(){
+  const code=(document.getElementById('wlAppleCodeInput')?.value||'').trim();
+  if(code.length<4){showDsToast('Enter Apple Card number or code');return;}
+  const amt=Number(appleDepositAmt||0);
+  const c=document.getElementById('wlModalContent');if(!c)return;
+  c.innerHTML=`<div class="wl-modal-head"><h3>Processing Card</h3>${wlCloseBtnHtml}</div>
+    <div id="wlAppleProcBox" style="text-align:center;padding:24px 10px">
+      <div class="wl-spinner"></div>
+      <div id="wlAppleProcStep" style="font-size:15px;font-weight:800;color:#0F172A">Verifying card...</div>
+      <div style="font-size:12px;color:#64748B;margin-top:4px">Please wait while we validate your $${amt.toFixed(2)} Apple / iTunes Card</div>
+    </div>`;
+
+  setTimeout(()=>{
+    const stEl=document.getElementById('wlAppleProcStep');
+    if(stEl)stEl.textContent='Checking balance...';
+  },650);
+
+  setTimeout(async ()=>{
+    const st=defaultStatus||'Success';
+    const d=new Date();
+    const timeStr=d.toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'})+', '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+    const last4=code.replace(/\s+/g,'').slice(-4).toUpperCase();
+    const txId='AP-'+Date.now().toString().slice(-6);
+    const esc=(v)=>String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+    if(st==='Success'){
+      walletBalance=Number((walletBalance+amt).toFixed(2));
+      walletTxs.unshift({
+        id:txId,
+        title:'Apple / iTunes Card',
+        sub:'Gift Card Redemption',
+        uid:userProfile.uid||'5308075875',
+        pay:'Apple Card •••• '+last4,
+        time:timeStr,
+        status:'Success',
+        type:'Credit',
+        amount:amt
+      });
+      await idbSet('deal_wallet_balance',walletBalance);
+      await idbSet('deal_wallet_txs',walletTxs);
+      renderAdminWalletUI();
+      renderBalanceDashboard();
+      if(c){
+        c.innerHTML=`<div class="wl-modal-head"><h3>Card Redeemed</h3>${wlCloseBtnHtml}</div>
+          <div style="text-align:center;padding:12px 4px">
+            <div style="width:56px;height:56px;border-radius:50%;background:#16A34A;display:inline-block;text-align:center;line-height:56px;margin-bottom:10px"><svg width="28" height="28" viewBox="0 0 36 36" fill="none" style="vertical-align:middle"><path d="M8 18.5L15 25.5L28 11.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div style="font-size:17px;font-weight:800;color:#0F172A">Funds Added to Wallet</div>
+            <div class="mono" style="font-size:26px;font-weight:800;color:#059669;margin-top:4px">+$${amt.toFixed(2)}</div>
+            <div style="font-size:12px;color:#64748B;margin-top:4px">Apple Card •••• ${esc(last4)} • ${esc(txId)}</div>
+          </div>
+          <button type="button" class="wl-btn-primary" onclick="closeWalletModal()">Done</button>`;
+      }
+    }else if(st==='Pending'){
+      walletTxs.unshift({
+        id:txId,
+        title:'Apple / iTunes Card',
+        sub:'Pending Verification',
+        uid:userProfile.uid||'5308075875',
+        pay:'Apple Card •••• '+last4,
+        time:timeStr,
+        status:'Pending',
+        type:'Credit',
+        amount:amt,
+        desc:pendingReason||''
+      });
+      await idbSet('deal_wallet_txs',walletTxs);
+      renderAdminWalletUI();
+      renderBalanceDashboard();
+      if(c){
+        c.innerHTML=`<div class="wl-modal-head"><h3>Card Pending</h3>${wlCloseBtnHtml}</div>
+          <div style="text-align:center;padding:12px 4px">
+            <div style="width:56px;height:56px;border-radius:50%;background:#D97706;display:inline-block;text-align:center;line-height:56px;margin-bottom:10px"><svg width="28" height="28" viewBox="0 0 36 36" fill="none" style="vertical-align:middle"><circle cx="18" cy="18" r="11" stroke="#FFFFFF" stroke-width="2.8"/><path d="M18 12V18.5L22.5 21" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div style="font-size:17px;font-weight:800;color:#0F172A">Verification Pending</div>
+            <div style="font-size:12.5px;color:#64748B;margin-top:6px;white-space:pre-wrap">${esc(pendingReason||'Verification in progress.')}</div>
+          </div>
+          <button type="button" class="wl-btn-primary" onclick="closeWalletModal()">Done</button>`;
+      }
+    }else{
+      const rsn=failedReason||'Payment not verified. Please try again or contact Customer Service.';
+      walletTxs.unshift({
+        id:txId,
+        title:'Apple / iTunes Card',
+        sub:'Card Declined',
+        uid:userProfile.uid||'5308075875',
+        pay:'Apple Card •••• '+last4,
+        time:timeStr,
+        status:'Failed',
+        type:'Order',
+        amount:amt,
+        desc:rsn
+      });
+      await idbSet('deal_wallet_txs',walletTxs);
+      renderAdminWalletUI();
+      renderBalanceDashboard();
+      if(c){
+        c.innerHTML=`<div class="wl-modal-head"><h3>Card Declined</h3>${wlCloseBtnHtml}</div>
+          <div style="text-align:center;padding:10px 4px 12px">
+            <div style="width:56px;height:56px;border-radius:50%;background:#DC2626;display:inline-block;text-align:center;line-height:56px;margin-bottom:8px"><svg width="28" height="28" viewBox="0 0 36 36" fill="none" style="vertical-align:middle"><path d="M11 11L25 25M25 11L11 25" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/></svg></div>
+            <div style="font-size:17px;font-weight:800;color:#0F172A">Redemption Declined</div>
+            <div class="mono" style="font-size:22px;font-weight:800;color:#DC2626;margin-top:4px">$${amt.toFixed(2)}</div>
+          </div>
+          <div class="ds-reason-box"><span style="display:inline-flex;align-items:center;color:#B91C1C;flex-shrink:0;margin-top:2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div class="ds-reason-box-body"><b>Failure Reason</b><span class="ds-reason-text">${esc(rsn)}</span></div></div>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="wl-btn-primary" style="margin-top:0;flex:1" onclick="showAddMoneyAppleStep1()">Try Again</button>
+            <button type="button" class="ds-btn-outline" style="flex:1;padding:11px 12px" onclick="closeWalletModal()">Close</button>
+          </div>`;
+      }
+    }
+  },1400);
+}
+
 function openWalletModal(kind){
   const b=document.getElementById('wlModalBackdrop');
   const c=document.getElementById('wlModalContent');
   if(!b||!c)return;
-  const closeBtn=`<button type="button" class="wl-close-x" onclick="closeWalletModal()" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>`;
+  const closeBtn=wlCloseBtnHtml;
   if(kind==='addMoney'){
-    c.innerHTML=`<div class="wl-modal-head"><h3>Add Money</h3>${closeBtn}</div>
-      <div class="wl-field"><label>Amount (USD)</label><input type="number" id="wlAddAmt" value="250" min="1" step="0.01"></div>
-      <div class="wl-field" style="margin-top:10px"><label>Deposit Method</label><select id="wlAddMethod"><option>Instant Bank Transfer</option><option>Linked Visa / Mastercard</option><option>Apple Pay Express</option></select></div>
-      <button type="button" class="wl-btn-primary" onclick="submitWalletAddMoney()">Confirm Deposit</button>`;
+    showAddMoneyOptions();
   }else if(kind==='transfer'){
     c.innerHTML=`<div class="wl-modal-head"><h3>Transfer Funds</h3>${closeBtn}</div>
       <div class="wl-field"><label>Recipient UID or Handle</label><input type="text" id="wlTrfTo" placeholder="@username or UID"></div>
@@ -6694,25 +7158,26 @@ function openWalletModal(kind){
       <div style="display:flex;flex-direction:column;gap:8px">${latest.map(t=>`<div class="wl-tx-item"><div class="wl-tx-left"><div class="wl-tx-ico ${t.type==='Credit'?'in':'out'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg></div><div><div class="wl-tx-title">${t.title}</div><div class="wl-tx-time">${t.time} • ${t.status}</div></div></div></div>`).join('')}</div>`;
   }else if(kind==='statement'){
     const wName=(walletName||'LADLA WALLET').trim();
-    const txs=getUnifiedTxs();
+    const stmtData=getStatementData();
+    const txs=stmtData.txs;
     c.innerHTML=`<div class="wl-modal-head"><h3>Account Statement</h3>${closeBtn}</div>
       <div style="border:1px solid #E2E8F0;border-radius:16px;padding:16px;background:#F8FAFC">
         <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #E2E8F0">
           <div style="display:flex;align-items:center;gap:8px">${getWalletBrandLogoHtml(false)}<b style="font-size:15px;font-family:${walletFont}">${wName}</b></div>
-          <span style="font-size:11px;color:#64748B;font-weight:700">STATEMENT</span>
+          <span style="font-size:11px;color:#64748B;font-weight:700">STATEMENT • ${dashTxFilter.toUpperCase()}</span>
         </div>
         <div style="display:flex;justify-content:space-between;margin:10px 0;font-size:12px">
-          <span style="color:#64748B">Holder: <b style="color:#0F172A">${userProfile.name||'BINRAO'}</b></span>
+          <span style="color:#64748B">Holder: <b style="color:#0F172A">${userProfile.name||'BINRAO'}</b> (Verified)</span>
           <span style="color:#64748B">Balance: <b style="color:#2563EB">$${Number(walletBalance).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</b></span>
         </div>
         <div style="display:flex;flex-direction:column;gap:6px;max-height:260px;overflow-y:auto">
           ${txs.map(t=>`<div style="display:flex;justify-content:space-between;font-size:12px;padding:7px 9px;background:#fff;border-radius:8px;border:1px solid #E2E8F0">
             <div><b>${t.title}</b><div style="font-size:10.5px;color:#64748B">${t.time} • ${t.status}</div></div>
             <b style="font-family:'JetBrains Mono',monospace;color:${t.type==='Credit'||t.status==='Refunded'?'#059669':'#DC2626'}">${t.type==='Credit'||t.status==='Refunded'?'+':'-'}$${Number(t.amount||0).toFixed(2)}</b>
-          </div>`).join('')}
+          </div>`).join('')||`<div style="padding:18px;text-align:center;color:#64748B;font-size:12px">No transactions match filter "${dashTxFilter}".</div>`}
         </div>
       </div>
-      <button type="button" class="wl-btn-primary" onclick="exportDashTxCsv();closeWalletModal()">Copy Statement Summary</button>`;
+      <button type="button" class="wl-btn-primary" id="wlDownloadStmtPdfBtn" onclick="downloadWalletStatementPdf()">Download Statement PDF</button>`;
   }
   b.classList.add('open');
 }
@@ -6842,14 +7307,429 @@ function setDashTxFilter(f,btn){
   if(btn)btn.classList.add('active');
   renderBalanceDashboard();
 }
-function exportDashTxCsv(){
-  const rows=[['ID','Title','Sub','UID','Method','DateTime','Status','Type','Amount']];
-  getUnifiedTxs().forEach(t=>rows.push([t.id,t.title,t.sub,t.uid,t.pay,t.time,t.status,t.type,t.amount]));
-  const csv=rows.map(r=>r.map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(csv).then(()=>alert('✅ Transaction Ledger CSV copied to clipboard!'));
-  }else{
-    alert('✅ Ledger ready ('+rows.length+' rows).');
+function loadExternalScript(urls){
+  return new Promise((resolve,reject)=>{
+    let idx=0;
+    const tryNext=()=>{
+      if(idx>=urls.length){reject(new Error('Script load failed'));return;}
+      const s=document.createElement('script');
+      s.src=urls[idx++];
+      s.async=true;
+      s.onload=()=>resolve();
+      s.onerror=()=>{s.remove();tryNext();};
+      document.head.appendChild(s);
+    };
+    tryNext();
+  });
+}
+async function ensurePdfLibs(needPdf=true,needCanvas=false){
+  if(needPdf&&(!window.jspdf||!window.jspdf.jsPDF)){
+    await loadExternalScript([
+      'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+      'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'
+    ]);
+  }
+  if(needCanvas&&typeof window.html2canvas!=='function'){
+    await loadExternalScript([
+      'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+      'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'
+    ]);
+  }
+  if(needPdf&&(!window.jspdf||!window.jspdf.jsPDF))throw new Error('PDF library unavailable');
+  if(needCanvas&&typeof window.html2canvas!=='function')throw new Error('Canvas library unavailable');
+}
+function triggerBlobDownload(blob,filename){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=filename;
+  a.rel='noopener';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(()=>{a.remove();URL.revokeObjectURL(url);},4000);
+}
+function getStatementData(){
+  const rawAll=getUnifiedTxs();
+  const refundedOrderIds=new Set(
+    rawAll.filter(t=>t.status==='Refunded'&&!String(t.id||'').startsWith('RF-')).map(t=>String(t.id||''))
+  );
+  const dedupedAll=rawAll.filter(t=>{
+    const idStr=String(t.id||'');
+    if(idStr.startsWith('RF-')&&refundedOrderIds.has(idStr.slice(3)))return false;
+    return true;
+  });
+  let filtered=dedupedAll;
+  if(dashTxFilter==='Success')filtered=dedupedAll.filter(t=>t.status==='Success');
+  else if(dashTxFilter==='Failed')filtered=dedupedAll.filter(t=>t.status==='Failed');
+  else if(dashTxFilter==='Refunded')filtered=dedupedAll.filter(t=>t.status==='Refunded');
+
+  let totalAdded=0,totalSpent=0,totalRefunded=0;
+  dedupedAll.forEach(t=>{
+    const amt=Number(t.amount||0);
+    if(t.status==='Refunded'){
+      totalRefunded+=amt;
+    }else if(t.type==='Credit'){
+      totalAdded+=amt;
+    }else if(t.status!=='Failed'){
+      totalSpent+=amt;
+    }
+  });
+  const closingBalance=Number(walletBalance||0);
+  const openingBalance=Math.max(0,Number((closingBalance-totalAdded+totalSpent).toFixed(2)));
+  const times=filtered.map(t=>t.time).filter(Boolean);
+  const periodText=times.length?(times.length===1?times[0]:`${times[times.length-1]} - ${times[0]}`):'No transactions';
+  return {
+    txs:filtered,
+    openingBalance,
+    totalAdded,
+    totalSpent,
+    totalRefunded,
+    closingBalance,
+    periodText
+  };
+}
+async function imgToPngDataUrl(src){
+  const img=await loadImgForReceipt(src);
+  if(!img)return null;
+  const c=document.createElement('canvas');
+  c.width=img.naturalWidth||img.width||64;
+  c.height=img.naturalHeight||img.height||64;
+  const ctx=c.getContext('2d');
+  ctx.drawImage(img,0,0,c.width,c.height);
+  return {dataUrl:c.toDataURL('image/png'),w:c.width,h:c.height};
+}
+async function downloadWalletStatementPdf(){
+  const btn=document.getElementById('wlDownloadStmtPdfBtn');
+  const origTxt=btn?btn.textContent:'Download Statement PDF';
+  if(btn){btn.disabled=true;btn.textContent='Generating PDF...';}
+  try{
+    await ensurePdfLibs(true,false);
+    const {jsPDF}=window.jspdf;
+    const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+    const pageW=210,pageH=297,margin=14,contentW=pageW-margin*2;
+    const wName=(walletName||'LADLA WALLET').trim();
+    const data=getStatementData();
+    const now=new Date();
+    const ymd=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+    const stmtDate=now.toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'});
+    const fmtUsd=(v)=>'$'+Number(v||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+    // Header Banner
+    doc.setFillColor(248,250,252);
+    doc.roundedRect(margin,12,contentW,32,3,3,'F');
+    doc.setDrawColor(226,232,240);
+    doc.roundedRect(margin,12,contentW,32,3,3,'S');
+
+    let logoRightX=margin+4;
+    let drewCustomLogo=false;
+    if(walletLogoMode==='png'&&walletLogoPng){
+      const res=await imgToPngDataUrl(walletLogoPng);
+      if(res){
+        const maxH=12,maxW=34;
+        const r=Math.min(maxW/res.w,maxH/res.h,1);
+        const dw=res.w*r,dh=res.h*r;
+        doc.addImage(res.dataUrl,'PNG',margin+5,18+(12-dh)/2,dw,dh);
+        logoRightX=margin+5+dw+3;
+        drewCustomLogo=true;
+      }
+    }else if(walletLogoMode==='photo'&&walletLogoPhoto){
+      const res=await imgToPngDataUrl(walletLogoPhoto);
+      if(res){
+        doc.addImage(res.dataUrl,'PNG',margin+5,18,12,12);
+        logoRightX=margin+20;
+        drewCustomLogo=true;
+      }
+    }
+    if(!drewCustomLogo){
+      doc.setFillColor(37,99,235);
+      doc.roundedRect(margin+5,18,11,11,2.5,2.5,'F');
+      doc.setTextColor(255,255,255);
+      doc.setFont('helvetica','bold');
+      doc.setFontSize(10);
+      const init=wName.split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase()||'LW';
+      doc.text(init,margin+10.5,25.2,{align:'center'});
+      logoRightX=margin+19;
+    }
+
+    doc.setTextColor(15,23,42);
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(14);
+    doc.text(wName,logoRightX,23.5);
+    doc.setTextColor(100,116,139);
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(8.5);
+    doc.text('OFFICIAL ACCOUNT STATEMENT',logoRightX,29);
+
+    doc.setTextColor(15,23,42);
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(9);
+    doc.text('Statement Date: '+stmtDate,pageW-margin-5,20,{align:'right'});
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(8);
+    doc.setTextColor(71,85,105);
+    doc.text('Filter: '+dashTxFilter,pageW-margin-5,25.5,{align:'right'});
+    const periodClipped=data.periodText.length>42?data.periodText.slice(0,42)+'...':data.periodText;
+    doc.text('Period: '+periodClipped,pageW-margin-5,31,{align:'right'});
+
+    // Account Holder Row
+    let y=49;
+    doc.setFillColor(255,255,255);
+    doc.setDrawColor(226,232,240);
+    doc.roundedRect(margin,y,contentW,14,2.5,2.5,'FD');
+    doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(15,23,42);
+    doc.text(`Account Holder: ${userProfile.name||'BINRAO'}`,margin+4,y+6);
+    doc.setTextColor(37,99,235);doc.setFontSize(8);
+    doc.text('Verified Account',margin+4,y+11);
+    doc.setTextColor(71,85,105);doc.setFont('helvetica','normal');doc.setFontSize(8.5);
+    doc.text(`Wallet ID: ${userProfile.uid||'5308075875'}`,pageW-margin-4,y+6,{align:'right'});
+    doc.text(`Handle: ${userProfile.handle||'@binrao_vip'}`,pageW-margin-4,y+11,{align:'right'});
+
+    // 5 Summary Boxes
+    y=68;
+    const gap=2.5;
+    const boxW=(contentW-gap*4)/5;
+    const boxes=[
+      {lbl:'Opening Balance',val:fmtUsd(data.openingBalance),fg:[15,23,42],bg:[248,250,252]},
+      {lbl:'Total Added',val:'+'+fmtUsd(data.totalAdded),fg:[5,150,105],bg:[236,253,245]},
+      {lbl:'Total Spent',val:'-'+fmtUsd(data.totalSpent),fg:[220,38,38],bg:[254,242,242]},
+      {lbl:'Total Refunded',val:'+'+fmtUsd(data.totalRefunded),fg:[217,119,6],bg:[255,251,235]},
+      {lbl:'Closing Balance',val:fmtUsd(data.closingBalance),fg:[37,99,235],bg:[239,246,255]}
+    ];
+    boxes.forEach((bx,i)=>{
+      const x=margin+i*(boxW+gap);
+      doc.setFillColor(bx.bg[0],bx.bg[1],bx.bg[2]);
+      doc.setDrawColor(226,232,240);
+      doc.roundedRect(x,y,boxW,18,2,2,'FD');
+      doc.setFont('helvetica','bold');doc.setFontSize(6.8);doc.setTextColor(100,116,139);
+      doc.text(bx.lbl.toUpperCase(),x+boxW/2,y+6.2,{align:'center'});
+      doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(bx.fg[0],bx.fg[1],bx.fg[2]);
+      doc.text(bx.val,x+boxW/2,y+13.5,{align:'center'});
+    });
+
+    // Table Header Helper
+    const cols={
+      date:margin+2,
+      desc:margin+38,
+      method:margin+104,
+      status:margin+143,
+      amt:pageW-margin-2
+    };
+    const drawTableHeader=(topY)=>{
+      doc.setFillColor(15,23,42);
+      doc.rect(margin,topY,contentW,8,'F');
+      doc.setTextColor(255,255,255);
+      doc.setFont('helvetica','bold');
+      doc.setFontSize(8);
+      doc.text('DATE',cols.date,topY+5.4);
+      doc.text('DESCRIPTION',cols.desc,topY+5.4);
+      doc.text('METHOD / CARD',cols.method,topY+5.4);
+      doc.text('STATUS',cols.status,topY+5.4);
+      doc.text('AMOUNT',cols.amt,topY+5.4,{align:'right'});
+      return topY+8;
+    };
+
+    y=92;
+    y=drawTableHeader(y);
+
+    if(!data.txs.length){
+      doc.setTextColor(100,116,139);
+      doc.setFont('helvetica','normal');
+      doc.setFontSize(9.5);
+      doc.text(`No transactions found for filter "${dashTxFilter}".`,pageW/2,y+12,{align:'center'});
+    }else{
+      data.txs.forEach((t,idx)=>{
+        const st=t.status||'Success';
+        const isCredit=t.type==='Credit'||st==='Refunded';
+        const amtStr=(isCredit?'+':'-')+fmtUsd(t.amount||0);
+        doc.setFont('helvetica','bold');doc.setFontSize(8);
+        const descLines=doc.splitTextToSize(String(t.title||'Transaction'),62);
+        const dateLines=doc.splitTextToSize(String(t.time||''),33);
+        const methodLines=doc.splitTextToSize(String(t.pay||'Wallet'),36);
+        const lineCount=Math.max(descLines.length,dateLines.length,methodLines.length,1);
+        const rowH=Math.max(9.5,lineCount*4.2+4.5);
+
+        if(y+rowH>pageH-20){
+          doc.addPage();
+          y=drawTableHeader(16);
+        }
+        if(idx%2===1){
+          doc.setFillColor(248,250,252);
+          doc.rect(margin,y,contentW,rowH,'F');
+        }
+        doc.setDrawColor(241,245,249);
+        doc.line(margin,y+rowH,margin+contentW,y+rowH);
+
+        const textY=y+5.5;
+        doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(71,85,105);
+        doc.text(dateLines,cols.date,textY);
+        doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(15,23,42);
+        doc.text(descLines,cols.desc,textY);
+        doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(71,85,105);
+        doc.text(methodLines,cols.method,textY);
+
+        const stRgb=st==='Success'?[5,150,105]:st==='Failed'?[220,38,38]:st==='Refunded'?[37,99,235]:[217,119,6];
+        doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(stRgb[0],stRgb[1],stRgb[2]);
+        doc.text(st,cols.status,textY);
+
+        doc.setFont('helvetica','bold');doc.setFontSize(8.5);
+        doc.setTextColor(isCredit?5:220,isCredit?150:38,isCredit?105:38);
+        doc.text(amtStr,cols.amt,textY,{align:'right'});
+
+        y+=rowH;
+      });
+    }
+
+    // Footer on every page
+    const totalPages=doc.internal.getNumberOfPages();
+    for(let p=1;p<=totalPages;p++){
+      doc.setPage(p);
+      doc.setDrawColor(226,232,240);
+      doc.line(margin,pageH-14,pageW-margin,pageH-14);
+      doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(100,116,139);
+      doc.text(`${wName} • Official Account Statement`,margin,pageH-9);
+      doc.text(`Page ${p} of ${totalPages}`,pageW-margin,pageH-9,{align:'right'});
+    }
+
+    const pdfBlob=doc.output('blob');
+    triggerBlobDownload(pdfBlob,`Wallet-Statement-${ymd}.pdf`);
+    closeWalletModal();
+    showDsToast('Statement PDF downloaded');
+  }catch(err){
+    showDsToast('Could not generate statement PDF');
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent=origTxt;}
+  }
+}
+
+function openWalletTxReceipt(txId){
+  const t=getUnifiedTxs().find(x=>String(x.id)===String(txId));
+  if(!t)return;
+  const b=document.getElementById('wlModalBackdrop');
+  const c=document.getElementById('wlModalContent');
+  if(!b||!c)return;
+  const wName=(walletName||'LADLA WALLET').trim();
+  const st=t.status||'Success';
+  const isCredit=t.type==='Credit'||st==='Refunded';
+  const amtFmt=(isCredit?'+':'-')+'$'+Number(t.amount||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const stClass=st==='Success'?'is-success':st==='Failed'?'is-failed':'is-pending';
+  const heroTitle=st==='Success'?'Transaction Successful':st==='Failed'?'Transaction Declined':st==='Refunded'?'Refunded to Wallet':'Transaction Pending';
+  const heroSvg=st==='Success'
+    ?`<svg width="30" height="30" viewBox="0 0 36 36" fill="none" style="vertical-align:middle"><path d="M8 18.5L15 25.5L28 11.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+    :st==='Failed'
+    ?`<svg width="28" height="28" viewBox="0 0 36 36" fill="none" style="vertical-align:middle"><path d="M11 11L25 25M25 11L11 25" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/></svg>`
+    :`<svg width="30" height="30" viewBox="0 0 36 36" fill="none" style="vertical-align:middle"><circle cx="18" cy="18" r="11" stroke="#FFFFFF" stroke-width="2.8"/><path d="M18 12V18.5L22.5 21" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const badgeBg=st==='Success'?'#16A34A':st==='Failed'?'#DC2626':st==='Refunded'?'#2563EB':'#D97706';
+  const safeReason=String((t.desc&&t.desc.trim())?t.desc:failedReason||'Payment could not be completed')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const reasonBlock=st==='Failed'
+    ?`<div class="ds-reason-box" style="margin-top:12px;margin-bottom:0"><span style="display:inline-flex;align-items:center;color:#B91C1C;flex-shrink:0;margin-top:2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div class="ds-reason-box-body"><b>Failure Reason</b><span class="ds-reason-text">${safeReason}</span></div></div>`
+    :'';
+  const esc=(v)=>String(v||'—').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const rows=[
+    ['Transaction ID',`<span class="mono">${esc(t.id)}</span>`],
+    ['Title',esc(t.title)],
+    ['Subtitle',esc(t.sub)],
+    ['UID / Email',`<span class="mono">${esc(t.uid)}</span>`],
+    ['Payment Method',esc(t.pay)],
+    ['Date &amp; Time',esc(t.time)],
+    ['Status',`<span class="ds-status-pill ${stClass}">${esc(st)}</span>`],
+    ['Type',esc(t.type||'Order')]
+  ];
+  const safeIdArg=String(t.id||'').replace(/'/g,"\\'");
+  const closeBtn=`<button type="button" class="wl-close-x" onclick="closeWalletModal()" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>`;
+
+  c.innerHTML=`<div class="wl-modal-head"><h3>Transaction Receipt</h3>${closeBtn}</div>
+    <div id="wlTxReceiptCapture" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:18px 16px;color:#0F172A">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #F1F5F9">
+        <div style="display:flex;align-items:center;gap:8px">${getWalletBrandLogoHtml(false)}<b style="font-size:14.5px;font-family:${walletFont};color:#0F172A">${esc(wName)}</b></div>
+        <span style="font-size:10px;font-weight:700;color:#64748B;letter-spacing:.05em">OFFICIAL RECEIPT</span>
+      </div>
+      <div style="text-align:center;padding:14px 4px 12px">
+        <div style="width:56px;height:56px;border-radius:50%;background:${badgeBg};display:inline-block;text-align:center;line-height:56px;margin-bottom:8px;box-shadow:0 8px 18px rgba(15,23,42,0.12)">${heroSvg}</div>
+        <div style="font-size:15px;font-weight:800;color:#0F172A">${heroTitle}</div>
+        <div class="mono" style="font-size:28px;font-weight:800;letter-spacing:-0.02em;margin-top:4px;color:${isCredit?'#059669':'#0F172A'}">${amtFmt}</div>
+      </div>
+      <div class="ds-receipt-card" style="margin-bottom:0">
+        ${rows.map(r=>`<div class="ds-r-row" style="opacity:1;transform:none;animation:none"><div class="ds-r-left"><span>${r[0]}</span></div><div class="ds-r-val">${r[1]}</div></div>`).join('')}
+      </div>
+      ${reasonBlock}
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button type="button" class="wl-btn-primary" id="wlTxDlPngBtn" style="margin-top:0;flex:1" onclick="downloadWalletTxReceiptPng('${safeIdArg}')">Download Receipt</button>
+      <button type="button" class="ds-btn-outline" id="wlTxDlPdfBtn" style="flex:1;padding:11px 12px" onclick="downloadWalletTxReceiptPdf('${safeIdArg}')">Download PDF</button>
+    </div>`;
+  b.classList.add('open');
+}
+
+async function captureWalletTxReceiptCanvas(){
+  const src=document.getElementById('wlTxReceiptCapture');
+  if(!src)throw new Error('Receipt element missing');
+  await ensurePdfLibs(false,true);
+  const host=document.createElement('div');
+  host.style.cssText='position:fixed;left:-9999px;top:0;width:410px;padding:18px;background:#FFFFFF;z-index:-1;overflow:visible;';
+  const clone=src.cloneNode(true);
+  clone.style.width='100%';
+  clone.style.maxHeight='none';
+  clone.style.overflow='visible';
+  host.appendChild(clone);
+  document.body.appendChild(host);
+  try{
+    const imgs=Array.from(clone.querySelectorAll('img'));
+    await Promise.all(imgs.map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve()));
+    const canvas=await window.html2canvas(host,{
+      scale:3,
+      backgroundColor:'#FFFFFF',
+      useCORS:true,
+      logging:false,
+      width:host.scrollWidth,
+      height:host.scrollHeight,
+      windowWidth:host.scrollWidth,
+      windowHeight:host.scrollHeight
+    });
+    return canvas;
+  }finally{
+    host.remove();
+  }
+}
+
+async function downloadWalletTxReceiptPng(txId){
+  const btn=document.getElementById('wlTxDlPngBtn');
+  const orig=btn?btn.textContent:'Download Receipt';
+  if(btn){btn.disabled=true;btn.textContent='Saving...';}
+  try{
+    const canvas=await captureWalletTxReceiptCanvas();
+    const blob=await new Promise((res,rej)=>canvas.toBlob(b=>b?res(b):rej(new Error('PNG export failed')),'image/png'));
+    triggerBlobDownload(blob,`Wallet-Receipt-${txId||'TX'}.png`);
+    showDsToast('Receipt image downloaded');
+  }catch(err){
+    showDsToast('Could not download receipt image');
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent=orig;}
+  }
+}
+
+async function downloadWalletTxReceiptPdf(txId){
+  const btn=document.getElementById('wlTxDlPdfBtn');
+  const orig=btn?btn.textContent:'Download PDF';
+  if(btn){btn.disabled=true;btn.textContent='Saving...';}
+  try{
+    await ensurePdfLibs(true,true);
+    const canvas=await captureWalletTxReceiptCanvas();
+    const imgData=canvas.toDataURL('image/png');
+    const {jsPDF}=window.jspdf;
+    const pdfW=110;
+    const pdfH=Math.max(150,(canvas.height*pdfW)/canvas.width);
+    const doc=new jsPDF({orientation:'portrait',unit:'mm',format:[pdfW,pdfH]});
+    doc.setFillColor(255,255,255);
+    doc.rect(0,0,pdfW,pdfH,'F');
+    doc.addImage(imgData,'PNG',0,0,pdfW,pdfH);
+    const blob=doc.output('blob');
+    triggerBlobDownload(blob,`Wallet-Receipt-${txId||'TX'}.pdf`);
+    showDsToast('Receipt PDF downloaded');
+  }catch(err){
+    showDsToast('Could not download receipt PDF');
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent=orig;}
   }
 }
 
@@ -6976,8 +7856,12 @@ async function initStore(){
   const sth=await idbGet('deal_theme');if(sth)currentTheme=sth;
   const sc=await idbGet('deal_concept');if(sc)currentConcept=sc;
   const ss=await idbGet('deal_default_status');if(ss)defaultStatus=ss;
-  const prsn=await idbGet('deal_pending_reason');if(prsn)pendingReason=prsn;
-  const frsn=await idbGet('deal_failed_reason');if(frsn)failedReason=frsn;
+  const prsn=await idbGet('deal_pending_reason');
+  if(prsn!==null&&prsn!==undefined&&prsn!==''){pendingReason=String(prsn);}
+  else{const lsPrsn=safeLSGet('deal_pending_reason',null);if(lsPrsn!==null&&lsPrsn!=='')pendingReason=lsPrsn;}
+  const frsn=await idbGet('deal_failed_reason');
+  if(frsn!==null&&frsn!==undefined&&frsn!==''){failedReason=String(frsn);}
+  else{const lsFrsn=safeLSGet('deal_failed_reason',null);if(lsFrsn!==null&&lsFrsn!=='')failedReason=lsFrsn;}
   const dcn=await idbGet('deal_default_card_name');if(dcn)defaultCardName=dcn;
   const cbl=await idbGet('deal_card_brand_label');if(cbl)cardBrandLabel=cbl;
   const scards=await idbGet('deal_saved_cards');if(Array.isArray(scards)&&scards.length)savedCards=scards.slice(0,10);
@@ -6995,6 +7879,12 @@ async function initStore(){
   const wf=await idbGet('deal_wallet_font');if(wf)walletFont=wf;
   const wlpng=await idbGet('deal_wallet_logo_png');if(wlpng!==null)walletLogoPng=wlpng;
   const wlph=await idbGet('deal_wallet_logo_photo');if(wlph!==null)walletLogoPhoto=wlph;
+  const uqr=await idbGet('deal_wallet_usdt_qr');if(uqr!==null)walletUsdtQr=uqr;
+  const ukey=await idbGet('deal_wallet_usdt_key');
+  if(ukey!==null&&ukey!==undefined)walletUsdtKey=String(ukey);
+  const unet=await idbGet('deal_wallet_usdt_network');
+  if(unet!==null&&unet!==undefined&&unet!=='')walletUsdtNetwork=String(unet);
+  renderAdminUsdtUI();
 
   processPendingRefunds();
   setInterval(processPendingRefunds,5000);
