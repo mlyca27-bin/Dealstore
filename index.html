@@ -10,12 +10,12 @@
 <link rel="apple-touch-icon" href="./icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Caveat:wght@600;700&amp;family=Chakra+Petch:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Orbitron:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Rajdhani:wght@600;700&amp;family=Russo+One&amp;display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
-<style data-stitch-css-vh="ab0c924287f0261a===
+<style data-stitch-css-vh="a443643f4e0d1f2c===
 :root{
   --bg-base:#FFFFFF;
   --surface-1:#F8FAFC;
@@ -148,9 +148,11 @@ header.top-header{
   border-bottom:1px solid var(--border-subtle);
   position:sticky;top:0;z-index:50;
 }
-.header-left{display:flex;align-items:center;gap:16px;flex:1;min-width:0}
-.horiz-brand{display:flex;align-items:center;gap:10px;cursor:pointer;flex-shrink:0;user-select:none}
-.horiz-brand b{font-size:14px;font-weight:700;color:var(--text);letter-spacing:-0.02em}
+.header-left{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.horiz-brand{display:flex;align-items:center;gap:9px;cursor:pointer;flex-shrink:0;user-select:none;min-width:0}
+.horiz-brand b{font-size:clamp(11.5px,3.1vw,15px);font-weight:800;color:var(--text);letter-spacing:-0.02em;white-space:nowrap;line-height:1.1}
+.store-name-png{height:28px;max-width:170px;width:auto;object-fit:contain;display:block}
+.store-name-grad{-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
 .horiz-nav{display:flex;align-items:center;gap:2px;margin-left:8px;overflow-x:auto;scrollbar-width:none}
 .horiz-link{
   padding:7px 12px;border-radius:2px;background:transparent;border:1px solid transparent;
@@ -284,8 +286,9 @@ header.top-header{
 }
 .hero-stage-tag b{color:var(--accent);font-weight:600}
 .hero-banner-stage{
-  position:relative;flex:1;min-height:310px;
-  display:flex;align-items:center;justify-content:center;overflow:hidden;background:#07080A;
+  position:relative;flex:1;min-height:175px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:linear-gradient(135deg,#0F172A 0%,#1E3A8A 55%,#2563EB 100%);
 }
 .hero-banner-slides{position:absolute;inset:0;overflow:hidden}
 .hero-banner-slide{
@@ -390,9 +393,7 @@ header.top-header{
 }
 
 .filters{
-  display:flex;gap:0;overflow-x:auto;scrollbar-width:none;
-  border-bottom:1px solid var(--border-subtle);
-  background:var(--surface-1);
+  display:none;
 }
 .filters button{
   white-space:nowrap;padding:12px 20px;border-radius:0;border:0;border-right:1px solid var(--border-subtle);
@@ -407,14 +408,14 @@ header.top-header{
 
 /* 4-COLUMN 1PX HAIRLINE GAME GRID */
 .catalog-sections-wrap{
-  padding:20px 28px 28px;
+  padding:14px 24px 24px;
   display:flex;
   flex-direction:column;
-  gap:28px;
+  gap:24px;
   background:var(--bg-base);
   border-bottom:1px solid var(--border-subtle);
 }
-.cat-sec-block{display:flex;flex-direction:column;gap:14px}
+.cat-sec-block{display:flex;flex-direction:column;gap:12px}
 .cat-sec-head{
   display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
 }
@@ -463,33 +464,39 @@ header.top-header{
 .card-game-badge.is-hot{background:#C2410C}
 .card-game-badge.is-trending{background:#1D4ED8}
 .card-game-foot{
-  display:flex;flex-direction:column;gap:2px;padding:0 2px;
+  display:flex;flex-direction:column;gap:3px;padding:0 2px;
 }
 .card-game-title{
-  font-size:13px;font-weight:600;color:var(--text);letter-spacing:-0.01em;line-height:1.3;
+  font-size:13.5px;font-weight:700;color:var(--text);letter-spacing:-0.01em;line-height:1.28;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
+.card-game-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.card-game-price{font-size:12px;font-weight:700;color:var(--accent);font-family:&#39;JetBrains Mono&#39;,monospace}
 .card-game-rating{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text-muted);line-height:1.2}
 .card-game-rating b{color:#B45309;font-weight:700}
 body:not(.theme-light) .card-game-rating b{color:#FBBF24}
 
-/* LOOTBAR-STYLE CATEGORY QUICK STRIP &amp; GUIDE */
+/* SINGLE-ROW HORIZONTAL CATEGORY STRIP */
 .cat-quick-strip{
-  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
-  border-bottom:1px solid var(--border-subtle);background:var(--surface-1);
+  display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  gap:8px;padding:10px 24px;
+  border-top:1px solid var(--border-subtle);
+  border-bottom:1px solid var(--border-subtle);
+  background:var(--surface-1);
 }
+.cat-quick-strip::-webkit-scrollbar{display:none}
 .cat-quick-btn{
-  padding:16px 10px;border:0;border-right:1px solid var(--border-subtle);border-radius:0;
-  background:transparent;color:var(--text);cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-  font-size:12px;font-weight:600;transition:background .15s;
+  flex:0 0 auto;
+  padding:8px 14px;border:1px solid var(--border-subtle);border-radius:999px;
+  background:var(--bg-base);color:var(--text-muted);cursor:pointer;
+  display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;
+  font-size:12.5px;font-weight:600;white-space:nowrap;transition:all .15s ease;
 }
-.cat-quick-btn:last-child{border-right:0}
-.cat-quick-btn:hover{background:var(--surface-2)}
-.cat-quick-btn.active{background:var(--surface-2);box-shadow:inset 0 -3px 0 var(--accent)}
+.cat-quick-btn:hover{border-color:var(--accent);color:var(--text)}
+.cat-quick-btn.active{background:var(--accent);color:#FFFFFF;border-color:var(--accent);box-shadow:0 2px 8px rgba(37,99,235,0.22)}
 .cat-quick-ico{
-  width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;
-  font-size:19px;color:#0F172A;border:1px solid rgba(15,23,42,0.08);box-shadow:0 2px 6px rgba(15,23,42,0.06);
+  display:inline-flex;align-items:center;justify-content:center;
+  width:18px;height:18px;flex-shrink:0;color:inherit;
 }
 .store-guide-sec{
   padding:36px;border-bottom:1px solid var(--border-subtle);background:var(--surface-1);
@@ -528,8 +535,6 @@ body:not(.theme-light) .card-game-rating b{color:#FBBF24}
 .tp-brand-star{color:#047857;font-size:19px}
 body:not(.theme-light) .tp-brand-star{color:#10B981}
 @media(max-width:900px){
-  .cat-quick-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .cat-quick-btn{border-bottom:1px solid var(--border-subtle)}
   .store-guide-sec{grid-template-columns:1fr;padding:22px 16px}
 }
 
@@ -1357,15 +1362,18 @@ footer{background:var(--surface-1);border-top:1px solid var(--border-subtle)}
   .foot-top{grid-template-columns:1fr}
 }
 @media (max-width:600px){
-  .catalog-sections-wrap{padding:16px 14px 22px;gap:22px}
-  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  .cat-sec-title{font-size:15.5px}
+  .catalog-sections-wrap{padding:12px 14px 20px;gap:20px}
+  .cat-quick-strip{padding:8px 14px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .cat-sec-title{font-size:16px}
   .card-game .top{border-radius:12px}
-  .card-game-title{font-size:12px}
-  .card-game-rating{font-size:10px}
+  .card-game-title{font-size:13px}
+  .card-game-rating{font-size:10.5px}
   .how-grid{grid-template-columns:1fr}
   .how-col{border-right:0}
-  .horiz-brand b{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+  .horiz-brand b{font-size:clamp(10.5px,3.2vw,13px);white-space:nowrap}
+  .horiz-logo{width:30px;height:30px}
+  .header-right{gap:6px}
   .search{min-width:0;padding:7px 10px}
   .search-kbd{display:none}
 }
@@ -1502,9 +1510,11 @@ header.top-header{
   border-bottom:1px solid var(--border-subtle);
   position:sticky;top:0;z-index:50;
 }
-.header-left{display:flex;align-items:center;gap:16px;flex:1;min-width:0}
-.horiz-brand{display:flex;align-items:center;gap:10px;cursor:pointer;flex-shrink:0;user-select:none}
-.horiz-brand b{font-size:14px;font-weight:700;color:var(--text);letter-spacing:-0.02em}
+.header-left{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.horiz-brand{display:flex;align-items:center;gap:9px;cursor:pointer;flex-shrink:0;user-select:none;min-width:0}
+.horiz-brand b{font-size:clamp(11.5px,3.1vw,15px);font-weight:800;color:var(--text);letter-spacing:-0.02em;white-space:nowrap;line-height:1.1}
+.store-name-png{height:28px;max-width:170px;width:auto;object-fit:contain;display:block}
+.store-name-grad{-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
 .horiz-nav{display:flex;align-items:center;gap:2px;margin-left:8px;overflow-x:auto;scrollbar-width:none}
 .horiz-link{
   padding:7px 12px;border-radius:2px;background:transparent;border:1px solid transparent;
@@ -1638,8 +1648,9 @@ header.top-header{
 }
 .hero-stage-tag b{color:var(--accent);font-weight:600}
 .hero-banner-stage{
-  position:relative;flex:1;min-height:310px;
-  display:flex;align-items:center;justify-content:center;overflow:hidden;background:#07080A;
+  position:relative;flex:1;min-height:175px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:linear-gradient(135deg,#0F172A 0%,#1E3A8A 55%,#2563EB 100%);
 }
 .hero-banner-slides{position:absolute;inset:0;overflow:hidden}
 .hero-banner-slide{
@@ -1744,9 +1755,7 @@ header.top-header{
 }
 
 .filters{
-  display:flex;gap:0;overflow-x:auto;scrollbar-width:none;
-  border-bottom:1px solid var(--border-subtle);
-  background:var(--surface-1);
+  display:none;
 }
 .filters button{
   white-space:nowrap;padding:12px 20px;border-radius:0;border:0;border-right:1px solid var(--border-subtle);
@@ -1761,14 +1770,14 @@ header.top-header{
 
 /* 4-COLUMN 1PX HAIRLINE GAME GRID */
 .catalog-sections-wrap{
-  padding:20px 28px 28px;
+  padding:14px 24px 24px;
   display:flex;
   flex-direction:column;
-  gap:28px;
+  gap:24px;
   background:var(--bg-base);
   border-bottom:1px solid var(--border-subtle);
 }
-.cat-sec-block{display:flex;flex-direction:column;gap:14px}
+.cat-sec-block{display:flex;flex-direction:column;gap:12px}
 .cat-sec-head{
   display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
 }
@@ -1817,33 +1826,39 @@ header.top-header{
 .card-game-badge.is-hot{background:#C2410C}
 .card-game-badge.is-trending{background:#1D4ED8}
 .card-game-foot{
-  display:flex;flex-direction:column;gap:2px;padding:0 2px;
+  display:flex;flex-direction:column;gap:3px;padding:0 2px;
 }
 .card-game-title{
-  font-size:13px;font-weight:600;color:var(--text);letter-spacing:-0.01em;line-height:1.3;
+  font-size:13.5px;font-weight:700;color:var(--text);letter-spacing:-0.01em;line-height:1.28;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
+.card-game-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.card-game-price{font-size:12px;font-weight:700;color:var(--accent);font-family:'JetBrains Mono',monospace}
 .card-game-rating{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text-muted);line-height:1.2}
 .card-game-rating b{color:#B45309;font-weight:700}
 body:not(.theme-light) .card-game-rating b{color:#FBBF24}
 
-/* LOOTBAR-STYLE CATEGORY QUICK STRIP & GUIDE */
+/* SINGLE-ROW HORIZONTAL CATEGORY STRIP */
 .cat-quick-strip{
-  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
-  border-bottom:1px solid var(--border-subtle);background:var(--surface-1);
+  display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  gap:8px;padding:10px 24px;
+  border-top:1px solid var(--border-subtle);
+  border-bottom:1px solid var(--border-subtle);
+  background:var(--surface-1);
 }
+.cat-quick-strip::-webkit-scrollbar{display:none}
 .cat-quick-btn{
-  padding:16px 10px;border:0;border-right:1px solid var(--border-subtle);border-radius:0;
-  background:transparent;color:var(--text);cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-  font-size:12px;font-weight:600;transition:background .15s;
+  flex:0 0 auto;
+  padding:8px 14px;border:1px solid var(--border-subtle);border-radius:999px;
+  background:var(--bg-base);color:var(--text-muted);cursor:pointer;
+  display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;
+  font-size:12.5px;font-weight:600;white-space:nowrap;transition:all .15s ease;
 }
-.cat-quick-btn:last-child{border-right:0}
-.cat-quick-btn:hover{background:var(--surface-2)}
-.cat-quick-btn.active{background:var(--surface-2);box-shadow:inset 0 -3px 0 var(--accent)}
+.cat-quick-btn:hover{border-color:var(--accent);color:var(--text)}
+.cat-quick-btn.active{background:var(--accent);color:#FFFFFF;border-color:var(--accent);box-shadow:0 2px 8px rgba(37,99,235,0.22)}
 .cat-quick-ico{
-  width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;
-  font-size:19px;color:#0F172A;border:1px solid rgba(15,23,42,0.08);box-shadow:0 2px 6px rgba(15,23,42,0.06);
+  display:inline-flex;align-items:center;justify-content:center;
+  width:18px;height:18px;flex-shrink:0;color:inherit;
 }
 .store-guide-sec{
   padding:36px;border-bottom:1px solid var(--border-subtle);background:var(--surface-1);
@@ -1882,8 +1897,6 @@ body:not(.theme-light) .card-game-rating b{color:#FBBF24}
 .tp-brand-star{color:#047857;font-size:19px}
 body:not(.theme-light) .tp-brand-star{color:#10B981}
 @media(max-width:900px){
-  .cat-quick-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .cat-quick-btn{border-bottom:1px solid var(--border-subtle)}
   .store-guide-sec{grid-template-columns:1fr;padding:22px 16px}
 }
 
@@ -2711,15 +2724,18 @@ footer{background:var(--surface-1);border-top:1px solid var(--border-subtle)}
   .foot-top{grid-template-columns:1fr}
 }
 @media (max-width:600px){
-  .catalog-sections-wrap{padding:16px 14px 22px;gap:22px}
-  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  .cat-sec-title{font-size:15.5px}
+  .catalog-sections-wrap{padding:12px 14px 20px;gap:20px}
+  .cat-quick-strip{padding:8px 14px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .cat-sec-title{font-size:16px}
   .card-game .top{border-radius:12px}
-  .card-game-title{font-size:12px}
-  .card-game-rating{font-size:10px}
+  .card-game-title{font-size:13px}
+  .card-game-rating{font-size:10.5px}
   .how-grid{grid-template-columns:1fr}
   .how-col{border-right:0}
-  .horiz-brand b{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+  .horiz-brand b{font-size:clamp(10.5px,3.2vw,13px);white-space:nowrap}
+  .horiz-logo{width:30px;height:30px}
+  .header-right{gap:6px}
   .search{min-width:0;padding:7px 10px}
   .search-kbd{display:none}
 }
@@ -2996,26 +3012,26 @@ html, body {
         <nav class="horiz-nav" id="horizNav"></nav>
       </div>
       <div class="header-right">
-        <button id="installAppBtn" onclick="installPWA()" style="display:none;padding:6px 11px;border-radius:2px;font-size:11px">📲 Install</button>
-        <button type="button" id="dayNightBtn" onclick="toggleDayNight()" title="Switch Day / Night Theme" style="display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border:1px solid var(--border-subtle);background:var(--surface-1);color:var(--text);font-size:11px;font-weight:700;border-radius:4px;white-space:nowrap">
-          🌙 Night
+        <button id="installAppBtn" onclick="installPWA()" style="display:none;align-items:center;gap:4px;padding:6px 10px;border-radius:6px;font-size:11px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span>Install</span></button>
+        <button type="button" id="dayNightBtn" onclick="toggleDayNight()" title="Switch Day / Night Theme" aria-label="Switch Day / Night Theme" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid var(--border-subtle);background:var(--surface-1);color:var(--text);border-radius:6px;flex-shrink:0">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
         </button>
-        <button type="button" id="headerStoreBtn" onclick="switchMainView(&#39;store&#39;)" style="display:none;align-items:center;gap:6px;padding:7px 14px;background:var(--btn-bg);color:var(--btn-text);font-family:&#39;JetBrains Mono&#39;,monospace;font-size:11px;font-weight:700;border-radius:2px;white-space:nowrap">
-          ← MAIN STORE
+        <button type="button" id="headerStoreBtn" onclick="switchMainView(&#39;store&#39;)" style="display:none;align-items:center;gap:5px;padding:6px 11px;background:var(--btn-bg);color:var(--btn-text);font-family:&#39;JetBrains Mono&#39;,monospace;font-size:11px;font-weight:700;border-radius:6px;white-space:nowrap">
+          ← STORE
         </button>
-        <button type="button" id="headerBalanceBtn" onclick="switchMainView(&#39;dashboard&#39;)" style="display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid var(--border-subtle);background:var(--surface-1);color:var(--text);font-family:&#39;JetBrains Mono&#39;,monospace;font-size:11px;font-weight:600;border-radius:2px;white-space:nowrap">
-          <span style="color:var(--accent)">●</span> BALANCE <span id="headerBalText" style="color:var(--accent)">$2,450.00</span>
-          <span id="headerEyeIcon" onclick="event.stopPropagation();toggleBalanceVisibility()" title="Show / Hide Balance" style="display:inline-flex;align-items:center;margin-left:2px;opacity:.78;cursor:pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
+        <button type="button" id="headerBalanceBtn" onclick="switchMainView(&#39;dashboard&#39;)" style="display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border:1px solid var(--border-subtle);background:var(--surface-1);color:var(--text);font-family:&#39;JetBrains Mono&#39;,monospace;font-size:11px;font-weight:700;border-radius:6px;white-space:nowrap">
+          <span style="width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
+          <span id="headerBalText" style="color:var(--text)">$2,450</span>
+          <span id="headerEyeIcon" onclick="event.stopPropagation();toggleBalanceVisibility()" title="Show / Hide Balance" style="display:inline-flex;align-items:center;opacity:.75;cursor:pointer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
         </button>
-        <span class="live">LIVE</span>
       </div>
     </header>
 
     <div class="arch-container" id="storeMainView">
       <!-- ROTATING GAME BANNER CAROUSEL -->
-      <section class="hero-matrix" id="heroConcept1" style="grid-template-columns:1fr;border-bottom:1px solid var(--border-subtle)">
-        <div class="hero-matrix-right" style="padding:14px 24px 16px;background:var(--bg-base)">
-          <div class="hero-banner-stage" style="border-radius:12px;overflow:hidden;border:1px solid var(--border-subtle);min-height:200px;max-height:280px">
+      <section class="hero-matrix" id="heroConcept1" style="grid-template-columns:1fr;border-bottom:0">
+        <div class="hero-matrix-right" style="padding:10px 24px 10px;background:var(--bg-base)">
+          <div class="hero-banner-stage" style="border-radius:12px;overflow:hidden;border:1px solid var(--border-subtle);min-height:175px;max-height:240px">
             <div class="hero-banner-slides" id="heroBannerSlides"></div>
             <div class="hero-banner-gradient"></div>
             <div class="hero-banner-overlay-info">
@@ -3030,142 +3046,41 @@ html, body {
       </section>
 
       <!-- SECTION 01: TOP-UP & GIFT CARDS -->
-      <section id="allGamesSec" style="padding-top:16px">
-        <div style="padding:0 24px 12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">
-          <div class="work-giant-title" style="font-size:clamp(22px,3vw,32px)">Top-Up &amp; Gift Cards</div>
-          <div class="work-title-sub" id="catalogCountLabel" style="font-size:12.5px">Games, Game Coins &amp; Gift Cards ready for instant verified delivery.</div>
+      <section id="allGamesSec" style="padding-top:4px">
+        <div style="padding:4px 24px 10px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div class="work-giant-title" style="font-size:clamp(20px,2.8vw,28px)">Top-Up &amp; Gift Cards</div>
+          <div class="work-title-sub" id="catalogCountLabel" style="font-size:12px">Instant verified delivery.</div>
         </div>
 
         <div class="cat-quick-strip" id="catQuickStrip">
           <button type="button" class="cat-quick-btn active" data-cat="All" onclick="activeFilter=&#39;All&#39;;renderAll()">
-            <span class="cat-quick-ico" style="background:#E2E8F0">🔥</span>
+            <span class="cat-quick-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></span>
             <span>All</span>
           </button>
           <button type="button" class="cat-quick-btn" data-cat="Top Up" onclick="activeFilter=&#39;Top Up&#39;;renderAll()">
-            <span class="cat-quick-ico" style="background:#FFEDD5">🎮</span>
+            <span class="cat-quick-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"></rect><path d="M6 12h4M8 10v4"></path><circle cx="15" cy="11" r="1"></circle><circle cx="18" cy="13" r="1"></circle></svg></span>
             <span>Top Up</span>
           </button>
           <button type="button" class="cat-quick-btn" data-cat="Game Coins" onclick="activeFilter=&#39;Game Coins&#39;;renderAll()">
-            <span class="cat-quick-ico" style="background:#FEF9C3">🪙</span>
+            <span class="cat-quick-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v10M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 2s-2.5.5-2.5 2a2.5 2.5 0 0 0 5 0"></path></svg></span>
             <span>Game Coins</span>
           </button>
           <button type="button" class="cat-quick-btn" data-cat="Gift Card" onclick="activeFilter=&#39;Gift Card&#39;;renderAll()">
-            <span class="cat-quick-ico" style="background:#FCE7F3">🎁</span>
+            <span class="cat-quick-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"></rect><path d="M12 8v13M3 12h18"></path><path d="M12 8a2.5 2.5 0 1 0-2.5-2.5C9.5 7 12 8 12 8z"></path><path d="M12 8a2.5 2.5 0 1 1 2.5-2.5C14.5 7 12 8 12 8z"></path></svg></span>
             <span>Gift Card</span>
           </button>
           <button type="button" class="cat-quick-btn" data-cat="Game Keys" onclick="activeFilter=&#39;Game Keys&#39;;renderAll()">
-            <span class="cat-quick-ico" style="background:#EDE9FE">🔑</span>
+            <span class="cat-quick-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"></circle><path d="m21 2-9.6 9.6M15.5 7.5l3 3"></path></svg></span>
             <span>Game Keys</span>
           </button>
           <button type="button" class="cat-quick-btn" data-cat="Subscription" onclick="activeFilter=&#39;Subscription&#39;;renderAll()">
-            <span class="cat-quick-ico" style="background:#DBEAFE">➕</span>
+            <span class="cat-quick-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></span>
             <span>Subscription</span>
           </button>
         </div>
 
         <div class="filters" id="filterBar"></div>
         <div class="catalog-sections-wrap" id="allGrid"></div>
-      </section>
-
-      <!-- SECTION 02: HOW IT WORKS ("LIVE IN 15s." 4-COLUMN PROCESS) -->
-      <section id="howItWorksSec">
-        <div class="how-header">
-          <div>
-            <div class="tag-chip" style="margin-bottom:14px"><span class="tag-num">02</span> HOW IT WORKS</div>
-            <h2>Live in 15s.<span class="muted">Four steps, zero friction.</span></h2>
-          </div>
-          <button class="hero-cta-primary" onclick="openGame(0)">Start Recharge →</button>
-        </div>
-        <div class="how-grid">
-          <div class="how-col">
-            <div class="how-step-label">STEP 01</div>
-            <div class="how-ui-box">
-              <div class="how-ui-pill">● CATALOG</div>
-              <div class="how-ui-metric">8 Titles</div>
-              <div class="mono" style="font-size:10px;color:var(--text-muted)">PUBG • BGMI • FF • CODM</div>
-            </div>
-            <h4>Select your game</h4>
-            <p>Pick your title and choose from 8 verified currency pack denominations.</p>
-          </div>
-          <div class="how-col">
-            <div class="how-step-label">STEP 02</div>
-            <div class="how-ui-box">
-              <div class="how-ui-pill">✓ UID CHECK</div>
-              <div class="how-ui-metric">100%</div>
-              <div class="mono" style="font-size:10px;color:var(--text-muted)">INSTANT PLAYER LOOKUP</div>
-            </div>
-            <h4>Verify Player ID</h4>
-            <p>Lock in your Player UID so credits route directly to your account.</p>
-          </div>
-          <div class="how-col">
-            <div class="how-step-label">STEP 03</div>
-            <div class="how-ui-box">
-              <div class="how-ui-pill">💳 METAL VAULT</div>
-              <div class="how-ui-metric">3D Tap</div>
-              <div class="mono" style="font-size:10px;color:var(--text-muted)">VISA • MC • APPLE • CRYPTO</div>
-            </div>
-            <h4>Authorize payment</h4>
-            <p>Swipe through Platinum, Gold, or Silver metal cards and tap to confirm.</p>
-          </div>
-          <div class="how-col">
-            <div class="how-step-label">STEP 04</div>
-            <div class="how-ui-box">
-              <div class="how-ui-pill">🧾 RECEIPT</div>
-              <div class="how-ui-metric">&lt; 15s</div>
-              <div class="mono" style="font-size:10px;color:var(--text-muted)">THERMAL PRINT &amp; STAMP</div>
-            </div>
-            <h4>Instant delivery</h4>
-            <p>Watch your thermal receipt print live with order ID and verified status.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 03: RESULTS ("NUMBERS, NOT DEMOS.") -->
-      <section id="resultsSec">
-        <div class="results-header">
-          <div class="tag-chip"><span class="tag-num">03</span> RESULTS</div>
-          <h2>Numbers, not promises.<span class="muted">Every top-up, measured.</span></h2>
-        </div>
-        <div class="result-row">
-          <div class="result-thumb">
-            <div class="result-thumb-box">01</div>
-            <div><b style="font-size:13px">Direct UID</b><div class="mono" style="font-size:10px;color:var(--text-muted)">BATTLE ROYALE</div></div>
-          </div>
-          <div class="result-copy">Delivers UC and Diamonds <span class="muted">directly to your verified Player ID in seconds.</span></div>
-          <div class="result-num">&lt;15s</div>
-        </div>
-        <div class="result-row">
-          <div class="result-thumb">
-            <div class="result-thumb-box">02</div>
-            <div><b style="font-size:13px">Vault Uptime</b><div class="mono" style="font-size:10px;color:var(--text-muted)">24/7 ROUTING</div></div>
-          </div>
-          <div class="result-copy">Automated checkout gateway <span class="muted">with 256-bit SSL and real-time order tracking.</span></div>
-          <div class="result-num">99.9%</div>
-        </div>
-        <div class="result-row">
-          <div class="result-thumb">
-            <div class="result-thumb-box">03</div>
-            <div><b style="font-size:13px">Ban-Safe</b><div class="mono" style="font-size:10px;color:var(--text-muted)">OFFICIAL API</div></div>
-          </div>
-          <div class="result-copy">100% official top-up channels <span class="muted">with instant digital thermal receipts.</span></div>
-          <div class="result-num">100%</div>
-        </div>
-      </section>
-
-      <!-- STORE GUIDE & SUPPORTED GAMES / GIFT CARDS -->
-      <section class="store-guide-sec" aria-label="Supported Games and Gift Cards Guide">
-        <div class="guide-card">
-          <h3>What is LADLA GAME STORE?</h3>
-          <p>Safe, reliable, and instant digital game top-up, game coins, and official gift cards — from Genshin Impact, PUBG Mobile, and Free Fire to Apple iTunes and Razer Gold.</p>
-        </div>
-        <div class="guide-card">
-          <h3>Supported Games &amp; Gift Cards</h3>
-          <p>RPGs &amp; Battle Royale (PUBG UC, BGMI, Free Fire, MLBB, Genshin, HSR, ZZZ, WuWa), Game Coins (FC 25, Valorant VP, TikTok), and Gift Cards (iTunes, Razer Gold, Google Play, Steam, PSN, Xbox, Roblox).</p>
-        </div>
-        <div class="guide-card">
-          <h3>How to Top Up &amp; Redeem</h3>
-          <p>1. Select your game or gift card. 2. Choose your pack denomination. 3. Enter your Player ID or email and pay via Wallet or Credit Card for instant thermal receipt delivery.</p>
-        </div>
       </section>
 
       <!-- TRUSTPILOT REVIEWS SECTION -->
@@ -3245,7 +3160,8 @@ html, body {
           <div class="sbs-name" id="storeBrandName">LADLA GAME STORE</div>
         </div>
         <label class="btn-small" style="cursor:pointer;margin:0;display:inline-flex;align-items:center;gap:6px">
-          <span>🖼️ Upload Store Logo</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg>
+          <span>Upload Store Logo</span>
           <input type="file" accept="image/*" style="display:none" onchange="uploadStoreLogoDirect(event)">
         </label>
       </section>
@@ -3271,8 +3187,6 @@ html, body {
               <h4>QUICK NAVIGATION</h4>
               <div class="foot-links" style="margin-top:10px">
                 <button type="button" class="foot-link-btn" onclick="document.getElementById(&#39;allGamesSec&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">→ Game Catalog</button>
-                <button type="button" class="foot-link-btn" onclick="document.getElementById(&#39;howItWorksSec&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">→ How It Works</button>
-                <button type="button" class="foot-link-btn" onclick="document.getElementById(&#39;resultsSec&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">→ Delivery SLA</button>
                 <button type="button" class="foot-link-btn" onclick="switchMainView(&#39;dashboard&#39;)">→ Balance &amp; Card Vault</button>
               </div>
             </div>
@@ -3579,10 +3493,39 @@ html, body {
 
       <div class="admin-sec" id="tab-store">
         <div class="admin-card">
-          <b>🏪 Store Name &amp; Tagline</b>
+          <b>Store Name, Style &amp; PNG Logo</b>
           <label>Store Name</label><input type="text" id="storeNameInput" value="LADLA GAME STORE">
           <label>Tagline</label><input type="text" id="storeTaglineInput" value="Instant Topups • Fast • Secure">
-          <button onclick="applyStoreName()" class="btn-save">✅ SAVE STORE NAME</button>
+          <label>Font Style (Gaming &amp; Pro Fonts)</label>
+          <select id="storeFontSelect" onchange="applyStoreNameStyle()">
+            <option value="&#39;Plus Jakarta Sans&#39;, sans-serif">Plus Jakarta Sans (Clean)</option>
+            <option value="&#39;Orbitron&#39;, sans-serif">Orbitron (Esports Gaming)</option>
+            <option value="&#39;Rajdhani&#39;, sans-serif">Rajdhani (Tactical Bold)</option>
+            <option value="&#39;Chakra Petch&#39;, sans-serif">Chakra Petch (Cyberpunk)</option>
+            <option value="&#39;Russo One&#39;, sans-serif">Russo One (Heavy Arcade)</option>
+            <option value="&#39;Audiowide&#39;, sans-serif">Audiowide (Futuristic)</option>
+          </select>
+          <div class="row2" style="align-items:center;margin-top:8px">
+            <div>
+              <label>Text Color</label>
+              <input type="color" id="storeColorInput" value="#0F172A" onchange="applyStoreNameStyle()" style="height:38px;padding:2px">
+            </div>
+            <div>
+              <label>Gradient 2nd Color</label>
+              <input type="color" id="storeGradColorInput" value="#2563EB" onchange="applyStoreNameStyle()" style="height:38px;padding:2px">
+            </div>
+          </div>
+          <div class="toggle-row" style="margin-top:8px">
+            <span>Gradient Color On / Off</span>
+            <input type="checkbox" id="storeGradToggle" onchange="applyStoreNameStyle()">
+          </div>
+          <div style="margin-top:10px;padding:10px;border:1px dashed var(--border-subtle);border-radius:6px">
+            <label style="margin-top:0">Store Name PNG Logo (Replaces Text Name)</label>
+            <input type="file" id="storeNamePngInput" accept="image/png,image/*" onchange="uploadStoreNamePng(event)">
+            <div id="storeNamePngPreview" style="margin:6px 0;min-height:28px;display:flex;align-items:center;gap:10px"></div>
+            <button type="button" onclick="clearStoreNamePng()" class="btn-small">Clear PNG Logo (Use Text)</button>
+          </div>
+          <button onclick="applyStoreName()" class="btn-save" style="margin-top:10px">SAVE STORE NAME &amp; STYLE</button>
         </div>
         <div class="admin-card">
           <b>📞 Official Contact &amp; Address</b>
@@ -3634,15 +3577,15 @@ html, body {
 <div class="overlayPage" id="page1"><div class="pageBox">
   <div class="detail-topbar">
     <div style="display:flex;gap:10px;align-items:center"><button onclick="closeFlow()" class="btn-small">← Back</button><b id="p1Title">Game</b></div>
-    <span>🛒</span>
+    <span style="display:inline-flex;align-items:center;color:var(--text-muted)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg></span>
   </div>
   <div class="steps"><div class="on"></div><div></div><div></div><div></div></div>
   <div class="detail-banner" id="p1Banner"></div>
   <div class="search-player">
     <h2 id="p1InputHeading">ENTER PLAYER ID</h2>
-    <div class="search-row"><input type="text" id="usernameInput" placeholder="Enter Player ID"><button id="verifyBtn" onclick="verifyUid()">🔗 VERIFY</button></div>
-    <p id="usernameError" style="color:#ef4444;font-size:13px;display:none;margin-top:8px">❌ Wrong ID!</p>
-    <p id="usernameOk" style="color:var(--accent);font-size:13px;display:none;margin-top:8px">✅ Connected</p>
+    <div class="search-row"><input type="text" id="usernameInput" placeholder="Enter Player ID"><button id="verifyBtn" onclick="verifyUid()">VERIFY</button></div>
+    <p id="usernameError" style="color:#ef4444;font-size:13px;display:none;margin-top:8px">Wrong ID — please check and try again.</p>
+    <p id="usernameOk" style="color:var(--accent);font-size:13px;display:none;margin-top:8px">Connected</p>
     <p id="usernameLabel" style="color:var(--text-muted);font-size:12px;margin-top:6px">Player ID</p>
   </div>
   <div id="verifiedCard" style="display:none;padding:0 16px"></div>
@@ -3653,12 +3596,12 @@ html, body {
     </div>
     <button type="button" class="tcb-btn" onclick="goToPayment()">Continue to Checkout →</button>
   </div>
-  <div class="packs-wrap"><h2 id="packsTitle">💎 SELECT PACK</h2><div class="pack-grid" id="packGrid"></div></div>
+  <div class="packs-wrap"><h2 id="packsTitle">SELECT PACK</h2><div class="pack-grid" id="packGrid"></div></div>
   <div id="afterVerify" style="display:none;padding:0 16px">
     <div class="trust-box">
-      <b>🛡️ 100% TRUSTED - POLICY</b><br>
-      ✅ 100% Safe &amp; Secure • ✅ Instant Delivery Guaranteed<br>
-      ✅ 100% Ban-Safe Official Top-Up • ✅ 24/7 Customer Support
+      <b>100% TRUSTED - POLICY</b><br>
+      • 100% Safe &amp; Secure • Instant Delivery Guaranteed<br>
+      • 100% Ban-Safe Official Top-Up • 24/7 Customer Support
     </div>
     <button class="btn-green" onclick="goToPayment()" style="padding:15px;font-size:16px">Continue to Checkout →</button>
   </div>
@@ -3906,7 +3849,12 @@ function applyTheme(id){
   r.setProperty('--card-bg',t.card);r.setProperty('--checkout-bg',t.checkout);
   document.body.classList.toggle('theme-light',!!t.isLight);
   const dnb=document.getElementById('dayNightBtn');
-  if(dnb)dnb.textContent=t.isLight?'🌙 Night':'☀️ Day';
+  if(dnb){
+    dnb.innerHTML=t.isLight
+      ?'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+      :'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+    dnb.setAttribute('title',t.isLight?'Switch to Night Mode':'Switch to Day Mode');
+  }
   idbSet('deal_theme',t.id);
   renderThemeGrid();
 }
@@ -3932,7 +3880,7 @@ function renderThemeGrid(){
   const el=document.getElementById('themeGrid');if(!el)return;
   el.innerHTML=THEMES.map(t=>`<div class="theme-opt ${t.id===currentTheme?'selected':''}" onclick="applyTheme('${t.id}')" style="background:${t.banner};color:${t.isLight?'#0F172A':'#FFFFFF'}">${t.name}</div>`).join('');
 }
-function saveTheme(){idbSet('deal_theme',currentTheme);alert('✅ Theme Saved Globally!');}
+function saveTheme(){idbSet('deal_theme',currentTheme);alert('Theme Saved Globally!');}
 
 /* ================= HERO BANNER CAROUSEL ================= */
 let heroBannerTimer=null;
@@ -3947,7 +3895,7 @@ function renderHeroBannerCarousel(){
   if(!slidesEl)return;
   const list=getActiveHeroBanners();
   if(!list.length){
-    slidesEl.innerHTML=`<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);font-size:13px">Upload banners in Hidden Settings</div>`;
+    slidesEl.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:24px;text-align:center;background:linear-gradient(135deg,#0F172A 0%,#1E3A8A 55%,#2563EB 100%);color:#FFFFFF"><div style="font-size:clamp(18px,3.5vw,28px);font-weight:800;letter-spacing:-0.02em">${storeName}</div><div style="font-size:12px;opacity:.85;margin-top:4px">${storeTagline}</div></div>`;
     if(dotsEl)dotsEl.innerHTML='';
     return;
   }
@@ -3979,6 +3927,11 @@ function shiftHeroBanner(dir,fromTimer){
 let storeName=safeLSGet('deal_store_name','LADLA GAME STORE');
 let storeTagline=safeLSGet('deal_store_tagline','Instant Topups • Fast • Secure');
 let storeLogoData=safeLSGet('deal_logo','');
+let storeFont=safeLSGet('deal_store_font',"'Plus Jakarta Sans', sans-serif");
+let storeColor=safeLSGet('deal_store_color','');
+let storeGradOn=safeLSGet('deal_store_grad_on','0')==='1';
+let storeGradColor=safeLSGet('deal_store_grad_color','#2563EB');
+let storeNamePng=safeLSGet('deal_store_name_png','');
 let defaultCardName=safeLSGet('deal_default_card_name','');
 let cardBrandLabel=safeLSGet('deal_card_brand_label','');
 const defaultSavedCards=[
@@ -3990,23 +3943,95 @@ const defaultSavedCards=[
   {tier:'silver',brand:'MASTERCARD',num:'5873 •••• •••• 6205',exp:'04/30',name:'',frozen:false,blocked:false}
 ];
 let savedCards=(()=>{try{const r=safeLSGet('deal_saved_cards','');const p=r?JSON.parse(r):null;return Array.isArray(p)&&p.length?p:defaultSavedCards.map(c=>({...c}));}catch(e){return defaultSavedCards.map(c=>({...c}));}})();
-function applyStoreName(){storeName=document.getElementById('storeNameInput').value.trim()||'LADLA GAME STORE';storeTagline=document.getElementById('storeTaglineInput').value.trim()||'Instant Topups • Fast • Secure';idbSet('deal_store_name',storeName);idbSet('deal_store_tagline',storeTagline);updateStoreNameUI();alert('✅ Store Name Changed: '+storeName);}
+function applyStoreNameStyle(){
+  const fs=document.getElementById('storeFontSelect');if(fs)storeFont=fs.value;
+  const sc=document.getElementById('storeColorInput');if(sc)storeColor=sc.value;
+  const sg=document.getElementById('storeGradToggle');if(sg)storeGradOn=!!sg.checked;
+  const sgc=document.getElementById('storeGradColorInput');if(sgc)storeGradColor=sgc.value;
+  idbSet('deal_store_font',storeFont);
+  idbSet('deal_store_color',storeColor);
+  idbSet('deal_store_grad_on',storeGradOn?'1':'0');
+  idbSet('deal_store_grad_color',storeGradColor);
+  updateStoreNameUI();
+}
+function uploadStoreNamePng(e){
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=(ev)=>{
+    const img=new Image();
+    img.onload=()=>{
+      const maxW=480;let w=img.width,h=img.height;
+      if(w>maxW){h=Math.round(h*maxW/w);w=maxW;}
+      const c=document.createElement('canvas');c.width=w;c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      storeNamePng=c.toDataURL('image/png');
+      idbSet('deal_store_name_png',storeNamePng);
+      updateStoreNameUI();
+    };
+    img.src=ev.target.result;
+  };
+  r.readAsDataURL(f);
+  e.target.value='';
+}
+function clearStoreNamePng(){
+  storeNamePng='';
+  idbSet('deal_store_name_png','');
+  updateStoreNameUI();
+}
+function applyStoreName(){
+  storeName=document.getElementById('storeNameInput').value.trim()||'LADLA GAME STORE';
+  storeTagline=document.getElementById('storeTaglineInput').value.trim()||'Instant Topups • Fast • Secure';
+  idbSet('deal_store_name',storeName);
+  idbSet('deal_store_tagline',storeTagline);
+  applyStoreNameStyle();
+  alert('Store Name & Style Saved: '+storeName);
+}
+function styleNameEl(el){
+  if(!el)return;
+  el.style.fontFamily=storeFont||"'Plus Jakarta Sans', sans-serif";
+  if(storeGradOn){
+    const c1=storeColor||'#0F172A';
+    const c2=storeGradColor||'#2563EB';
+    el.style.background=`linear-gradient(90deg, ${c1}, ${c2})`;
+    el.classList.add('store-name-grad');
+    el.style.color='';
+  }else{
+    el.classList.remove('store-name-grad');
+    el.style.background='';
+    el.style.color=storeColor||'';
+  }
+}
 function updateStoreNameUI(){
-  document.getElementById('storeNameTop').textContent=storeName;
-  document.getElementById('storeTaglineTop').textContent=storeTagline;
-  document.getElementById('storeNameFoot').textContent=storeName;
-  document.getElementById('storeDescFoot').textContent=storeName;
-  document.getElementById('storeCopyFoot').textContent=storeName;
-  document.getElementById('horizStoreName').textContent=storeName;
-  const sbn=document.getElementById('storeBrandName');if(sbn)sbn.textContent=storeName;
+  const snt=document.getElementById('storeNameTop');
+  const hsn=document.getElementById('horizStoreName');
+  if(storeNamePng){
+    if(hsn){hsn.innerHTML=`<img src="${storeNamePng}" alt="${storeName}" class="store-name-png">`;hsn.classList.remove('store-name-grad');hsn.style.background='';}
+    if(snt){snt.innerHTML=`<img src="${storeNamePng}" alt="${storeName}" class="store-name-png" style="height:24px">`;snt.classList.remove('store-name-grad');snt.style.background='';}
+  }else{
+    if(hsn){hsn.textContent=storeName;styleNameEl(hsn);}
+    if(snt){snt.textContent=storeName;styleNameEl(snt);}
+  }
+  const stt=document.getElementById('storeTaglineTop');if(stt)stt.textContent=storeTagline;
+  const snf=document.getElementById('storeNameFoot');if(snf)snf.textContent=storeName;
+  const sdf=document.getElementById('storeDescFoot');if(sdf)sdf.textContent=storeName;
+  const scf=document.getElementById('storeCopyFoot');if(scf)scf.textContent=storeName;
+  const sbn=document.getElementById('storeBrandName');if(sbn){sbn.textContent=storeName;styleNameEl(sbn);}
   document.title=storeName;
   const initials=storeName.slice(0,2).toUpperCase();
   const logoHtml=storeLogoData?`<img src="${storeLogoData}" alt="${storeName}">`:`<span>${initials}</span>`;
   document.getElementById('logo').innerHTML=logoHtml;
   document.getElementById('horizLogo').innerHTML=logoHtml;
   const sbl=document.getElementById('storeBrandLogo');if(sbl)sbl.innerHTML=logoHtml;
+  const prev=document.getElementById('storeNamePngPreview');
+  if(prev)prev.innerHTML=storeNamePng?`<img src="${storeNamePng}" style="height:28px;max-width:180px;object-fit:contain;background:#0F172A;padding:4px 8px;border-radius:4px"><span style="font-size:11px;color:var(--accent);font-weight:600">PNG Active</span>`:`<span style="font-size:11px;color:var(--text-muted)">No PNG uploaded — using styled text</span>`;
+  const fs=document.getElementById('storeFontSelect');if(fs&&storeFont)fs.value=storeFont;
+  const sc=document.getElementById('storeColorInput');if(sc&&storeColor)sc.value=storeColor;
+  const sg=document.getElementById('storeGradToggle');if(sg)sg.checked=!!storeGradOn;
+  const sgc=document.getElementById('storeGradColorInput');if(sgc&&storeGradColor)sgc.value=storeGradColor;
+  const sni=document.getElementById('storeNameInput');if(sni)sni.value=storeName;
+  const sti=document.getElementById('storeTaglineInput');if(sti)sti.value=storeTagline;
 }
-function saveLogo(){const inp=document.getElementById('logoInput');if(!inp.files[0]){alert('First select logo photo');return;}compressImageFile(inp.files[0],400,0.85,(d)=>{storeLogoData=d;idbSet('deal_logo',d);updateStoreNameUI();alert('✅ Logo Saved!');});}
+function saveLogo(){const inp=document.getElementById('logoInput');if(!inp.files[0]){alert('First select logo photo');return;}compressImageFile(inp.files[0],400,0.85,(d)=>{storeLogoData=d;idbSet('deal_logo',d);updateStoreNameUI();alert('Logo Saved!');});}
 function uploadStoreLogoDirect(e){const f=e.target.files&&e.target.files[0];if(!f)return;compressImageFile(f,400,0.85,(d)=>{storeLogoData=d;idbSet('deal_logo',d);updateStoreNameUI();});}
 
 let mainBannerPhotos=[];let mainBannerIdx=0;
@@ -4212,12 +4237,16 @@ function gameCard(g,idx){
   const badge=(g.badge||'').trim();
   const badgeCls=badge.toUpperCase()==='HOT'?'is-hot':badge.toUpperCase()==='TRENDING'?'is-trending':'';
   const badgeHtml=badge?`<span class="card-game-badge ${badgeCls}">${badge}</span>`:'';
-  const topInner=(g.iconPhoto||g.photo)?`<img src="${g.iconPhoto||g.photo}" alt="${g.name}">`:`<span class="emoji">${g.icon}</span><span class="no-photo-label">${g.name}</span>`;
+  const fallbackSvg=`<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent);opacity:.85"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>`;
+  const topInner=(g.iconPhoto||g.photo)?`<img src="${g.iconPhoto||g.photo}" alt="${g.name}">`:`${fallbackSvg}<span class="no-photo-label">${g.name}</span>`;
   return `<div class="card-game" onclick="openGame(${idx})">
     <div class="top">${badgeHtml}${topInner}</div>
     <div class="card-game-foot">
       <div class="card-game-title">${g.name}</div>
-      <div class="card-game-rating"><b>★ 5.0</b><span>| ${g.sold||'100k+ Sold'}</span></div>
+      <div class="card-game-meta">
+        <span class="card-game-price">${g.price||'From $10'}</span>
+        <span class="card-game-rating"><b>★ 5.0</b></span>
+      </div>
     </div>
   </div>`;
 }
@@ -4841,28 +4870,35 @@ function showFinalReceipt(){
     }).join('')
   }</div>`:'';
 
-  const reasonBoxHtml=st==='Failed'?`<div class="ds-reason-box"><span style="font-size:15px;line-height:1.2">⚠️</span><div><b>Failure Reason</b><span>${reasonText}</span></div></div>`:'';
+  const reasonBoxHtml=st==='Failed'?`<div class="ds-reason-box"><span style="display:inline-flex;align-items:center;color:#B91C1C;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div><b>Failure Reason</b><span>${reasonText}</span></div></div>`:'';
 
+  const rSvg=(d)=>`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const rows=[
-    {ico:'🆔',lbl:'Order ID',val:`<span class="mono" style="font-size:12px">${curOrderId}</span><button type="button" class="ds-copy-btn" onclick="copyOrderId('${curOrderId}')" title="Copy Order ID" aria-label="Copy Order ID"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>`},
-    {ico:'🎮',lbl:'Game',val:`${gameThumbHtml}<span>${curGame.name}</span>`},
-    {ico:'💎',lbl:'Pack',val:`<span class="ds-pack-pill">${curPack.name}</span>`},
-    {ico:'👤',lbl:emailMode?'Recipient':'Player Username',val:`<span>${playerUser}</span>`},
-    {ico:'🔑',lbl:emailMode?'Delivery Email':'Player ID',val:`<span class="mono" style="font-size:12px">${targetId}</span>`},
-    {ico:'💵',lbl:'Amount',val:`<span style="font-size:14px;font-weight:800">${amtFormatted}</span>`},
-    {ico:'💳',lbl:'Payment',val:`${brandSvg}<span>${payDisplayText}</span>`},
-    {ico:'🕒',lbl:'Date &amp; Time',val:`<span style="font-size:12px">${dateStr}</span>`},
-    {ico:'📌',lbl:'Status',val:statusBadgeHtml}
+    {ico:rSvg('<line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>'),lbl:'Order ID',val:`<span class="mono" style="font-size:12px">${curOrderId}</span><button type="button" class="ds-copy-btn" onclick="copyOrderId('${curOrderId}')" title="Copy Order ID" aria-label="Copy Order ID"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>`},
+    {ico:rSvg('<rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/>'),lbl:'Game',val:`${gameThumbHtml}<span>${curGame.name}</span>`},
+    {ico:rSvg('<polygon points="6 3 18 3 22 9 12 22 2 9"/>'),lbl:'Pack',val:`<span class="ds-pack-pill">${curPack.name}</span>`},
+    {ico:rSvg('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'),lbl:emailMode?'Recipient':'Player Username',val:`<span>${playerUser}</span>`},
+    {ico:rSvg('<circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6"/>'),lbl:emailMode?'Delivery Email':'Player ID',val:`<span class="mono" style="font-size:12px">${targetId}</span>`},
+    {ico:rSvg('<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>'),lbl:'Amount',val:`<span style="font-size:14px;font-weight:800">${amtFormatted}</span>`},
+    {ico:rSvg('<rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>'),lbl:'Payment',val:`${brandSvg}<span>${payDisplayText}</span>`},
+    {ico:rSvg('<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'),lbl:'Date &amp; Time',val:`<span style="font-size:12px">${dateStr}</span>`},
+    {ico:rSvg('<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>'),lbl:'Status',val:statusBadgeHtml}
   ];
+
+  const brandNameSafe=(typeof storeName!=='undefined'&&storeName)?storeName:'LADLA GAME STORE';
+  const brandLogoHtml=(typeof storeLogoData!=='undefined'&&storeLogoData)
+    ?`<img src="${storeLogoData}" alt="${brandNameSafe}" style="width:26px;height:26px;border-radius:7px;object-fit:cover;border:1px solid #E2E8F0">`
+    :`<span class="ds-brand-bag" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg></span>`;
+  const brandTitleHtml=(typeof storeNamePng!=='undefined'&&storeNamePng)
+    ?`<img src="${storeNamePng}" alt="${brandNameSafe}" style="height:22px;max-width:165px;object-fit:contain">`
+    :`<span>${brandNameSafe}</span>`;
 
   document.getElementById('resultBox').innerHTML=`
     <div class="ds-modal-card ds-state-${stKey} ${st==='Failed'?'is-shake':''}" id="dsResultCard">
       <div class="ds-top-bar">
         <div class="ds-brand-lockup">
-          <span class="ds-brand-bag" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/><path d="M13 11l-3 4h4l-2 3"/></svg>
-          </span>
-          <span>Deal Store</span>
+          ${brandLogoHtml}
+          ${brandTitleHtml}
         </div>
         <button type="button" class="ds-help-btn" onclick="showDsToast('24/7 Support • Auto-refund active on unresolved orders')" title="Help">?</button>
       </div>
@@ -4893,7 +4929,17 @@ function showFinalReceipt(){
   orders.push({game:curGame.name,pack:curPack.name,username:playerUser,uid:targetId,pay:cardLabel,price:curPack.price,amount:amt,id:curOrderId,time:dateStr,desc:reasonText,status:st,deducted:shouldDeduct,refunded:false,refundAt});
   idbSet('deal_orders',orders);updateHeaderBalanceUI();renderOrders();renderBalanceDashboard();
 }
-function renderReceiptCanvas3x(data){
+function loadImgForReceipt(src){
+  return new Promise(resolve=>{
+    if(!src){resolve(null);return;}
+    const img=new Image();
+    img.crossOrigin='anonymous';
+    img.onload=async()=>{try{if(img.decode)await img.decode();}catch(e){}resolve(img);};
+    img.onerror=()=>resolve(null);
+    img.src=src;
+  });
+}
+async function renderReceiptCanvas3x(data){
   const scale=3,W=460,hasFail=data.status==='Failed',H=hasFail?760:690;
   const c=document.createElement('canvas');c.width=W*scale;c.height=H*scale;
   const ctx=c.getContext('2d');ctx.scale(scale,scale);
@@ -4903,17 +4949,39 @@ function renderReceiptCanvas3x(data){
   ctx.beginPath();ctx.roundRect(14,14,W-28,H-28,18);ctx.fill();
   ctx.strokeStyle='#E2E8F0';ctx.lineWidth=1.2;ctx.stroke();
 
-  const brandTitle=(typeof storeName!=='undefined'&&storeName)?storeName:'Deal Store';
+  const brandTitle=(typeof storeName!=='undefined'&&storeName)?storeName:'LADLA GAME STORE';
   const stColor=data.status==='Success'?'#16A34A':data.status==='Pending'?'#D97706':'#DC2626';
   const pillBg=data.status==='Success'?'#DCFCE7':data.status==='Pending'?'#FEF3C7':'#FEE2E2';
   const pillFg=data.status==='Success'?'#15803D':data.status==='Pending'?'#B45309':'#B91C1C';
   const pillTxt=data.status==='Success'?'Delivered ✓':data.status==='Pending'?'Pending':'Failed';
 
-  // Top Store Header
-  ctx.fillStyle=stColor;ctx.beginPath();ctx.roundRect(32,32,32,32,9);ctx.fill();
-  ctx.fillStyle='#FFFFFF';ctx.font='bold 17px sans-serif';ctx.fillText('⚡',40,54);
-  ctx.fillStyle='#0F172A';ctx.font='bold 18px sans-serif';ctx.fillText(brandTitle,74,49);
-  ctx.fillStyle='#64748B';ctx.font='600 11px sans-serif';ctx.fillText('OFFICIAL DIGITAL RECEIPT',74,64);
+  const logoSrc=(typeof storeLogoData!=='undefined'&&storeLogoData)?storeLogoData:'';
+  const namePngSrc=(typeof storeNamePng!=='undefined'&&storeNamePng)?storeNamePng:'';
+  const [logoImg,namePngImg]=await Promise.all([loadImgForReceipt(logoSrc),loadImgForReceipt(namePngSrc)]);
+
+  // Top Store Header with embedded uploaded Logo + full Store Name
+  if(logoImg){
+    ctx.save();
+    ctx.beginPath();ctx.roundRect(32,30,36,36,9);ctx.clip();
+    ctx.drawImage(logoImg,32,30,36,36);
+    ctx.restore();
+    ctx.strokeStyle='#E2E8F0';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(32,30,36,36,9);ctx.stroke();
+  }else{
+    ctx.fillStyle=stColor;ctx.beginPath();ctx.roundRect(32,30,36,36,9);ctx.fill();
+    ctx.fillStyle='#FFFFFF';ctx.font='bold 14px sans-serif';ctx.textAlign='center';
+    ctx.fillText(brandTitle.slice(0,2).toUpperCase(),50,53);
+    ctx.textAlign='left';
+  }
+  if(namePngImg){
+    const maxW=175,maxH=24;
+    const ratio=Math.min(maxW/namePngImg.width,maxH/namePngImg.height,1);
+    const dw=Math.round(namePngImg.width*ratio),dh=Math.round(namePngImg.height*ratio);
+    ctx.drawImage(namePngImg,76,30,dw,dh);
+    ctx.fillStyle='#64748B';ctx.font='600 10.5px sans-serif';ctx.fillText('OFFICIAL DIGITAL RECEIPT',76,65);
+  }else{
+    ctx.fillStyle='#0F172A';ctx.font='bold 16px sans-serif';ctx.fillText(brandTitle,76,47);
+    ctx.fillStyle='#64748B';ctx.font='600 10.5px sans-serif';ctx.fillText('OFFICIAL DIGITAL RECEIPT',76,64);
+  }
 
   // Status Badge top-right
   ctx.font='bold 11.5px sans-serif';
@@ -5008,9 +5076,9 @@ function renderReceiptCanvas3x(data){
 }
 async function downloadOrderReceiptPng(){
   if(!lastReceiptData)return;
-  const filename=`DealStore-Receipt-${lastReceiptData.orderId}.png`;
+  const filename=`LADLA-Receipt-${lastReceiptData.orderId}.png`;
   try{
-    const url=renderReceiptCanvas3x(lastReceiptData);
+    const url=await renderReceiptCanvas3x(lastReceiptData);
     const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
     showDsToast('Official receipt saved');
   }catch(e){
@@ -5630,6 +5698,11 @@ async function initStore(){
   const sl=await idbGet('deal_logo');if(sl)storeLogoData=sl;
   const sn=await idbGet('deal_store_name');if(sn)storeName=sn;
   const stg=await idbGet('deal_store_tagline');if(stg)storeTagline=stg;
+  const sfont=await idbGet('deal_store_font');if(sfont)storeFont=sfont;
+  const scol=await idbGet('deal_store_color');if(scol)storeColor=scol;
+  const sgrad=await idbGet('deal_store_grad_on');if(sgrad!==null)storeGradOn=sgrad==='1';
+  const sgradc=await idbGet('deal_store_grad_color');if(sgradc)storeGradColor=sgradc;
+  const snpng=await idbGet('deal_store_name_png');if(snpng!==null)storeNamePng=snpng;
   const sth=await idbGet('deal_theme');if(sth)currentTheme=sth;
   const sc=await idbGet('deal_concept');if(sc)currentConcept=sc;
   const ss=await idbGet('deal_default_status');if(ss)defaultStatus=ss;
