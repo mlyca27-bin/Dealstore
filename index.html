@@ -15,7 +15,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
-<style data-stitch-css-vh="a443643f4e0d1f2c===
+<style data-stitch-css-vh="dc5c7f3134fde11b===
 :root{
   --bg-base:#FFFFFF;
   --surface-1:#F8FAFC;
@@ -1334,6 +1334,378 @@ footer{background:var(--surface-1);border-top:1px solid var(--border-subtle)}
   .dash-cards-grid{grid-template-columns:1fr}
   .dash-stats-strip{grid-template-columns:1fr}
   .dash-stat-cell{border-right:0;border-bottom:1px solid var(--border-subtle)}
+}
+
+/* ================= REDESIGNED LIGHT-THEME WALLET PAGE ================= */
+body.wallet-mode{background:#F8FAFC !important;color:#0F172A !important}
+body.wallet-mode header.top-header,
+body.wallet-mode .app-sidebar{display:none !important}
+body.wallet-mode .app-main{width:100% !important;margin:0 !important;padding:0 !important}
+
+#balanceDashboardView{
+  --wl-bg:#F8FAFC;
+  --wl-surface:#FFFFFF;
+  --wl-surface-2:#F1F5F9;
+  --wl-text:#0F172A;
+  --wl-muted:#64748B;
+  --wl-border:#E2E8F0;
+  --wl-accent:#2563EB;
+  --wl-accent-2:#1D4ED8;
+  --wl-accent-soft:rgba(37,99,235,0.09);
+  background:var(--wl-bg);
+  color:var(--wl-text);
+  min-height:100vh;
+  width:100%;
+  max-width:100% !important;
+  padding:0 0 96px !important;
+  margin:0 !important;
+  font-family:&#39;Plus Jakarta Sans&#39;,&#39;Inter&#39;,sans-serif;
+}
+.wl-shell{
+  max-width:760px;
+  margin:0 auto;
+  padding:0 16px;
+}
+.wl-topbar{
+  position:sticky;top:0;z-index:80;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--wl-border);
+  padding:12px 16px;
+}
+.wl-topbar-inner{
+  max-width:760px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.wl-topbar-left{display:flex;align-items:center;gap:10px;min-width:0}
+.wl-icon-btn{
+  width:38px;height:38px;border-radius:12px;
+  border:1px solid var(--wl-border);background:#FFFFFF;color:var(--wl-text);
+  display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .18s;flex-shrink:0;position:relative;
+}
+.wl-icon-btn:hover{border-color:var(--wl-accent);color:var(--wl-accent);background:var(--wl-accent-soft)}
+.wl-bell-dot{
+  position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;
+  background:#EF4444;border:1.5px solid #FFFFFF;
+}
+.wl-brand-wrap{display:flex;align-items:center;gap:9px;min-width:0}
+.wl-brand-img{height:28px;width:auto;max-width:120px;object-fit:contain;border-radius:6px;display:block}
+.wl-brand-photo{width:30px;height:30px;border-radius:9px;object-fit:cover;display:block;border:1px solid var(--wl-border)}
+.wl-brand-mark{
+  width:30px;height:30px;border-radius:9px;
+  background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#FFFFFF;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+  box-shadow:0 4px 12px rgba(37,99,235,0.22);
+}
+.wl-brand-name{
+  font-size:16px;font-weight:800;letter-spacing:-0.02em;color:var(--wl-text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+.wl-profile-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:18px 0 10px;
+}
+.wl-prof-left{display:flex;align-items:center;gap:12px;min-width:0}
+.wl-avatar{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,#2563EB,#60A5FA);color:#FFFFFF;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;letter-spacing:.02em;flex-shrink:0;
+  overflow:hidden;border:2px solid #FFFFFF;box-shadow:0 4px 12px rgba(15,23,42,0.08);
+}
+.wl-avatar img{width:100%;height:100%;object-fit:cover}
+.wl-prof-name{font-size:15px;font-weight:700;color:var(--wl-text);line-height:1.2}
+.wl-verified-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11.5px;font-weight:700;color:var(--wl-accent);
+  background:var(--wl-accent-soft);padding:3px 9px;border-radius:99px;margin-top:3px;
+}
+
+.wl-balance-card{
+  background:#FFFFFF;border:1px solid var(--wl-border);border-radius:20px;
+  padding:20px 20px 18px;margin-top:6px;
+  box-shadow:0 8px 24px rgba(15,23,42,0.04);
+}
+.wl-bal-label-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wl-bal-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--wl-muted)}
+.wl-eye-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 10px;border-radius:99px;border:1px solid var(--wl-border);
+  background:var(--wl-surface-2);color:var(--wl-muted);
+  font-size:11.5px;font-weight:600;cursor:pointer;transition:all .16s;
+}
+.wl-eye-btn:hover{border-color:var(--wl-accent);color:var(--wl-accent)}
+.wl-bal-amount{
+  font-size:clamp(32px,6vw,44px);font-weight:800;letter-spacing:-0.03em;
+  color:var(--wl-text);line-height:1.1;margin-top:8px;
+  font-variant-numeric:tabular-nums;
+}
+.wl-bal-sub{font-size:12px;color:var(--wl-muted);margin-top:5px}
+
+.wl-actions-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+  margin-top:18px;
+}
+.wl-act-btn{
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  background:transparent;border:0;padding:4px 0;cursor:pointer;color:var(--wl-text);
+}
+.wl-act-circle{
+  width:52px;height:52px;border-radius:50%;
+  background:#FFFFFF;border:1px solid var(--wl-border);
+  color:var(--wl-accent);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px rgba(15,23,42,0.05);
+  transition:transform .16s,background .16s,color .16s,border-color .16s;
+}
+.wl-act-btn:hover .wl-act-circle{
+  transform:translateY(-2px);background:var(--wl-accent);color:#FFFFFF;border-color:var(--wl-accent);
+}
+.wl-act-btn span{font-size:12px;font-weight:700;color:var(--wl-text)}
+
+.wl-summary-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;
+}
+.wl-sum-box{
+  background:#FFFFFF;border:1px solid var(--wl-border);border-radius:14px;
+  padding:12px 12px;text-align:left;
+  box-shadow:0 2px 8px rgba(15,23,42,0.02);
+}
+.wl-sum-box span{display:block;font-size:11px;font-weight:600;color:var(--wl-muted)}
+.wl-sum-box b{
+  display:block;font-size:15px;font-weight:800;color:var(--wl-text);
+  margin-top:4px;font-variant-numeric:tabular-nums;
+}
+
+.wl-section{margin-top:22px}
+.wl-sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.wl-sec-title{font-size:16px;font-weight:800;letter-spacing:-0.01em;color:var(--wl-text)}
+.wl-sec-sub{font-size:12px;font-weight:600;color:var(--wl-muted)}
+
+/* Stacked Card Deck (Light Theme + Orange Hero + 60fps Drag) */
+.wl-deck-wrap{
+  background:#FFFFFF;border:1px solid var(--wl-border);border-radius:22px;
+  padding:20px 16px 18px;box-shadow:0 10px 28px rgba(15,23,42,0.05);
+}
+.wl-card-stack{
+  position:relative;width:100%;max-width:360px;height:252px;
+  margin:0 auto;perspective:1400px;touch-action:pan-y;user-select:none;
+}
+.wl-stack-item{
+  position:absolute;left:0;right:0;top:34px;height:210px;
+  cursor:grab;will-change:transform,opacity;
+  transition:transform .44s cubic-bezier(.22,1,.36,1),opacity .38s ease,filter .38s ease;
+}
+.wl-stack-item:active{cursor:grabbing}
+.wl-stack-item.is-dragging{transition:none !important}
+.wl-stack-item.is-flipped .wl-flip-inner{transform:rotateY(180deg)}
+.wl-flip-inner{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;
+  transition:transform .6s cubic-bezier(.22,1,.36,1);
+}
+.wl-card-face{
+  position:absolute;inset:0;border-radius:18px;padding:18px 20px;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;
+  overflow:hidden;color:#FFFFFF;
+  box-shadow:0 18px 36px rgba(15,23,42,0.18),inset 0 1px 0 rgba(255,255,255,0.4);
+  border:1px solid rgba(255,255,255,0.28);
+}
+.wl-card-face::before{
+  content:&#39;&#39;;position:absolute;inset:0;
+  background:radial-gradient(circle at 85% 15%,rgba(255,255,255,0.32),transparent 52%);
+  pointer-events:none;z-index:1;
+}
+.wl-card-face::after{
+  content:&#39;&#39;;position:absolute;inset:-40% -20%;
+  background:linear-gradient(125deg,transparent 36%,rgba(255,255,255,0.18) 50%,transparent 64%);
+  pointer-events:none;z-index:1;
+}
+.wl-card-back{transform:rotateY(180deg);padding:0}
+.wl-card-face.wl-grad-orange{background:linear-gradient(135deg,#F97316 0%,#EA580C 52%,#C2410C 100%)}
+.wl-card-face.wl-grad-emerald{background:linear-gradient(135deg,#10B981 0%,#059669 52%,#047857 100%)}
+.wl-card-face.wl-grad-navy{background:linear-gradient(135deg,#334155 0%,#1E293B 52%,#0F172A 100%)}
+.wl-card-face.wl-grad-blue{background:linear-gradient(135deg,#3B82F6 0%,#2563EB 52%,#1D4ED8 100%)}
+.wl-card-face.wl-grad-purple{background:linear-gradient(135deg,#8B5CF6 0%,#6D28D9 52%,#4C1D95 100%)}
+.wl-card-face.wl-grad-rose{background:linear-gradient(135deg,#F43F5E 0%,#E11D48 52%,#9F1239 100%)}
+
+.wl-card-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.wl-card-wbrand{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;letter-spacing:.04em}
+.wl-card-wbrand img{height:20px;width:auto;max-width:72px;object-fit:contain;border-radius:4px}
+.wl-active-pill{
+  font-size:9px;font-weight:800;letter-spacing:.08em;padding:3px 8px;border-radius:99px;
+  background:rgba(255,255,255,0.22);backdrop-filter:blur(6px);color:#FFFFFF;
+}
+.wl-card-chip-row{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.wl-card-num{
+  font-family:&#39;JetBrains Mono&#39;,monospace;font-size:15.5px;font-weight:700;
+  letter-spacing:.14em;white-space:nowrap;position:relative;z-index:2;
+  text-shadow:0 1.5px 3px rgba(0,0,0,0.32);
+}
+.wl-card-bot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;position:relative;z-index:2}
+.wl-card-sig{
+  font-family:&#39;Caveat&#39;,cursive;font-size:22px;font-weight:700;line-height:1;
+  color:#FFFFFF;transform:rotate(-3deg);transform-origin:left center;
+  text-shadow:0 2px 6px rgba(0,0,0,0.35);
+}
+.wl-card-meta{display:flex;align-items:flex-end;gap:14px}
+.wl-valid-lbl{font-size:7px;letter-spacing:.08em;opacity:.8;text-transform:uppercase}
+.wl-valid-val{font-family:&#39;JetBrains Mono&#39;,monospace;font-size:11px;font-weight:700}
+
+.wl-frozen-overlay{
+  position:absolute;inset:0;z-index:10;
+  background:rgba(241,245,249,0.72);backdrop-filter:blur(4px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  color:#0F172A;font-weight:800;font-size:12px;letter-spacing:.1em;
+}
+.wl-dots-bar{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:14px}
+.wl-dot{width:7px;height:7px;border-radius:99px;background:#CBD5E1;border:0;padding:0;cursor:pointer;transition:all .2s}
+.wl-dot.active{width:22px;background:var(--wl-accent)}
+.wl-deck-hint{text-align:center;font-size:11.5px;color:var(--wl-muted);margin-top:8px}
+
+/* Card Actions Bar */
+.wl-card-actions{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;
+}
+.wl-cact-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  padding:11px 6px;border-radius:14px;
+  background:var(--wl-surface-2);border:1px solid var(--wl-border);
+  color:var(--wl-text);font-size:11.5px;font-weight:700;cursor:pointer;
+  transition:all .16s;user-select:none;-webkit-user-select:none;
+}
+.wl-cact-btn:hover,.wl-cact-btn.active{
+  background:var(--wl-accent-soft);border-color:var(--wl-accent);color:var(--wl-accent);
+}
+.wl-pin-reveal{
+  margin-top:10px;padding:10px 14px;border-radius:12px;
+  background:#EFF6FF;border:1px solid #BFDBFE;color:#1E40AF;
+  display:none;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;
+}
+.wl-pin-reveal.show{display:flex}
+
+.wl-drawer{
+  display:none;margin-top:12px;padding:14px;border-radius:14px;
+  background:var(--wl-surface-2);border:1px solid var(--wl-border);
+  flex-direction:column;gap:10px;
+}
+.wl-drawer.open{display:flex}
+.wl-detail-line{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-size:12.5px;padding-bottom:8px;border-bottom:1px solid var(--wl-border);
+}
+.wl-detail-line:last-child{border-bottom:0;padding-bottom:0}
+.wl-detail-line span{color:var(--wl-muted);font-weight:600}
+.wl-detail-line b{font-family:&#39;JetBrains Mono&#39;,monospace;color:var(--wl-text)}
+.wl-copy-mini{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:8px;
+  border:1px solid var(--wl-border);background:#FFFFFF;color:var(--wl-accent);
+  font-size:11px;font-weight:700;cursor:pointer;
+}
+
+/* Add New Card Form + Live Preview */
+.wl-card-box{
+  background:#FFFFFF;border:1px solid var(--wl-border);border-radius:20px;
+  padding:18px;box-shadow:0 6px 20px rgba(15,23,42,0.04);
+}
+.wl-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.wl-field{display:flex;flex-direction:column;gap:5px}
+.wl-field.full{grid-column:1 / -1}
+.wl-field label{font-size:11.5px;font-weight:700;color:var(--wl-muted)}
+.wl-field input,.wl-field select{
+  width:100%;padding:11px 12px;border-radius:12px;
+  border:1px solid var(--wl-border);background:#F8FAFC;color:var(--wl-text);
+  font-size:13.5px;font-weight:600;outline:none;transition:border-color .16s;
+}
+.wl-field input:focus,.wl-field select:focus{border-color:var(--wl-accent);background:#FFFFFF}
+.wl-btn-primary{
+  width:100%;padding:13px 16px;border-radius:14px;border:0;
+  background:var(--wl-accent);color:#FFFFFF;font-size:14px;font-weight:700;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:background .16s;margin-top:12px;
+}
+.wl-btn-primary:hover{background:var(--wl-accent-2)}
+
+/* Recent Transactions */
+.wl-filter-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.wl-pill{
+  padding:7px 14px;border-radius:99px;border:1px solid var(--wl-border);
+  background:#FFFFFF;color:var(--wl-muted);font-size:12px;font-weight:700;cursor:pointer;
+  transition:all .16s;
+}
+.wl-pill.active{background:var(--wl-accent);border-color:var(--wl-accent);color:#FFFFFF}
+.wl-tx-list{display:flex;flex-direction:column;gap:8px}
+.wl-tx-item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px 14px;border-radius:15px;background:#FFFFFF;border:1px solid var(--wl-border);
+}
+.wl-tx-left{display:flex;align-items:center;gap:11px;min-width:0}
+.wl-tx-ico{
+  width:40px;height:40px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.wl-tx-ico.in{background:#ECFDF5;color:#059669}
+.wl-tx-ico.out{background:#FEF2F2;color:#DC2626}
+.wl-tx-title{font-size:13.5px;font-weight:700;color:var(--wl-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wl-tx-time{font-size:11.5px;color:var(--wl-muted);margin-top:2px}
+.wl-tx-right{text-align:right;flex-shrink:0}
+.wl-tx-amt{font-family:&#39;JetBrains Mono&#39;,monospace;font-size:13.5px;font-weight:800}
+.wl-tx-amt.pos{color:#059669}
+.wl-tx-amt.neg{color:#DC2626}
+.wl-tx-badge{
+  display:inline-block;margin-top:3px;padding:2px 8px;border-radius:99px;
+  font-size:10px;font-weight:700;text-transform:uppercase;
+}
+.wl-tx-badge.st-Success{background:#ECFDF5;color:#059669}
+.wl-tx-badge.st-Failed{background:#FEF2F2;color:#DC2626}
+.wl-tx-badge.st-Pending{background:#FFFBEB;color:#D97706}
+.wl-tx-badge.st-Refunded{background:#EFF6FF;color:#2563EB}
+
+.wl-stmt-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:10px;
+  border:1px solid var(--wl-border);background:#FFFFFF;color:var(--wl-accent);
+  font-size:12px;font-weight:700;cursor:pointer;
+}
+.wl-stmt-btn:hover{background:var(--wl-accent-soft);border-color:var(--wl-accent)}
+
+/* Fixed Bottom Navigation (inside Wallet view) */
+.wl-bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:90;
+  background:rgba(255,255,255,0.96);backdrop-filter:blur(14px);
+  border-top:1px solid var(--wl-border);
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));
+}
+.wl-bottom-inner{
+  max-width:760px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+}
+.wl-bnav-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:6px 4px;border:0;background:transparent;color:var(--wl-muted);
+  font-size:11px;font-weight:700;cursor:pointer;border-radius:12px;
+}
+.wl-bnav-btn.active{color:var(--wl-accent);background:var(--wl-accent-soft)}
+
+/* Wallet In-Page Modal Sheet */
+.wl-modal-backdrop{
+  position:fixed;inset:0;z-index:1200;background:rgba(15,23,42,0.52);
+  backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;padding:14px;
+}
+@media(min-width:640px){.wl-modal-backdrop{align-items:center}}
+.wl-modal-backdrop.open{display:flex}
+.wl-modal-box{
+  width:100%;max-width:440px;max-height:88vh;overflow-y:auto;
+  background:#FFFFFF;color:#0F172A;border-radius:22px;padding:20px;
+  box-shadow:0 24px 60px rgba(15,23,42,0.22);
+}
+.wl-modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.wl-modal-head h3{font-size:17px;font-weight:800;margin:0}
+.wl-close-x{
+  width:32px;height:32px;border-radius:50%;border:1px solid #E2E8F0;
+  background:#F8FAFC;color:#0F172A;display:flex;align-items:center;justify-content:center;cursor:pointer;
 }
 
 /* RESPONSIVE */
@@ -2698,6 +3070,378 @@ footer{background:var(--surface-1);border-top:1px solid var(--border-subtle)}
   .dash-stat-cell{border-right:0;border-bottom:1px solid var(--border-subtle)}
 }
 
+/* ================= REDESIGNED LIGHT-THEME WALLET PAGE ================= */
+body.wallet-mode{background:#F8FAFC !important;color:#0F172A !important}
+body.wallet-mode header.top-header,
+body.wallet-mode .app-sidebar{display:none !important}
+body.wallet-mode .app-main{width:100% !important;margin:0 !important;padding:0 !important}
+
+#balanceDashboardView{
+  --wl-bg:#F8FAFC;
+  --wl-surface:#FFFFFF;
+  --wl-surface-2:#F1F5F9;
+  --wl-text:#0F172A;
+  --wl-muted:#64748B;
+  --wl-border:#E2E8F0;
+  --wl-accent:#2563EB;
+  --wl-accent-2:#1D4ED8;
+  --wl-accent-soft:rgba(37,99,235,0.09);
+  background:var(--wl-bg);
+  color:var(--wl-text);
+  min-height:1024px;
+  width:100%;
+  max-width:100% !important;
+  padding:0 0 96px !important;
+  margin:0 !important;
+  font-family:'Plus Jakarta Sans','Inter',sans-serif;
+}
+.wl-shell{
+  max-width:760px;
+  margin:0 auto;
+  padding:0 16px;
+}
+.wl-topbar{
+  position:sticky;top:0;z-index:80;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--wl-border);
+  padding:12px 16px;
+}
+.wl-topbar-inner{
+  max-width:760px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.wl-topbar-left{display:flex;align-items:center;gap:10px;min-width:0}
+.wl-icon-btn{
+  width:38px;height:38px;border-radius:12px;
+  border:1px solid var(--wl-border);background:#FFFFFF;color:var(--wl-text);
+  display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .18s;flex-shrink:0;position:relative;
+}
+.wl-icon-btn:hover{border-color:var(--wl-accent);color:var(--wl-accent);background:var(--wl-accent-soft)}
+.wl-bell-dot{
+  position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;
+  background:#EF4444;border:1.5px solid #FFFFFF;
+}
+.wl-brand-wrap{display:flex;align-items:center;gap:9px;min-width:0}
+.wl-brand-img{height:28px;width:auto;max-width:120px;object-fit:contain;border-radius:6px;display:block}
+.wl-brand-photo{width:30px;height:30px;border-radius:9px;object-fit:cover;display:block;border:1px solid var(--wl-border)}
+.wl-brand-mark{
+  width:30px;height:30px;border-radius:9px;
+  background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#FFFFFF;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+  box-shadow:0 4px 12px rgba(37,99,235,0.22);
+}
+.wl-brand-name{
+  font-size:16px;font-weight:800;letter-spacing:-0.02em;color:var(--wl-text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+.wl-profile-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:18px 0 10px;
+}
+.wl-prof-left{display:flex;align-items:center;gap:12px;min-width:0}
+.wl-avatar{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,#2563EB,#60A5FA);color:#FFFFFF;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;letter-spacing:.02em;flex-shrink:0;
+  overflow:hidden;border:2px solid #FFFFFF;box-shadow:0 4px 12px rgba(15,23,42,0.08);
+}
+.wl-avatar img{width:100%;height:100%;object-fit:cover}
+.wl-prof-name{font-size:15px;font-weight:700;color:var(--wl-text);line-height:1.2}
+.wl-verified-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11.5px;font-weight:700;color:var(--wl-accent);
+  background:var(--wl-accent-soft);padding:3px 9px;border-radius:99px;margin-top:3px;
+}
+
+.wl-balance-card{
+  background:#FFFFFF;border:1px solid var(--wl-border);border-radius:20px;
+  padding:20px 20px 18px;margin-top:6px;
+  box-shadow:0 8px 24px rgba(15,23,42,0.04);
+}
+.wl-bal-label-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wl-bal-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--wl-muted)}
+.wl-eye-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 10px;border-radius:99px;border:1px solid var(--wl-border);
+  background:var(--wl-surface-2);color:var(--wl-muted);
+  font-size:11.5px;font-weight:600;cursor:pointer;transition:all .16s;
+}
+.wl-eye-btn:hover{border-color:var(--wl-accent);color:var(--wl-accent)}
+.wl-bal-amount{
+  font-size:clamp(32px,6vw,44px);font-weight:800;letter-spacing:-0.03em;
+  color:var(--wl-text);line-height:1.1;margin-top:8px;
+  font-variant-numeric:tabular-nums;
+}
+.wl-bal-sub{font-size:12px;color:var(--wl-muted);margin-top:5px}
+
+.wl-actions-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+  margin-top:18px;
+}
+.wl-act-btn{
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  background:transparent;border:0;padding:4px 0;cursor:pointer;color:var(--wl-text);
+}
+.wl-act-circle{
+  width:52px;height:52px;border-radius:50%;
+  background:#FFFFFF;border:1px solid var(--wl-border);
+  color:var(--wl-accent);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px rgba(15,23,42,0.05);
+  transition:transform .16s,background .16s,color .16s,border-color .16s;
+}
+.wl-act-btn:hover .wl-act-circle{
+  transform:translateY(-2px);background:var(--wl-accent);color:#FFFFFF;border-color:var(--wl-accent);
+}
+.wl-act-btn span{font-size:12px;font-weight:700;color:var(--wl-text)}
+
+.wl-summary-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;
+}
+.wl-sum-box{
+  background:#FFFFFF;border:1px solid var(--wl-border);border-radius:14px;
+  padding:12px 12px;text-align:left;
+  box-shadow:0 2px 8px rgba(15,23,42,0.02);
+}
+.wl-sum-box span{display:block;font-size:11px;font-weight:600;color:var(--wl-muted)}
+.wl-sum-box b{
+  display:block;font-size:15px;font-weight:800;color:var(--wl-text);
+  margin-top:4px;font-variant-numeric:tabular-nums;
+}
+
+.wl-section{margin-top:22px}
+.wl-sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.wl-sec-title{font-size:16px;font-weight:800;letter-spacing:-0.01em;color:var(--wl-text)}
+.wl-sec-sub{font-size:12px;font-weight:600;color:var(--wl-muted)}
+
+/* Stacked Card Deck (Light Theme + Orange Hero + 60fps Drag) */
+.wl-deck-wrap{
+  background:#FFFFFF;border:1px solid var(--wl-border);border-radius:22px;
+  padding:20px 16px 18px;box-shadow:0 10px 28px rgba(15,23,42,0.05);
+}
+.wl-card-stack{
+  position:relative;width:100%;max-width:360px;height:252px;
+  margin:0 auto;perspective:1400px;touch-action:pan-y;user-select:none;
+}
+.wl-stack-item{
+  position:absolute;left:0;right:0;top:34px;height:210px;
+  cursor:grab;will-change:transform,opacity;
+  transition:transform .44s cubic-bezier(.22,1,.36,1),opacity .38s ease,filter .38s ease;
+}
+.wl-stack-item:active{cursor:grabbing}
+.wl-stack-item.is-dragging{transition:none !important}
+.wl-stack-item.is-flipped .wl-flip-inner{transform:rotateY(180deg)}
+.wl-flip-inner{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;
+  transition:transform .6s cubic-bezier(.22,1,.36,1);
+}
+.wl-card-face{
+  position:absolute;inset:0;border-radius:18px;padding:18px 20px;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;
+  overflow:hidden;color:#FFFFFF;
+  box-shadow:0 18px 36px rgba(15,23,42,0.18),inset 0 1px 0 rgba(255,255,255,0.4);
+  border:1px solid rgba(255,255,255,0.28);
+}
+.wl-card-face::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 85% 15%,rgba(255,255,255,0.32),transparent 52%);
+  pointer-events:none;z-index:1;
+}
+.wl-card-face::after{
+  content:'';position:absolute;inset:-40% -20%;
+  background:linear-gradient(125deg,transparent 36%,rgba(255,255,255,0.18) 50%,transparent 64%);
+  pointer-events:none;z-index:1;
+}
+.wl-card-back{transform:rotateY(180deg);padding:0}
+.wl-card-face.wl-grad-orange{background:linear-gradient(135deg,#F97316 0%,#EA580C 52%,#C2410C 100%)}
+.wl-card-face.wl-grad-emerald{background:linear-gradient(135deg,#10B981 0%,#059669 52%,#047857 100%)}
+.wl-card-face.wl-grad-navy{background:linear-gradient(135deg,#334155 0%,#1E293B 52%,#0F172A 100%)}
+.wl-card-face.wl-grad-blue{background:linear-gradient(135deg,#3B82F6 0%,#2563EB 52%,#1D4ED8 100%)}
+.wl-card-face.wl-grad-purple{background:linear-gradient(135deg,#8B5CF6 0%,#6D28D9 52%,#4C1D95 100%)}
+.wl-card-face.wl-grad-rose{background:linear-gradient(135deg,#F43F5E 0%,#E11D48 52%,#9F1239 100%)}
+
+.wl-card-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.wl-card-wbrand{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;letter-spacing:.04em}
+.wl-card-wbrand img{height:20px;width:auto;max-width:72px;object-fit:contain;border-radius:4px}
+.wl-active-pill{
+  font-size:9px;font-weight:800;letter-spacing:.08em;padding:3px 8px;border-radius:99px;
+  background:rgba(255,255,255,0.22);backdrop-filter:blur(6px);color:#FFFFFF;
+}
+.wl-card-chip-row{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.wl-card-num{
+  font-family:'JetBrains Mono',monospace;font-size:15.5px;font-weight:700;
+  letter-spacing:.14em;white-space:nowrap;position:relative;z-index:2;
+  text-shadow:0 1.5px 3px rgba(0,0,0,0.32);
+}
+.wl-card-bot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;position:relative;z-index:2}
+.wl-card-sig{
+  font-family:'Caveat',cursive;font-size:22px;font-weight:700;line-height:1;
+  color:#FFFFFF;transform:rotate(-3deg);transform-origin:left center;
+  text-shadow:0 2px 6px rgba(0,0,0,0.35);
+}
+.wl-card-meta{display:flex;align-items:flex-end;gap:14px}
+.wl-valid-lbl{font-size:7px;letter-spacing:.08em;opacity:.8;text-transform:uppercase}
+.wl-valid-val{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700}
+
+.wl-frozen-overlay{
+  position:absolute;inset:0;z-index:10;
+  background:rgba(241,245,249,0.72);backdrop-filter:blur(4px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  color:#0F172A;font-weight:800;font-size:12px;letter-spacing:.1em;
+}
+.wl-dots-bar{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:14px}
+.wl-dot{width:7px;height:7px;border-radius:99px;background:#CBD5E1;border:0;padding:0;cursor:pointer;transition:all .2s}
+.wl-dot.active{width:22px;background:var(--wl-accent)}
+.wl-deck-hint{text-align:center;font-size:11.5px;color:var(--wl-muted);margin-top:8px}
+
+/* Card Actions Bar */
+.wl-card-actions{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;
+}
+.wl-cact-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  padding:11px 6px;border-radius:14px;
+  background:var(--wl-surface-2);border:1px solid var(--wl-border);
+  color:var(--wl-text);font-size:11.5px;font-weight:700;cursor:pointer;
+  transition:all .16s;user-select:none;-webkit-user-select:none;
+}
+.wl-cact-btn:hover,.wl-cact-btn.active{
+  background:var(--wl-accent-soft);border-color:var(--wl-accent);color:var(--wl-accent);
+}
+.wl-pin-reveal{
+  margin-top:10px;padding:10px 14px;border-radius:12px;
+  background:#EFF6FF;border:1px solid #BFDBFE;color:#1E40AF;
+  display:none;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;
+}
+.wl-pin-reveal.show{display:flex}
+
+.wl-drawer{
+  display:none;margin-top:12px;padding:14px;border-radius:14px;
+  background:var(--wl-surface-2);border:1px solid var(--wl-border);
+  flex-direction:column;gap:10px;
+}
+.wl-drawer.open{display:flex}
+.wl-detail-line{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-size:12.5px;padding-bottom:8px;border-bottom:1px solid var(--wl-border);
+}
+.wl-detail-line:last-child{border-bottom:0;padding-bottom:0}
+.wl-detail-line span{color:var(--wl-muted);font-weight:600}
+.wl-detail-line b{font-family:'JetBrains Mono',monospace;color:var(--wl-text)}
+.wl-copy-mini{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:8px;
+  border:1px solid var(--wl-border);background:#FFFFFF;color:var(--wl-accent);
+  font-size:11px;font-weight:700;cursor:pointer;
+}
+
+/* Add New Card Form + Live Preview */
+.wl-card-box{
+  background:#FFFFFF;border:1px solid var(--wl-border);border-radius:20px;
+  padding:18px;box-shadow:0 6px 20px rgba(15,23,42,0.04);
+}
+.wl-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.wl-field{display:flex;flex-direction:column;gap:5px}
+.wl-field.full{grid-column:1 / -1}
+.wl-field label{font-size:11.5px;font-weight:700;color:var(--wl-muted)}
+.wl-field input,.wl-field select{
+  width:100%;padding:11px 12px;border-radius:12px;
+  border:1px solid var(--wl-border);background:#F8FAFC;color:var(--wl-text);
+  font-size:13.5px;font-weight:600;outline:none;transition:border-color .16s;
+}
+.wl-field input:focus,.wl-field select:focus{border-color:var(--wl-accent);background:#FFFFFF}
+.wl-btn-primary{
+  width:100%;padding:13px 16px;border-radius:14px;border:0;
+  background:var(--wl-accent);color:#FFFFFF;font-size:14px;font-weight:700;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:background .16s;margin-top:12px;
+}
+.wl-btn-primary:hover{background:var(--wl-accent-2)}
+
+/* Recent Transactions */
+.wl-filter-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.wl-pill{
+  padding:7px 14px;border-radius:99px;border:1px solid var(--wl-border);
+  background:#FFFFFF;color:var(--wl-muted);font-size:12px;font-weight:700;cursor:pointer;
+  transition:all .16s;
+}
+.wl-pill.active{background:var(--wl-accent);border-color:var(--wl-accent);color:#FFFFFF}
+.wl-tx-list{display:flex;flex-direction:column;gap:8px}
+.wl-tx-item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px 14px;border-radius:15px;background:#FFFFFF;border:1px solid var(--wl-border);
+}
+.wl-tx-left{display:flex;align-items:center;gap:11px;min-width:0}
+.wl-tx-ico{
+  width:40px;height:40px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.wl-tx-ico.in{background:#ECFDF5;color:#059669}
+.wl-tx-ico.out{background:#FEF2F2;color:#DC2626}
+.wl-tx-title{font-size:13.5px;font-weight:700;color:var(--wl-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wl-tx-time{font-size:11.5px;color:var(--wl-muted);margin-top:2px}
+.wl-tx-right{text-align:right;flex-shrink:0}
+.wl-tx-amt{font-family:'JetBrains Mono',monospace;font-size:13.5px;font-weight:800}
+.wl-tx-amt.pos{color:#059669}
+.wl-tx-amt.neg{color:#DC2626}
+.wl-tx-badge{
+  display:inline-block;margin-top:3px;padding:2px 8px;border-radius:99px;
+  font-size:10px;font-weight:700;text-transform:uppercase;
+}
+.wl-tx-badge.st-Success{background:#ECFDF5;color:#059669}
+.wl-tx-badge.st-Failed{background:#FEF2F2;color:#DC2626}
+.wl-tx-badge.st-Pending{background:#FFFBEB;color:#D97706}
+.wl-tx-badge.st-Refunded{background:#EFF6FF;color:#2563EB}
+
+.wl-stmt-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:10px;
+  border:1px solid var(--wl-border);background:#FFFFFF;color:var(--wl-accent);
+  font-size:12px;font-weight:700;cursor:pointer;
+}
+.wl-stmt-btn:hover{background:var(--wl-accent-soft);border-color:var(--wl-accent)}
+
+/* Fixed Bottom Navigation (inside Wallet view) */
+.wl-bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:90;
+  background:rgba(255,255,255,0.96);backdrop-filter:blur(14px);
+  border-top:1px solid var(--wl-border);
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));
+}
+.wl-bottom-inner{
+  max-width:760px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+}
+.wl-bnav-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:6px 4px;border:0;background:transparent;color:var(--wl-muted);
+  font-size:11px;font-weight:700;cursor:pointer;border-radius:12px;
+}
+.wl-bnav-btn.active{color:var(--wl-accent);background:var(--wl-accent-soft)}
+
+/* Wallet In-Page Modal Sheet */
+.wl-modal-backdrop{
+  position:fixed;inset:0;z-index:1200;background:rgba(15,23,42,0.52);
+  backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;padding:14px;
+}
+@media(min-width:640px){.wl-modal-backdrop{align-items:center}}
+.wl-modal-backdrop.open{display:flex}
+.wl-modal-box{
+  width:100%;max-width:440px;max-height:901px;overflow-y:auto;
+  background:#FFFFFF;color:#0F172A;border-radius:22px;padding:20px;
+  box-shadow:0 24px 60px rgba(15,23,42,0.22);
+}
+.wl-modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.wl-modal-head h3{font-size:17px;font-weight:800;margin:0}
+.wl-close-x{
+  width:32px;height:32px;border-radius:50%;border:1px solid #E2E8F0;
+  background:#F8FAFC;color:#0F172A;display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+
 /* RESPONSIVE */
 @media (max-width:1100px){
   .hero-matrix{grid-template-columns:1fr}
@@ -3224,114 +3968,232 @@ html, body {
       </footer>
     </div>
 
-    <!-- UNIFIED BALANCE DASHBOARD VIEW -->
-    <div class="arch-container" id="balanceDashboardView" style="display:none">
-      <div class="dash-topbar-strip">
-        <div class="tag-chip"><span class="tag-num">01</span> ACCOUNT &amp; BALANCE DASHBOARD</div>
-        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-          <span class="mono" style="font-size:11px;color:var(--text-muted)">SYNCED WITH STORE CHECKOUT</span>
-          <button type="button" onclick="switchMainView(&#39;store&#39;)" class="hero-cta-primary" style="padding:8px 16px;font-size:12px">← Back to Main Store</button>
+    <!-- REDESIGNED STANDALONE LIGHT-THEME WALLET PAGE -->
+    <div id="balanceDashboardView" style="display:none">
+      <!-- Top Bar: Back arrow + Wallet Logo + Wallet Name | Notification Bell -->
+      <div class="wl-topbar">
+        <div class="wl-topbar-inner">
+          <div class="wl-topbar-left">
+            <button type="button" class="wl-icon-btn" onclick="switchMainView(&#39;store&#39;)" aria-label="Back to Store" title="Back to Store">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+            </button>
+            <div class="wl-brand-wrap" id="wlTopBrand">
+              <span class="wl-brand-mark" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>
+              </span>
+              <span class="wl-brand-name" id="wlTopBrandName">LADLA WALLET</span>
+            </div>
+          </div>
+          <button type="button" class="wl-icon-btn" onclick="openWalletModal(&#39;notifications&#39;)" aria-label="Notifications" title="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span class="wl-bell-dot"></span>
+          </button>
         </div>
       </div>
 
-      <section class="hero-editorial">
-        <h1>
-          Wallet.
-        </h1>
-      </section>
-
-      <section class="dash-hero-grid">
-        <div class="dash-profile-col">
-          <div class="dash-prof-head">
-            <div class="dash-avatar" id="dashProfAvatar">BI</div>
-            <div>
-              <h3 id="dashProfName" style="font-size:20px;font-weight:600">BINRAO</h3>
-              <p id="dashProfHandle" class="mono" style="font-size:11px;color:var(--text-muted);margin-top:3px">@binrao_vip • <span style="color:#34D399;font-weight:700">Verified</span></p>
-            </div>
-          </div>
-          <div>
-            <div class="dash-meta-row"><span>Account Tier</span><b id="dashProfTier">ELITE VAULT</b></div>
-            <div class="dash-meta-row"><span>Wallet Key</span><b id="dashProfUid">5308075875</b></div>
-            <div class="dash-meta-row"><span>Security</span><b style="color:var(--accent)">256-BIT SSL ACTIVE</b></div>
-            <div class="dash-meta-row" style="border-bottom:0"><span>Status</span><b id="dashProfStatus" style="color:#34D399">● VERIFIED</b></div>
-          </div>
-        </div>
-
-        <div class="dash-balance-col">
-          <div class="dash-balance-top">
-            <div>
-              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-                <span class="mono" style="font-size:11px;color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase">WALLET</span>
-                <button type="button" class="bal-eye-btn" id="dashBalEyeBtn" onclick="toggleBalanceVisibility()" aria-label="Toggle balance visibility"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Show</button>
+      <div class="wl-shell">
+        <!-- HOME / MAIN WALLET CONTENT -->
+        <div id="wlTabHome">
+          <!-- Profile Row -->
+          <div class="wl-profile-row">
+            <div class="wl-prof-left">
+              <div class="wl-avatar" id="dashProfAvatar">BI</div>
+              <div>
+                <div class="wl-prof-name" id="dashProfName">BINRAO</div>
+                <div class="wl-verified-pill">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="#2563EB" aria-hidden="true"><path d="M12 2l2.4 2.1 3.1-.3 1 3 2.8 1.5-.8 3.1 1.6 2.7-2.2 2.2.4 3.1-3.1.8-1.8 2.6-2.9-1-2.9 1-1.8-2.6-3.1-.8.4-3.1-2.2-2.2 1.6-2.7-.8-3.1 2.8-1.5 1-3 3.1.3L12 2z"></path><path d="M9 12.2l2 2 4.2-4.4" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  <span>Verified</span>
+                </div>
               </div>
-              <div class="dash-balance-num" id="dashAvailBalance">$2,450.00</div>
-              <p style="font-size:13px;color:var(--text-muted);margin-top:8px">Synced with your Linked Visa &amp; Mastercard Vault for instant checkout.</p>
             </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <button type="button" class="hero-cta-primary" onclick="switchMainView(&#39;store&#39;);document.getElementById(&#39;allGamesSec&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">⚡ Top Up Games →</button>
-              <button type="button" class="hero-cta-ghost" onclick="exportDashTxCsv()">↓ Export Ledger</button>
+            <span style="font-size:11.5px;font-weight:700;color:var(--wl-muted);font-family:&#39;JetBrains Mono&#39;,monospace" id="dashProfHandle">@binrao_vip</span>
+          </div>
+
+          <!-- Total Balance Card -->
+          <div class="wl-balance-card">
+            <div class="wl-bal-label-row">
+              <span class="wl-bal-label">Total Balance</span>
+              <button type="button" class="wl-eye-btn" id="dashBalEyeBtn" onclick="toggleBalanceVisibility()" aria-label="Toggle balance visibility">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <span>Show</span>
+              </button>
+            </div>
+            <div class="wl-bal-amount" id="dashAvailBalance">$2,450.00</div>
+            <div class="wl-bal-sub" id="dashActiveCardBadge">Active Card: VISA •••• 1042</div>
+
+            <!-- Four Round Action Buttons -->
+            <div class="wl-actions-row">
+              <button type="button" class="wl-act-btn" onclick="openWalletModal(&#39;addMoney&#39;)">
+                <div class="wl-act-circle">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </div>
+                <span>Add Money</span>
+              </button>
+              <button type="button" class="wl-act-btn" onclick="openWalletModal(&#39;transfer&#39;)">
+                <div class="wl-act-circle">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 3 4 4-4 4"></path><path d="M21 7H9"></path><path d="m7 21-4-4 4-4"></path><path d="M3 17h12"></path></svg>
+                </div>
+                <span>Transfer</span>
+              </button>
+              <button type="button" class="wl-act-btn" onclick="setWalletBottomTab(&#39;history&#39;)">
+                <div class="wl-act-circle">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+                <span>History</span>
+              </button>
+              <button type="button" class="wl-act-btn" onclick="setWalletBottomTab(&#39;cards&#39;, true)">
+                <div class="wl-act-circle">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                </div>
+                <span>More</span>
+              </button>
             </div>
           </div>
-          <div class="dash-stats-strip">
-            <div class="dash-stat-cell"><span>Total Credited</span><b id="dashStatCredited" style="color:var(--accent)">$1,650.00</b></div>
-            <div class="dash-stat-cell"><span>Total Spent</span><b id="dashStatSpent">$800.00</b></div>
-            <div class="dash-stat-cell"><span>Transactions</span><b id="dashStatCount">4</b></div>
-          </div>
-        </div>
-      </section>
 
-      <!-- LINKED VISA & MASTERCARD VAULT (SWIPEABLE DECK SYNCED 1:1 WITH STORE CHECKOUT) -->
-      <section class="dash-cards-section">
-        <div class="dash-cards-head">
-          <div>
-            <div class="tag-chip"><span class="tag-num">02</span> SWIPEABLE VISA &amp; MASTERCARD VAULT (<span id="dashCardTotalCount">6</span>/10)</div>
-            <p style="font-size:12.5px;color:var(--text-muted);margin-top:6px">Swipe or tap any Visa or Mastercard below to set it as your active card at Store Checkout.</p>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px">
-            <span class="mono" style="font-size:11px;color:var(--accent)" id="dashActiveCardBadge">CHECKOUT CARD: VISA</span>
-            <div class="work-arrows">
-              <button type="button" onclick="scrollDashCards(-1)" aria-label="Swipe cards left">‹</button>
-              <button type="button" onclick="scrollDashCards(1)" aria-label="Swipe cards right">›</button>
+          <!-- Three Small Summary Boxes -->
+          <div class="wl-summary-grid">
+            <div class="wl-sum-box">
+              <span>Total Added</span>
+              <b id="dashStatCredited" style="color:#059669">$1,650.00</b>
+            </div>
+            <div class="wl-sum-box">
+              <span>Total Spent</span>
+              <b id="dashStatSpent" style="color:#DC2626">$800.00</b>
+            </div>
+            <div class="wl-sum-box">
+              <span>Transactions</span>
+              <b id="dashStatCount">4</b>
             </div>
           </div>
         </div>
-        <div id="dashHeroCardHub" class="dash-hero-card-hub"></div>
-        <div id="dashCardVaultGrid" style="display:flex;gap:1px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--border-subtle)"></div>
-      </section>
 
-      <!-- ALL TRANSACTIONS LEDGER -->
-      <section>
-        <div class="dash-tx-head-bar">
-          <div>
-            <div class="tag-chip"><span class="tag-num">03</span> LEDGER</div>
-            <h2 style="font-size:clamp(24px,3vw,36px);font-weight:500;margin-top:8px">All Transactions</h2>
+        <!-- CARDS SECTION (Stacked Deck + Actions + Add New Card) -->
+        <div id="wlSectionCards" class="wl-section">
+          <div class="wl-sec-head">
+            <div class="wl-sec-title">My Cards (<span id="dashCardTotalCount">6</span>)</div>
+            <div class="wl-sec-sub">Swipe left/right or tap to flip</div>
           </div>
-          <span class="mono" style="font-size:11px;color:var(--text-muted)" id="dashTxCountLabel">Showing 4 records</span>
+          <div class="wl-deck-wrap">
+            <div id="dashHeroCardHub"></div>
+          </div>
+
+          <!-- Add New Card with Live Preview -->
+          <div class="wl-card-box" id="wlAddCardBox" style="margin-top:14px">
+            <div class="wl-sec-head" style="margin-bottom:10px">
+              <div class="wl-sec-title" style="font-size:15px">Add New Card</div>
+              <span class="wl-sec-sub">Live preview</span>
+            </div>
+            <div id="wlNewCardLivePreview" style="max-width:360px;margin:0 auto"></div>
+            <div class="wl-form-grid">
+              <div class="wl-field full">
+                <label for="wlNewCardNum">Card Number</label>
+                <input type="text" id="wlNewCardNum" inputmode="numeric" maxlength="19" placeholder="4532 8910 2345 6789" oninput="onNewCardInput()">
+              </div>
+              <div class="wl-field full">
+                <label for="wlNewCardName">Cardholder Name</label>
+                <input type="text" id="wlNewCardName" maxlength="28" placeholder="ABDULLAH YUSUF" oninput="onNewCardInput()">
+              </div>
+              <div class="wl-field">
+                <label for="wlNewCardExp">Expiry (MM/YY)</label>
+                <input type="text" id="wlNewCardExp" inputmode="numeric" maxlength="5" placeholder="08/30" oninput="onNewCardInput()">
+              </div>
+              <div class="wl-field">
+                <label for="wlNewCardCvv">CVV</label>
+                <input type="text" id="wlNewCardCvv" inputmode="numeric" maxlength="4" placeholder="842" oninput="onNewCardInput()">
+              </div>
+              <div class="wl-field full">
+                <label for="wlNewCardColor">Card Style</label>
+                <select id="wlNewCardColor" onchange="onNewCardInput()">
+                  <option value="orange">Sunset Orange</option>
+                  <option value="emerald">Emerald Green</option>
+                  <option value="navy">Midnight Navy</option>
+                  <option value="blue">Royal Blue</option>
+                  <option value="purple">Royal Violet</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="wl-btn-primary" onclick="saveNewWalletCard()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+              <span>Save Card to Wallet</span>
+            </button>
+          </div>
         </div>
 
-        <div class="dash-tx-controls">
-          <div class="filters" id="dashTxFilters" style="border-bottom:0">
-            <button class="active" onclick="setDashTxFilter(&#39;All&#39;,this)">ALL</button>
-            <button onclick="setDashTxFilter(&#39;Credit&#39;,this)">CREDITS &amp; TOP-UPS</button>
-            <button onclick="setDashTxFilter(&#39;Order&#39;,this)">GAME ORDERS</button>
-            <button onclick="setDashTxFilter(&#39;Pending&#39;,this)">PENDING</button>
+        <!-- RECENT TRANSACTIONS SECTION -->
+        <div id="wlSectionHistory" class="wl-section">
+          <div class="wl-sec-head">
+            <div>
+              <div class="wl-sec-title">Recent Transactions</div>
+              <div class="wl-sec-sub" id="dashTxCountLabel">Showing 4 records</div>
+            </div>
+            <button type="button" class="wl-stmt-btn" onclick="openWalletModal(&#39;statement&#39;)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              <span>Download Statement</span>
+            </button>
           </div>
-          <div class="search" style="max-width:260px">
-            <span>🔍</span>
-            <input type="text" id="dashTxSearchInput" placeholder="Search TX ID, game, UID..." oninput="renderBalanceDashboard()">
+          <div class="wl-filter-pills" id="dashTxFilters">
+            <button type="button" class="wl-pill active" onclick="setDashTxFilter(&#39;All&#39;,this)">All</button>
+            <button type="button" class="wl-pill" onclick="setDashTxFilter(&#39;Success&#39;,this)">Success</button>
+            <button type="button" class="wl-pill" onclick="setDashTxFilter(&#39;Failed&#39;,this)">Failed</button>
+            <button type="button" class="wl-pill" onclick="setDashTxFilter(&#39;Refunded&#39;,this)">Refunded</button>
           </div>
+          <div class="wl-tx-list" id="dashTxList"></div>
         </div>
 
-        <div class="dash-tx-table-head">
-          <div>TX / ORDER ID</div>
-          <div>DESCRIPTION</div>
-          <div>UID / METHOD</div>
-          <div>DATE &amp; TIME</div>
-          <div>STATUS</div>
-          <div style="text-align:right">AMOUNT</div>
+        <!-- PROFILE TAB SECTION (Shown when Profile bottom nav tab is selected) -->
+        <div id="wlSectionProfile" class="wl-section" style="display:none">
+          <div class="wl-card-box">
+            <div style="display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--wl-border)">
+              <div class="wl-avatar" style="width:56px;height:56px;font-size:18px" id="wlProfTabAvatar">BI</div>
+              <div>
+                <div style="font-size:18px;font-weight:800;color:var(--wl-text)" id="wlProfTabName">BINRAO</div>
+                <div class="wl-verified-pill" style="margin-top:4px">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="#2563EB" aria-hidden="true"><path d="M12 2l2.4 2.1 3.1-.3 1 3 2.8 1.5-.8 3.1 1.6 2.7-2.2 2.2.4 3.1-3.1.8-1.8 2.6-2.9-1-2.9 1-1.8-2.6-3.1-.8.4-3.1-2.2-2.2 1.6-2.7-.8-3.1 2.8-1.5 1-3 3.1.3L12 2z"></path><path d="M9 12.2l2 2 4.2-4.4" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  <span>Verified Account</span>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
+              <div class="wl-detail-line"><span>Handle</span><b id="wlProfTabHandle">@binrao_vip</b></div>
+              <div class="wl-detail-line"><span>Account Tier</span><b id="dashProfTier">ELITE VAULT</b></div>
+              <div class="wl-detail-line"><span>Wallet Key</span><b id="dashProfUid">5308075875</b></div>
+              <div class="wl-detail-line"><span>Security</span><b style="color:#059669">256-Bit Encrypted</b></div>
+              <div class="wl-detail-line"><span>Status</span><b id="dashProfStatus" style="color:#2563EB">Verified</b></div>
+            </div>
+            <button type="button" class="wl-btn-primary" onclick="switchMainView(&#39;store&#39;)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+              <span>Return to Store</span>
+            </button>
+          </div>
         </div>
-        <div id="dashTxList"></div>
-      </section>
+      </div>
+
+      <!-- Fixed Bottom Navigation (inside Wallet view) -->
+      <nav class="wl-bottom-nav" aria-label="Wallet Navigation">
+        <div class="wl-bottom-inner">
+          <button type="button" class="wl-bnav-btn active" id="wlNavHome" onclick="setWalletBottomTab(&#39;home&#39;)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span>Home</span>
+          </button>
+          <button type="button" class="wl-bnav-btn" id="wlNavCards" onclick="setWalletBottomTab(&#39;cards&#39;)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+            <span>Cards</span>
+          </button>
+          <button type="button" class="wl-bnav-btn" id="wlNavHistory" onclick="setWalletBottomTab(&#39;history&#39;)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span>History</span>
+          </button>
+          <button type="button" class="wl-bnav-btn" id="wlNavProfile" onclick="setWalletBottomTab(&#39;profile&#39;)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Profile</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Wallet In-Page Modal (Add Money, Transfer, Notifications, Statement) -->
+      <div class="wl-modal-backdrop" id="wlModalBackdrop" onclick="if(event.target===this)closeWalletModal()">
+        <div class="wl-modal-box" id="wlModalContent"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -3409,6 +4271,43 @@ html, body {
           <label>Account Status Label</label>
           <input type="text" id="adminProfStatus" placeholder="● VERIFIED">
           <button onclick="saveAdminProfile()" class="btn-save">✅ SAVE USER PROFILE</button>
+        </div>
+
+        <div class="admin-card" style="border-color:var(--border-strong)">
+          <b style="color:var(--accent);font-size:13.5px">🏦 Wallet Branding &amp; Logo (Separate from Store)</b>
+          <p style="font-size:11px;color:var(--text-muted);margin:3px 0 8px">Applies to the Wallet top bar, every Wallet card, and downloaded Wallet statements.</p>
+          <label>Wallet Name</label>
+          <input type="text" id="adminWalletNameInput" placeholder="LADLA WALLET">
+          <label>Wallet Logo Type</label>
+          <select id="adminWalletLogoMode" onchange="toggleWalletLogoModeUI()">
+            <option value="text">Text Logo (Stylish Font)</option>
+            <option value="png">PNG Logo Upload</option>
+            <option value="photo">Photo Logo Upload</option>
+          </select>
+          <div id="adminWalletFontWrap">
+            <label>Wallet Logo Font</label>
+            <select id="adminWalletFontSelect">
+              <option value="&#39;Plus Jakarta Sans&#39;, sans-serif">Plus Jakarta Sans (Modern)</option>
+              <option value="&#39;Orbitron&#39;, sans-serif">Orbitron (Tech)</option>
+              <option value="&#39;Rajdhani&#39;, sans-serif">Rajdhani (Bold)</option>
+              <option value="&#39;Chakra Petch&#39;, sans-serif">Chakra Petch (Fintech)</option>
+              <option value="&#39;Russo One&#39;, sans-serif">Russo One (Heavy)</option>
+              <option value="&#39;Audiowide&#39;, sans-serif">Audiowide (Sleek)</option>
+            </select>
+          </div>
+          <div id="adminWalletPngWrap" style="display:none;margin-top:8px;padding:10px;border:1px dashed var(--border-subtle);border-radius:6px">
+            <label style="margin-top:0">Upload Wallet PNG Logo</label>
+            <input type="file" id="adminWalletPngInput" accept="image/png,image/*" onchange="uploadWalletBrandImg(event,&#39;png&#39;)">
+            <div id="adminWalletPngPreview" style="margin:6px 0;min-height:24px;display:flex;align-items:center;gap:10px"></div>
+            <button type="button" onclick="clearWalletBrandImg(&#39;png&#39;)" class="btn-small">Clear PNG</button>
+          </div>
+          <div id="adminWalletPhotoWrap" style="display:none;margin-top:8px;padding:10px;border:1px dashed var(--border-subtle);border-radius:6px">
+            <label style="margin-top:0">Upload Wallet Photo Logo</label>
+            <input type="file" id="adminWalletPhotoInput" accept="image/*" onchange="uploadWalletBrandImg(event,&#39;photo&#39;)">
+            <div id="adminWalletPhotoPreview" style="margin:6px 0;min-height:24px;display:flex;align-items:center;gap:10px"></div>
+            <button type="button" onclick="clearWalletBrandImg(&#39;photo&#39;)" class="btn-small">Clear Photo</button>
+          </div>
+          <button type="button" onclick="saveAdminWalletBranding()" class="btn-save" style="margin-top:10px">✅ SAVE WALLET BRANDING</button>
         </div>
 
         <div class="admin-card">
@@ -5107,6 +6006,157 @@ let walletTxs=[
   {id:'DS-883902',title:'Free Fire Diamonds • 50K Diamonds',sub:'Direct UID Top-Up',uid:'5308075875',pay:'Platinum (VISA •••• 1042)',time:'24 Dec 2026, 02:05 PM',status:'Pending',type:'Order',amount:500.00}
 ];
 
+let walletName=safeLSGet('deal_wallet_name','LADLA WALLET');
+let walletLogoMode=safeLSGet('deal_wallet_logo_mode','text');
+let walletFont=safeLSGet('deal_wallet_font',"'Plus Jakarta Sans', sans-serif");
+let walletLogoPng=safeLSGet('deal_wallet_logo_png','');
+let walletLogoPhoto=safeLSGet('deal_wallet_logo_photo','');
+let walletBottomTab='home';
+let heroLimitOpen=false;
+let lastDisplayedBalance=null;
+
+function walletEmvChipSvg(w=42,h=30){
+  return `<svg width="${w}" height="${h}" viewBox="0 0 44 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="wlGoldChip" x1="0" y1="0" x2="44" y2="32" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FDE68A"/>
+        <stop offset="45%" stop-color="#F59E0B"/>
+        <stop offset="100%" stop-color="#B45309"/>
+      </linearGradient>
+    </defs>
+    <rect x="0.75" y="0.75" width="42.5" height="30.5" rx="5.5" fill="url(#wlGoldChip)" stroke="#92400E" stroke-width="1"/>
+    <path d="M14 1v30M30 1v30M1 11h13M30 11h13M1 21h13M30 21h13M14 16h16" stroke="#78350F" stroke-width="1" stroke-opacity="0.65"/>
+    <rect x="17" y="10" width="10" height="12" rx="2" fill="none" stroke="#78350F" stroke-width="1" stroke-opacity="0.65"/>
+  </svg>`;
+}
+
+function walletContactlessSvg(sz=20){
+  return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+    <path d="M6.5 15.5a5 5 0 0 0 0-7" stroke-opacity="0.75"/>
+    <path d="M9.5 17.5a8 8 0 0 0 0-11" stroke-opacity="0.85"/>
+    <path d="M12.5 19.5a11 11 0 0 0 0-15" stroke-opacity="0.95"/>
+    <path d="M15.5 21.5a14 14 0 0 0 0-19"/>
+  </svg>`;
+}
+
+function getWalletBrandLogoHtml(compact=false){
+  const wName=(walletName||'LADLA WALLET').trim();
+  const hImg=compact?'20px':'28px';
+  if(walletLogoMode==='png'&&walletLogoPng){
+    return `<img src="${walletLogoPng}" alt="${wName}" style="height:${hImg};width:auto;max-width:${compact?'76px':'130px'};object-fit:contain;border-radius:4px">`;
+  }
+  if(walletLogoMode==='photo'&&walletLogoPhoto){
+    return `<img src="${walletLogoPhoto}" alt="${wName}" style="width:${compact?'22px':'30px'};height:${compact?'22px':'30px'};border-radius:8px;object-fit:cover;border:1px solid rgba(255,255,255,0.4)">`;
+  }
+  if(compact){
+    return `<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,0.2)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>`;
+  }
+  return `<span class="wl-brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>`;
+}
+
+function renderWalletBrandingUI(){
+  const wName=(walletName||'LADLA WALLET').trim();
+  const topBrand=document.getElementById('wlTopBrand');
+  if(topBrand){
+    topBrand.innerHTML=`${getWalletBrandLogoHtml(false)}<span class="wl-brand-name" id="wlTopBrandName" style="font-family:${walletFont}">${wName}</span>`;
+  }
+  const inp=document.getElementById('adminWalletNameInput');if(inp)inp.value=wName;
+  const modeSel=document.getElementById('adminWalletLogoMode');if(modeSel)modeSel.value=walletLogoMode||'text';
+  const fontSel=document.getElementById('adminWalletFontSelect');if(fontSel)fontSel.value=walletFont||"'Plus Jakarta Sans', sans-serif";
+  const pPrev=document.getElementById('adminWalletPngPreview');
+  if(pPrev)pPrev.innerHTML=walletLogoPng?`<img src="${walletLogoPng}" style="height:28px;border-radius:4px;background:#fff;padding:2px">`:'<span style="font-size:11px;color:var(--text-muted)">No PNG uploaded</span>';
+  const phPrev=document.getElementById('adminWalletPhotoPreview');
+  if(phPrev)phPrev.innerHTML=walletLogoPhoto?`<img src="${walletLogoPhoto}" style="height:32px;width:32px;border-radius:8px;object-fit:cover">`:'<span style="font-size:11px;color:var(--text-muted)">No photo uploaded</span>';
+  toggleWalletLogoModeUI();
+}
+
+function toggleWalletLogoModeUI(){
+  const m=document.getElementById('adminWalletLogoMode')?.value||walletLogoMode||'text';
+  const fw=document.getElementById('adminWalletFontWrap');
+  const pw=document.getElementById('adminWalletPngWrap');
+  const phw=document.getElementById('adminWalletPhotoWrap');
+  if(fw)fw.style.display=m==='text'?'block':'none';
+  if(pw)pw.style.display=m==='png'?'block':'none';
+  if(phw)phw.style.display=m==='photo'?'block':'none';
+}
+
+function uploadWalletBrandImg(e,kind){
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=(ev)=>{
+    const img=new Image();
+    img.onload=()=>{
+      const maxW=420;let w=img.width,h=img.height;
+      if(w>maxW){h=Math.round(h*maxW/w);w=maxW;}
+      const c=document.createElement('canvas');c.width=w;c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      const dataUrl=c.toDataURL(kind==='png'?'image/png':'image/jpeg',0.9);
+      if(kind==='png'){walletLogoPng=dataUrl;idbSet('deal_wallet_logo_png',walletLogoPng);}
+      else{walletLogoPhoto=dataUrl;idbSet('deal_wallet_logo_photo',walletLogoPhoto);}
+      renderWalletBrandingUI();
+      if(currentMainView==='dashboard')renderBalanceDashboard();
+    };
+    img.src=ev.target.result;
+  };
+  r.readAsDataURL(f);
+  e.target.value='';
+}
+
+function clearWalletBrandImg(kind){
+  if(kind==='png'){walletLogoPng='';idbSet('deal_wallet_logo_png','');}
+  else{walletLogoPhoto='';idbSet('deal_wallet_logo_photo','');}
+  renderWalletBrandingUI();
+  if(currentMainView==='dashboard')renderBalanceDashboard();
+}
+
+async function saveAdminWalletBranding(){
+  walletName=(document.getElementById('adminWalletNameInput')?.value||'').trim()||'LADLA WALLET';
+  walletLogoMode=document.getElementById('adminWalletLogoMode')?.value||'text';
+  walletFont=document.getElementById('adminWalletFontSelect')?.value||"'Plus Jakarta Sans', sans-serif";
+  await idbSet('deal_wallet_name',walletName);
+  await idbSet('deal_wallet_logo_mode',walletLogoMode);
+  await idbSet('deal_wallet_font',walletFont);
+  renderWalletBrandingUI();
+  if(currentMainView==='dashboard')renderBalanceDashboard();
+  alert('Wallet Branding Saved: '+walletName);
+}
+
+function getCardGradClass(c,idx){
+  if(c&&c.wlColor)return 'wl-grad-'+c.wlColor;
+  const cycle=['orange','emerald','navy','blue','purple','rose'];
+  return 'wl-grad-'+cycle[idx%cycle.length];
+}
+
+function getCardSyncedBalance(idx){
+  const c=savedCards[idx];
+  if(!c)return Number(walletBalance||0);
+  if(idx===0)return Number(walletBalance||0);
+  if(c.balance!==undefined&&!isNaN(Number(c.balance)))return Number(c.balance);
+  return Number(walletBalance||0);
+}
+
+function animateBalanceCount(el,target){
+  if(!el)return;
+  const fmtTarget='$'+Number(target).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  el.dataset.realBal=fmtTarget;
+  if(balanceHidden){el.textContent='$••••••';lastDisplayedBalance=target;return;}
+  const start=lastDisplayedBalance===null?target:lastDisplayedBalance;
+  lastDisplayedBalance=target;
+  if(Math.abs(start-target)<0.01){el.textContent=fmtTarget;return;}
+  const dur=380;const t0=performance.now();
+  function step(now){
+    const p=Math.min(1,(now-t0)/dur);
+    const ease=1-Math.pow(1-p,3);
+    const cur=start+(target-start)*ease;
+    if(!balanceHidden){
+      el.textContent='$'+cur.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    }
+    if(p<1)requestAnimationFrame(step);
+    else if(!balanceHidden)el.textContent=fmtTarget;
+  }
+  requestAnimationFrame(step);
+}
+
 function switchMainView(view){
   currentMainView=(view==='dashboard')?'dashboard':'store';
   const sv=document.getElementById('storeMainView');
@@ -5114,12 +6164,14 @@ function switchMainView(view){
   const hb=document.getElementById('headerBalanceBtn');
   const sb=document.getElementById('headerStoreBtn');
   const sdb=document.getElementById('sideDashBtn');
+  document.body.classList.toggle('wallet-mode',currentMainView==='dashboard');
   if(sv)sv.style.display=currentMainView==='store'?'block':'none';
   if(dv)dv.style.display=currentMainView==='dashboard'?'block':'none';
   if(hb)hb.style.display=currentMainView==='store'?'inline-flex':'none';
   if(sb)sb.style.display=currentMainView==='dashboard'?'inline-flex':'none';
   if(sdb)sdb.classList.toggle('active',currentMainView==='dashboard');
   if(currentMainView==='dashboard'){
+    renderWalletBrandingUI();
     processPendingRefunds();
     renderBalanceDashboard();
   }
@@ -5143,7 +6195,7 @@ function processPendingRefunds(){
           uid:o.uid||userProfile.uid,
           pay:o.pay||'CARD VAULT',
           time:d.toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'})+', '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),
-          status:'Success',
+          status:'Refunded',
           type:'Credit',
           amount:amt
         });
@@ -5165,7 +6217,8 @@ function getUnifiedTxs(){
   const mappedOrders=orders.slice().reverse().map(o=>{
     const amt=Number(o.amount||parseFloat(String(o.price).replace(/[^0-9.]/g,''))||0);
     let sub='Direct UID Top-Up';
-    if(o.refunded)sub='Refunded to Wallet';
+    let st=o.status||'Pending';
+    if(o.refunded){sub='Refunded to Wallet';st='Refunded';}
     else if((o.status==='Pending'||o.status==='Failed')&&o.refundAt){
       const secsLeft=Math.max(1,Math.ceil((o.refundAt-Date.now())/1000));
       sub=secsLeft<60?`Auto-refund in ~${secsLeft}s`:`Auto-refund in ~${Math.ceil(secsLeft/60)}m`;
@@ -5177,25 +6230,66 @@ function getUnifiedTxs(){
       uid:o.uid||userProfile.uid,
       pay:o.pay||'CARD',
       time:o.time||'Just now',
-      status:o.status||'Pending',
-      type:'Order',
+      status:st,
+      type:o.refunded?'Credit':'Order',
       amount:amt
     };
   });
   return [...mappedOrders,...walletTxs];
 }
 
+function buildWalletCardFaceHtml(opts){
+  const wName=(walletName||'LADLA WALLET').trim();
+  const wLogo=getWalletBrandLogoHtml(true);
+  const gradCls=opts.gradCls||'wl-grad-orange';
+  const numText=opts.numText||'•••• •••• •••• 1042';
+  const holder=opts.holder||'ABDULLAH YUSUF';
+  const exp=opts.exp||'08/30';
+  const brand=opts.brand||'VISA';
+  const logoHtml=brand==='MASTERCARD'?`<span class="real-mc-logo"><i></i><i></i></span>`:`<span class="real-visa-logo">VISA</span>`;
+  const activeBadge=opts.isActive?`<span class="wl-active-pill">ACTIVE</span>`:'';
+  const frozenOv=opts.frozen?`<div class="wl-frozen-overlay"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg><span>FROZEN</span></div>`:'';
+  return `<div class="wl-card-face ${gradCls}">
+    ${frozenOv}
+    <div class="wl-card-top">
+      <div class="wl-card-wbrand" style="font-family:${walletFont}">${wLogo}<span>${wName}</span></div>
+      <div style="display:flex;align-items:center;gap:8px">${activeBadge}${walletContactlessSvg(19)}</div>
+    </div>
+    <div class="wl-card-chip-row">
+      ${walletEmvChipSvg(42,30)}
+    </div>
+    <div class="wl-card-num">${numText}</div>
+    <div class="wl-card-bot">
+      <div class="wl-card-sig">${holder}</div>
+      <div class="wl-card-meta">
+        <div>
+          <div class="wl-valid-lbl">VALID THRU</div>
+          <div class="wl-valid-val">${exp}</div>
+        </div>
+        ${logoHtml}
+      </div>
+    </div>
+  </div>`;
+}
+
 function renderBalanceDashboard(){
+  renderWalletBrandingUI();
   const name=(userProfile.name||'BINRAO').trim();
-  const elAv=document.getElementById('dashProfAvatar');if(elAv)elAv.textContent=name.slice(0,2).toUpperCase();
+  const initials=name.slice(0,2).toUpperCase();
+  const elAv=document.getElementById('dashProfAvatar');if(elAv)elAv.textContent=initials;
   const elNm=document.getElementById('dashProfName');if(elNm)elNm.textContent=name;
-  const elHn=document.getElementById('dashProfHandle');if(elHn)elHn.innerHTML=(userProfile.handle||'@binrao_vip')+' • <span style="color:#34D399;font-weight:700">Verified</span>';
+  const elHn=document.getElementById('dashProfHandle');if(elHn)elHn.textContent=userProfile.handle||'@binrao_vip';
   const elTr=document.getElementById('dashProfTier');if(elTr)elTr.textContent=userProfile.tier||'ELITE VAULT';
   const elUid=document.getElementById('dashProfUid');if(elUid)elUid.textContent=userProfile.uid||'5308075875';
-  const elSt=document.getElementById('dashProfStatus');if(elSt)elSt.textContent=userProfile.status||'● VERIFIED';
+  const elSt=document.getElementById('dashProfStatus');if(elSt)elSt.textContent='Verified';
+  const pTabAv=document.getElementById('wlProfTabAvatar');if(pTabAv)pTabAv.textContent=initials;
+  const pTabNm=document.getElementById('wlProfTabName');if(pTabNm)pTabNm.textContent=name;
+  const pTabHn=document.getElementById('wlProfTabHandle');if(pTabHn)pTabHn.textContent=userProfile.handle||'@binrao_vip';
+
+  if(preferredCheckoutCardGlobalIdx>=savedCards.length)preferredCheckoutCardGlobalIdx=0;
+  const activeBal=getCardSyncedBalance(preferredCheckoutCardGlobalIdx);
   const elBal=document.getElementById('dashAvailBalance');
-  const fmtBal='$'+Number(walletBalance).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-  if(elBal){elBal.dataset.realBal=fmtBal;elBal.textContent=fmtBal;}
+  animateBalanceCount(elBal,activeBal);
 
   const allTxs=getUnifiedTxs();
   const credited=allTxs.filter(t=>t.type==='Credit').reduce((s,t)=>s+Number(t.amount||0),0);
@@ -5206,224 +6300,159 @@ function renderBalanceDashboard(){
   const elSs=document.getElementById('dashStatSpent');if(elSs){elSs.dataset.realBal=fmtSp;elSs.textContent=fmtSp;}
   const elSn=document.getElementById('dashStatCount');if(elSn)elSn.textContent=allTxs.length;
 
-  // Render Swipeable 10-Card Vault synced 1:1 with Store Checkout
-  if(preferredCheckoutCardGlobalIdx>=savedCards.length)preferredCheckoutCardGlobalIdx=0;
-  const cardGrid=document.getElementById('dashCardVaultGrid');
   const cardCnt=document.getElementById('dashCardTotalCount');
-  const activeBadge=document.getElementById('dashActiveCardBadge');
   if(cardCnt)cardCnt.textContent=savedCards.length;
   const prefCard=savedCards[preferredCheckoutCardGlobalIdx]||savedCards[0];
+  const activeBadge=document.getElementById('dashActiveCardBadge');
   if(activeBadge&&prefCard){
-    const bankTxt=prefCard.bank?prefCard.bank.toUpperCase()+' • ':'';
-    activeBadge.textContent=`CHECKOUT CARD: ${bankTxt}${prefCard.brand||'VISA'} •••• ${formatCardMask(prefCard.num,prefCard.brand).slice(-4)}`;
+    activeBadge.textContent=`Active Card: ${prefCard.brand||'VISA'} •••• ${formatCardMask(prefCard.num,prefCard.brand).slice(-4)}`;
   }
-  // Render Featured 3D Stacked Physical Card Deck + Controls
+
   const heroHub=document.getElementById('dashHeroCardHub');
   if(heroHub&&prefCard){
-    const hcTier=prefCard.tier||'prism';
     const hcBrand=prefCard.brand||'VISA';
     const hcLast4=formatCardMask(prefCard.num,hcBrand).slice(-4);
     const hcFull=formatFullCardNum(prefCard.num,hcBrand);
     const hcHolder=(prefCard.name||defaultCardName||userProfile.name||'ABDULLAH YUSUF').trim();
+    const hcExp=prefCard.exp||'08/30';
     const hcPin=prefCard.pin||'4829';
     const hcCvv=prefCard.cvv||'842';
     const hcLimit=Number(prefCard.limit||3000);
-    const hcSpent=Math.min(hcLimit,Number(prefCard.spent!=null?prefCard.spent:Math.min(spent,hcLimit*0.6)));
+    const hcSpent=Math.min(hcLimit,Number(prefCard.spent!=null?prefCard.spent:Math.min(spent,hcLimit*0.4)));
     const hcLeft=Math.max(0,hcLimit-hcSpent);
     const hcPct=hcLimit>0?Math.min(100,Math.round((hcSpent/hcLimit)*100)):0;
-    const HERO_THEMES=[
-      {id:'prism',name:'Prism',sw:'linear-gradient(135deg,#312e81,#f472b6)'},
-      {id:'aurora',name:'Aurora',sw:'linear-gradient(135deg,#312e81,#ec4899)'},
-      {id:'ocean',name:'Ocean',sw:'linear-gradient(135deg,#0369a1,#22d3ee)'},
-      {id:'blaze',name:'Blaze',sw:'linear-gradient(135deg,#9a3412,#fbbf24)'},
-      {id:'emerald',name:'Emerald',sw:'linear-gradient(135deg,#065f46,#34d399)'},
-      {id:'obsidian',name:'Obsidian',sw:'linear-gradient(135deg,#09090b,#52525b)'}
-    ];
     const totalN=savedCards.length;
+    const wName=(walletName||'LADLA WALLET').trim();
+    const wLogo=getWalletBrandLogoHtml(true);
+
     const stackHtml=savedCards.map((c,i)=>{
       const offset=(i-preferredCheckoutCardGlobalIdx+totalN)%totalN;
       const isActive=offset===0;
       let tr='',op=1,zi=totalN-offset,flt='none';
       if(isActive){tr='translate3d(0,0,0) scale(1)';op=1;zi=totalN+5;}
-      else if(offset===1){tr='translate3d(0,-16px,-40px) scale(0.95)';op=0.88;flt='brightness(0.84)';}
-      else if(offset===2){tr='translate3d(0,-30px,-80px) scale(0.9)';op=0.68;flt='brightness(0.7)';}
+      else if(offset===1){tr='translate3d(0,-16px,-40px) scale(0.95)';op=0.92;flt='brightness(0.94)';}
+      else if(offset===2){tr='translate3d(0,-30px,-80px) scale(0.9)';op=0.78;flt='brightness(0.88)';}
       else{tr='translate3d(0,-42px,-110px) scale(0.85)';op=0;zi=0;}
-      const cTier=c.tier||'prism';
       const cBrand=c.brand||'VISA';
-      const cBank=(c.bank||cardBrandLabel||storeName||'LADLA').trim().toUpperCase().slice(0,16);
       const cHolder=(c.name||defaultCardName||userProfile.name||'ABDULLAH YUSUF').trim();
       const cLast4=formatCardMask(c.num,cBrand).slice(-4);
       const cFull=formatFullCardNum(c.num,cBrand);
-      const cExp=c.exp||'08/32';
+      const cExp=c.exp||'08/30';
       const cCvv=c.cvv||'842';
       const cLogo=cBrand==='MASTERCARD'?`<span class="real-mc-logo"><i></i><i></i></span>`:`<span class="real-visa-logo">VISA</span>`;
-      const cTypeLbl='CREDIT CARD';
-      const cStatus=c.blocked?`<div class="card-blocked-overlay"><div class="card-blocked-pill">🚫 BLOCKED</div></div>`:c.frozen?`<div class="card-frozen-overlay">${iceFrostSvg()}<div class="card-frozen-pill">❄️ Frozen</div></div>`:'';
-      const cPhoto=c.photo?`background-image:linear-gradient(180deg,rgba(8,9,11,0.28),rgba(8,9,11,0.68)),url('${c.photo}');background-size:cover;background-position:center;color:#fff`:'';
-      return `<div class="hero-stack-card ${isActive?'is-active':''} ${isActive&&heroCardFlipped?'is-flipped':''}" style="transform:${tr};opacity:${op};z-index:${zi};filter:${flt}" onclick="onHeroStackClick(${i})">
-        <div class="hero-flip-inner">
-          <div class="hero-card-face tier-${cTier}" style="${cPhoto}">
-            ${realCardWavesSvg()}
-            ${cStatus}
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2">
-              <div>
-                <div style="font-size:13.5px;font-weight:900;letter-spacing:.08em;opacity:.98">${cBank}</div>
-                <div style="font-size:7.5px;font-weight:800;letter-spacing:.14em;opacity:.82;margin-top:2px">${cTypeLbl}</div>
-              </div>
-              <span style="font-size:9px;font-weight:800;letter-spacing:.12em;opacity:.88">${cTier.toUpperCase()}</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:10px;position:relative;z-index:2">
-              ${realEmvChipSvg(44,32)}
-              ${realNfcSvg(21)}
-            </div>
-            <div class="real-card-emboss" style="font-size:15.5px;letter-spacing:.14em;position:relative;z-index:2">•••• •••• •••• ${cLast4}</div>
-            <div style="display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:2">
-              <div>
-                <div class="hero-sig-name">${cHolder}</div>
-                <div style="font-size:10px;font-family:'JetBrains Mono',monospace;opacity:.82;margin-top:2px">EXP ${cExp}</div>
-              </div>
-              ${cLogo}
-            </div>
-          </div>
-          <div class="hero-card-face hero-card-back tier-${cTier}">
-            ${realCardWavesSvg()}
-            <div class="card-mag-stripe"></div>
-            <div class="card-sig-row">
+      const gradCls=getCardGradClass(c,i);
+      const frontHtml=buildWalletCardFaceHtml({
+        gradCls,
+        numText:`•••• •••• •••• ${cLast4}`,
+        holder:cHolder,
+        exp:cExp,
+        brand:cBrand,
+        isActive,
+        frozen:!!c.frozen
+      });
+      return `<div class="wl-stack-item ${isActive?'is-active':''} ${isActive&&heroCardFlipped?'is-flipped':''}" data-offset="${offset}" data-idx="${i}" style="transform:${tr};opacity:${op};z-index:${zi};filter:${flt}">
+        <div class="wl-flip-inner">
+          ${frontHtml}
+          <div class="wl-card-face wl-card-back ${gradCls}">
+            <div class="card-mag-stripe" style="margin-top:16px"></div>
+            <div class="card-sig-row" style="margin-top:10px">
               <div class="card-sig-strip">${cHolder}</div>
               <div class="card-cvv-box">${cCvv}</div>
             </div>
-            <div style="padding:16px 20px 16px;margin-top:auto;position:relative;z-index:2">
-              <div class="real-card-emboss" style="font-size:15px;letter-spacing:.13em;margin-bottom:10px">${cFull}</div>
+            <div style="padding:12px 20px 16px;margin-top:auto;position:relative;z-index:2">
+              <div class="wl-card-num" style="font-size:14.5px;margin-bottom:10px">${cFull}</div>
               <div style="display:flex;justify-content:space-between;align-items:flex-end">
-                <div>
-                  <div style="font-size:7.5px;opacity:.78;letter-spacing:.08em">VALID THRU</div>
-                  <div class="mono" style="font-size:12px;font-weight:700">${cExp}</div>
+                <div class="wl-card-wbrand" style="font-family:${walletFont}">${wLogo}<span>${wName}</span></div>
+                <div style="display:flex;align-items:flex-end;gap:12px">
+                  <div>
+                    <div class="wl-valid-lbl">VALID THRU</div>
+                    <div class="wl-valid-val">${cExp}</div>
+                  </div>
+                  ${cLogo}
                 </div>
-                ${cLogo}
               </div>
             </div>
           </div>
         </div>
       </div>`;
     }).join('');
-    const dotsHtml=savedCards.map((_,i)=>`<button type="button" class="hero-dot ${i===preferredCheckoutCardGlobalIdx?'active':''}" aria-label="Select card ${i+1}" onclick="selectDashboardCard(${i})"></button>`).join('');
+
+    const dotsHtml=savedCards.map((_,i)=>`<button type="button" class="wl-dot ${i===preferredCheckoutCardGlobalIdx?'active':''}" aria-label="Select card ${i+1}" onclick="selectDashboardCard(${i})"></button>`).join('');
+
     heroHub.innerHTML=`
-      <div class="dash-hero-stage" id="heroCardStage">
-        <div class="hero-card-stack" id="heroCardStack">${stackHtml}</div>
-        <div style="display:flex;align-items:center;gap:12px;margin-top:2px">
-          <button type="button" class="hero-nav-arrow" onclick="cycleHeroStack(-1)" aria-label="Previous card">‹</button>
-          <div class="hero-dots-row">${dotsHtml}</div>
-          <button type="button" class="hero-nav-arrow" onclick="cycleHeroStack(1)" aria-label="Next card">›</button>
-        </div>
-        <div style="display:flex;align-items:center;gap:12px;justify-content:center">
-          <button type="button" class="hero-copy-pill" style="padding:9px 12px" aria-label="Copy card number" title="Copy card number" onclick="copyHeroCardNumber('${hcFull.replace(/\s+/g,'')}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
-          <button type="button" class="hero-copy-pill" style="padding:9px 12px" aria-label="${heroCardFlipped?'Show Front':'Flip Card'}" title="${heroCardFlipped?'Show Front':'Flip Card'}" onclick="flipHeroCard()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></button>
-        </div>
-        ${prefCard.frozen?`<div style="font-size:12px;color:#BAE6FD;font-weight:600">❄️ Frozen. Payments are paused</div>`:''}
+      <div class="wl-card-stack" id="heroCardStack">${stackHtml}</div>
+      <div class="wl-dots-bar">${dotsHtml}</div>
+      <div class="wl-deck-hint">Tap card to flip 3D • Swipe left or right to switch</div>
+
+      <div class="wl-card-actions">
+        <button type="button" class="wl-cact-btn ${prefCard.frozen?'active':''}" onclick="toggleCardFreeze(${preferredCheckoutCardGlobalIdx})">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg>
+          <span>${prefCard.frozen?'Unfreeze':'Freeze'}</span>
+        </button>
+        <button type="button" class="wl-cact-btn ${heroDetailsOpen?'active':''}" onclick="toggleHeroDetails()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span>Details</span>
+        </button>
+        <button type="button" class="wl-cact-btn ${heroLimitOpen?'active':''}" onclick="toggleHeroLimit()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          <span>Limit</span>
+        </button>
+        <button type="button" class="wl-cact-btn" onpointerdown="showHoldPin(true)" onpointerup="showHoldPin(false)" onpointerleave="showHoldPin(false)" onpointercancel="showHoldPin(false)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>PIN</span>
+        </button>
       </div>
-      <div class="dash-hero-controls">
-        <div class="hero-act-grid">
-          <button type="button" class="hero-act-btn" onclick="switchMainView('store')">
-            <div class="hero-act-circle">💳</div>
-            <span>Pay</span>
-          </button>
-          <button type="button" class="hero-act-btn ${prefCard.frozen?'active':''}" onclick="toggleCardFreeze(${preferredCheckoutCardGlobalIdx})">
-            <div class="hero-act-circle">❄️</div>
-            <span>${prefCard.frozen?'Unfreeze':'Freeze'}</span>
-          </button>
-          <button type="button" class="hero-act-btn ${heroDetailsOpen?'active':''}" onclick="toggleHeroDetails()">
-            <div class="hero-act-circle">🪪</div>
-            <span>Details</span>
-          </button>
-          <button type="button" class="hero-act-btn" onmousedown="showPinToast('${hcPin}')" ontouchstart="showPinToast('${hcPin}')" onclick="showPinToast('${hcPin}')">
-            <div class="hero-act-circle">🔢</div>
-            <span>Hold for PIN</span>
-          </button>
-        </div>
-        <div class="hero-details-drawer ${heroDetailsOpen?'open':''}" id="heroDetailsDrawer">
-          <div class="hero-detail-row"><span>Card Network</span><b>${hcBrand} CREDIT</b></div>
-          <div class="hero-detail-row"><span>Tokenized Card ID</span><b>tok_live_${hcLast4}_v2</b></div>
-          <div class="hero-detail-row"><span>Cardholder</span><b>${hcHolder.toUpperCase()}</b></div>
-          <div class="hero-detail-row"><span>Status</span><b>${prefCard.frozen?'❄️ FROZEN • PAUSED':'● ACTIVE • NFC READY'}</b></div>
-          <div class="hero-detail-row"><span>Security CVV</span><b>${heroCardFlipped?hcCvv:'••• (Flip Card)'}</b></div>
-        </div>
-        <div>
-          <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px">Card Finish &amp; Gradient</div>
-          <div class="hero-design-grid">
-            ${HERO_THEMES.map(t=>`<button type="button" class="hero-swatch-btn ${hcTier===t.id?'active':''}" onclick="setHeroCardTier(${preferredCheckoutCardGlobalIdx},'${t.id}')"><div class="hero-swatch-circle" style="background:${t.sw}"></div><span>${t.name}</span></button>`).join('')}
+
+      <div class="wl-pin-reveal" id="wlPinReveal">
+        <span>Card PIN (Release to hide)</span>
+        <b class="mono" style="font-size:16px;letter-spacing:.2em">${hcPin}</b>
+      </div>
+
+      <div class="wl-drawer ${heroDetailsOpen?'open':''}" id="heroDetailsDrawer">
+        <div class="wl-detail-line">
+          <span>Card Number</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <b>${hcFull}</b>
+            <button type="button" class="wl-copy-mini" onclick="copyHeroCardNumber('${hcFull.replace(/\s+/g,'')}')">Copy</button>
           </div>
         </div>
-        <div class="limit-box">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13px">
-            <span><b style="font-size:16px">$${hcSpent.toLocaleString()}</b> <span id="heroLimitOfTxt" style="color:var(--text-muted)">of $${hcLimit.toLocaleString()}</span></span>
-            <span id="heroLimitLeftTxt" style="color:${hcLeft>0?'#047857':'#B91C1C'};font-weight:700">$${hcLeft.toLocaleString()} left</span>
+        <div class="wl-detail-line">
+          <span>Expiry Date</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <b>${hcExp}</b>
+            <button type="button" class="wl-copy-mini" onclick="copyHeroCardNumber('${hcExp}')">Copy</button>
           </div>
-          <div class="limit-bar-track"><div class="limit-bar-fill" id="heroLimitBarFill" style="width:${hcPct}%"></div></div>
-          <div style="font-size:11.5px;font-weight:700;color:var(--text);margin-bottom:6px">Credit Card Spending Limit</div>
-          <div class="limit-edit-row">
-            <input type="range" id="heroLimitRange" min="500" max="25000" step="100" value="${hcLimit}" oninput="previewHeroCardLimit(this.value,${hcSpent})" onchange="saveHeroCardLimit(${preferredCheckoutCardGlobalIdx})">
-            <b class="mono" id="heroLimitVal" style="font-size:12px;min-width:64px;text-align:right">$${hcLimit.toLocaleString()}</b>
-            <button type="button" class="btn-small" style="background:#6366f1;color:#fff;border:0;padding:6px 12px" onclick="saveHeroCardLimit(${preferredCheckoutCardGlobalIdx})">Set Limit</button>
+        </div>
+        <div class="wl-detail-line">
+          <span>Security CVV</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <b>${hcCvv}</b>
+            <button type="button" class="wl-copy-mini" onclick="copyHeroCardNumber('${hcCvv}')">Copy</button>
           </div>
+        </div>
+      </div>
+
+      <div class="wl-drawer ${heroLimitOpen?'open':''}" id="heroLimitDrawer">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13px">
+          <span><b>$${hcSpent.toLocaleString()}</b> <span id="heroLimitOfTxt" style="color:var(--wl-muted)">of $${hcLimit.toLocaleString()}</span></span>
+          <span id="heroLimitLeftTxt" style="color:${hcLeft>0?'#059669':'#DC2626'};font-weight:700">$${hcLeft.toLocaleString()} left</span>
+        </div>
+        <div class="limit-bar-track" style="margin:6px 0"><div class="limit-bar-fill" id="heroLimitBarFill" style="width:${hcPct}%;background:linear-gradient(90deg,#2563EB,#3B82F6)"></div></div>
+        <div class="limit-edit-row">
+          <input type="range" id="heroLimitRange" min="500" max="25000" step="100" value="${hcLimit}" style="accent-color:#2563EB" oninput="previewHeroCardLimit(this.value,${hcSpent})" onchange="saveHeroCardLimit(${preferredCheckoutCardGlobalIdx})">
+          <b class="mono" id="heroLimitVal" style="font-size:12.5px;min-width:68px;text-align:right">$${hcLimit.toLocaleString()}</b>
         </div>
       </div>`;
     bindHeroSwipe();
   }
 
-  if(cardGrid){
-    const defaultBrandTop=(cardBrandLabel||storeName||'LADLA').trim().toUpperCase().slice(0,14);
-    cardGrid.innerHTML=savedCards.map((c,i)=>{
-      const tier=c.tier||'prism';
-      const brand=c.brand||'VISA';
-      const bankLabel=(c.bank||defaultBrandTop).trim().toUpperCase().slice(0,18);
-      const cardTypeLbl='CREDIT CARD';
-      const holder=(c.name||defaultCardName||userProfile.name||'CARD HOLDER').trim().toUpperCase();
-      const mask=formatCardMask(c.num,brand);
-      const exp=c.exp||'09/29';
-      const isActive=i===preferredCheckoutCardGlobalIdx;
-      const photoBg=c.photo?`background-image:linear-gradient(180deg,rgba(8,9,11,0.34),rgba(8,9,11,0.72)),url('${c.photo}');background-size:cover;background-position:center;color:#fff`:'';
-      const logoHtml=brand==='MASTERCARD'?`<span class="real-mc-logo"><i></i><i></i></span>`:`<span class="real-visa-logo">VISA</span>`;
-      const statusOverlay=c.blocked?`<div class="card-blocked-overlay"><div class="card-blocked-pill">🚫 BLOCKED</div></div>`:c.frozen?`<div class="card-frozen-overlay">${iceFrostSvg()}<div class="card-frozen-pill">❄️ Frozen</div></div>`:'';
-      const statusPill=c.blocked?'BLOCKED':c.frozen?'FROZEN':isActive?'ACTIVE':'TAP TO USE';
-      return `<div class="dash-card-slot">
-        <div class="dash-vcard tier-${tier}" onclick="selectDashboardCard(${i})" style="${isActive?'outline:2px solid var(--accent);outline-offset:-2px;':''}${photoBg}">
-          ${realCardWavesSvg()}
-          ${statusOverlay}
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2">
-            <div>
-              <div style="font-size:13px;font-weight:900;letter-spacing:.08em;opacity:.98">${bankLabel}</div>
-              <div style="font-size:7.5px;font-weight:800;letter-spacing:.14em;opacity:.82;margin-top:2px">${cardTypeLbl}</div>
-            </div>
-            <span class="mono" style="font-size:9.5px;padding:3px 7px;border-radius:2px;background:${isActive?'var(--accent)':'rgba(0,0,0,0.48)'};color:${isActive?'var(--btn-text)':'#fff'};font-weight:700">${statusPill}</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px;position:relative;z-index:2">
-            ${realEmvChipSvg(40,30)}
-            ${realNfcSvg(18)}
-          </div>
-          <div class="real-card-emboss" style="font-size:16px;letter-spacing:.13em;position:relative;z-index:2">${mask}</div>
-          <div style="display:flex;justify-content:space-between;align-items:flex-end;font-size:10.5px;position:relative;z-index:2">
-            <div><b style="letter-spacing:.06em;font-size:11.5px">${holder}</b></div>
-            <div style="display:flex;align-items:flex-end;gap:12px">
-              <div style="text-align:right;line-height:1.15"><div style="opacity:.75;font-size:7.5px;letter-spacing:.06em">VALID THRU</div><b class="mono" style="font-size:11px">${exp}</b></div>
-              ${logoHtml}
-            </div>
-          </div>
-        </div>
-        <div class="dash-card-actions">
-          <button type="button" class="dash-card-act-btn ${c.frozen?'is-frozen':''}" onclick="toggleCardFreeze(${i})">${c.frozen?'🔓 Unfreeze':'❄️ Freeze Card'}</button>
-          <button type="button" class="dash-card-act-btn ${c.blocked?'is-blocked':''}" onclick="toggleCardBlock(${i})">${c.blocked?'✓ Unblock':'🚫 Block Card'}</button>
-        </div>
-      </div>`;
-    }).join('');
-  }
+  onNewCardInput();
 
-  // Filter & Render Transactions
-  const q=(document.getElementById('dashTxSearchInput')?.value||'').trim().toLowerCase();
+  // Filter & Render Recent Transactions
   let filtered=allTxs;
-  if(dashTxFilter==='Credit')filtered=filtered.filter(t=>t.type==='Credit');
-  else if(dashTxFilter==='Order')filtered=filtered.filter(t=>t.type==='Order');
-  else if(dashTxFilter==='Pending')filtered=filtered.filter(t=>t.status==='Pending'||t.status==='Failed');
-  if(q)filtered=filtered.filter(t=>(t.id+t.title+t.sub+t.uid+t.pay).toLowerCase().includes(q));
+  if(dashTxFilter==='Success')filtered=filtered.filter(t=>t.status==='Success');
+  else if(dashTxFilter==='Failed')filtered=filtered.filter(t=>t.status==='Failed');
+  else if(dashTxFilter==='Refunded')filtered=filtered.filter(t=>t.status==='Refunded');
 
   const cntLbl=document.getElementById('dashTxCountLabel');
   if(cntLbl)cntLbl.textContent=`Showing ${filtered.length} record${filtered.length===1?'':'s'}`;
@@ -5432,32 +6461,34 @@ function renderBalanceDashboard(){
   if(txList){
     txList.innerHTML=filtered.map(t=>{
       const st=t.status||'Success';
-      const stClass=st==='Success'?'st-success':st==='Failed'?'st-failed':'st-pending';
-      const isCredit=t.type==='Credit';
+      const isCredit=t.type==='Credit'||st==='Refunded';
       const amtStr=(isCredit?'+':'-')+'$'+Number(t.amount||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-      return `<div class="dash-tx-row">
-        <div class="mono" style="font-size:11.5px;font-weight:700">${t.id}</div>
-        <div><div style="font-size:13px;font-weight:600">${t.title}</div><div style="font-size:11px;color:rgba(255,255,255,0.62);margin-top:2px">${t.sub||''}</div></div>
-        <div><div class="mono" style="font-size:11px">UID: ${t.uid}</div><div style="font-size:11px;color:rgba(255,255,255,0.62);margin-top:2px">${t.pay}</div></div>
-        <div class="mono" style="font-size:11px;color:rgba(255,255,255,0.62)">${t.time}</div>
-        <div><span class="dash-status-pill ${stClass}">${st.toUpperCase()}</span></div>
-        <div class="mono" style="text-align:right;font-size:13.5px;font-weight:700;color:${isCredit?'#34D399':'var(--text)'}">${amtStr}</div>
+      const icoSvg=isCredit
+        ?`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>`
+        :`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>`;
+      return `<div class="wl-tx-item">
+        <div class="wl-tx-left">
+          <div class="wl-tx-ico ${isCredit?'in':'out'}">${icoSvg}</div>
+          <div style="min-width:0">
+            <div class="wl-tx-title">${t.title}</div>
+            <div class="wl-tx-time">${t.time}</div>
+          </div>
+        </div>
+        <div class="wl-tx-right">
+          <div class="wl-tx-amt ${isCredit?'pos':'neg'}">${amtStr}</div>
+          <span class="wl-tx-badge st-${st}">${st}</span>
+        </div>
       </div>`;
-    }).join('')||`<div style="padding:36px;text-align:center;color:var(--text-muted);font-size:13px">No matching transactions found.</div>`;
+    }).join('')||`<div style="padding:28px;text-align:center;color:var(--wl-muted);font-size:13px;background:#fff;border:1px solid var(--wl-border);border-radius:15px">No matching transactions found.</div>`;
   }
   applyBalanceVisibility();
 }
 
-let heroCardFlipped=false,heroDetailsOpen=false,heroSwipeStartX=null;
+let heroCardFlipped=false,heroDetailsOpen=false;
 function flipHeroCard(){
   heroCardFlipped=!heroCardFlipped;
-  const el=document.querySelector('#heroCardStack .hero-stack-card.is-active');
+  const el=document.querySelector('#heroCardStack .wl-stack-item.is-active');
   if(el)el.classList.toggle('is-flipped',heroCardFlipped);
-  renderBalanceDashboard();
-}
-function onHeroStackClick(i){
-  if(i!==preferredCheckoutCardGlobalIdx){selectDashboardCard(i);}
-  else{flipHeroCard();}
 }
 function cycleHeroStack(dir){
   if(!savedCards.length)return;
@@ -5468,26 +6499,277 @@ function cycleHeroStack(dir){
 }
 function toggleHeroDetails(){
   heroDetailsOpen=!heroDetailsOpen;
+  if(heroDetailsOpen)heroLimitOpen=false;
   renderBalanceDashboard();
+}
+function toggleHeroLimit(){
+  heroLimitOpen=!heroLimitOpen;
+  if(heroLimitOpen)heroDetailsOpen=false;
+  renderBalanceDashboard();
+}
+function showHoldPin(show){
+  const el=document.getElementById('wlPinReveal');
+  if(el)el.classList.toggle('show',!!show);
 }
 function bindHeroSwipe(){
   const st=document.getElementById('heroCardStack');
   if(!st||st.dataset.bound)return;
   st.dataset.bound='1';
-  st.addEventListener('pointerdown',e=>{heroSwipeStartX=e.clientX;});
-  st.addEventListener('pointerup',e=>{
-    if(heroSwipeStartX===null)return;
-    const dx=e.clientX-heroSwipeStartX;
-    heroSwipeStartX=null;
-    if(Math.abs(dx)>42)cycleHeroStack(dx<0?1:-1);
+  let startX=null,curDx=0,dragging=false;
+  const getActive=()=>st.querySelector('.wl-stack-item.is-active');
+  const getNext=()=>st.querySelector('.wl-stack-item[data-offset="1"]');
+  st.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button'))return;
+    startX=e.clientX;curDx=0;dragging=true;
+    const act=getActive(),nxt=getNext();
+    if(act)act.classList.add('is-dragging');
+    if(nxt)nxt.classList.add('is-dragging');
+    try{st.setPointerCapture(e.pointerId);}catch(err){}
   });
+  st.addEventListener('pointermove',e=>{
+    if(!dragging||startX===null)return;
+    curDx=e.clientX-startX;
+    const act=getActive(),nxt=getNext();
+    const prog=Math.min(1,Math.abs(curDx)/160);
+    if(act){
+      const rot=curDx*0.045;
+      const sc=1-prog*0.05;
+      act.style.transform=`translate3d(${curDx}px, 0, 0) rotate(${rot}deg) scale(${sc})`;
+    }
+    if(nxt){
+      const ty=-16*(1-prog);
+      const sc=0.95+prog*0.05;
+      nxt.style.transform=`translate3d(0, ${ty}px, 0) scale(${sc})`;
+      nxt.style.opacity=String(0.92+prog*0.08);
+    }
+  });
+  const endSwipe=()=>{
+    if(!dragging)return;
+    dragging=false;
+    const act=getActive(),nxt=getNext();
+    if(act)act.classList.remove('is-dragging');
+    if(nxt)nxt.classList.remove('is-dragging');
+    if(Math.abs(curDx)>48){
+      const dir=curDx<0?1:-1;
+      if(act){
+        act.style.transform=`translate3d(${curDx<0?-240:240}px, -14px, 0) rotate(${curDx<0?-10:10}deg) scale(0.9)`;
+        act.style.opacity='0';
+      }
+      setTimeout(()=>cycleHeroStack(dir),150);
+    }else if(Math.abs(curDx)<8){
+      if(act)act.style.transform='translate3d(0,0,0) scale(1)';
+      if(nxt){nxt.style.transform='translate3d(0,-16px,-40px) scale(0.95)';nxt.style.opacity='0.92';}
+      flipHeroCard();
+    }else{
+      if(act)act.style.transform='translate3d(0,0,0) scale(1)';
+      if(nxt){nxt.style.transform='translate3d(0,-16px,-40px) scale(0.95)';nxt.style.opacity='0.92';}
+    }
+    startX=null;curDx=0;
+  };
+  st.addEventListener('pointerup',endSwipe);
+  st.addEventListener('pointercancel',endSwipe);
 }
+
+function onNewCardInput(){
+  const numEl=document.getElementById('wlNewCardNum');
+  const nameEl=document.getElementById('wlNewCardName');
+  const expEl=document.getElementById('wlNewCardExp');
+  const colEl=document.getElementById('wlNewCardColor');
+  const prevEl=document.getElementById('wlNewCardLivePreview');
+  if(!prevEl)return;
+  if(numEl){
+    const raw=numEl.value.replace(/\D/g,'').slice(0,16);
+    numEl.value=raw.replace(/(.{4})/g,'$1 ').trim();
+  }
+  if(expEl){
+    const er=expEl.value.replace(/\D/g,'').slice(0,4);
+    expEl.value=er.length>2?er.slice(0,2)+'/'+er.slice(2):er;
+  }
+  const numVal=(numEl?.value||'').trim()||'•••• •••• •••• ••••';
+  const nameVal=(nameEl?.value||'').trim()||(userProfile.name||'CARD HOLDER');
+  const expVal=(expEl?.value||'').trim()||'MM/YY';
+  const colVal=colEl?.value||'orange';
+  const brand=numVal.startsWith('5')?'MASTERCARD':'VISA';
+  prevEl.innerHTML=`<div style="height:196px;position:relative">${buildWalletCardFaceHtml({
+    gradCls:'wl-grad-'+colVal,
+    numText:numVal,
+    holder:nameVal,
+    exp:expVal,
+    brand,
+    isActive:false,
+    frozen:false
+  })}</div>`;
+}
+
+async function saveNewWalletCard(){
+  const numRaw=(document.getElementById('wlNewCardNum')?.value||'').replace(/\D/g,'');
+  const holder=(document.getElementById('wlNewCardName')?.value||'').trim()||userProfile.name||'CARD HOLDER';
+  const exp=(document.getElementById('wlNewCardExp')?.value||'').trim()||'08/30';
+  const cvv=(document.getElementById('wlNewCardCvv')?.value||'').replace(/\D/g,'')||'842';
+  const wlColor=document.getElementById('wlNewCardColor')?.value||'orange';
+  if(numRaw.length<12){showDsToast('Enter a valid card number');return;}
+  const brand=numRaw.startsWith('5')?'MASTERCARD':'VISA';
+  const masked=`${numRaw.slice(0,4)} •••• •••• ${numRaw.slice(-4)}`;
+  savedCards.unshift({
+    tier:'platinum',
+    wlColor,
+    brand,
+    num:masked,
+    fullNum:numRaw.replace(/(.{4})/g,'$1 ').trim(),
+    exp,
+    cvv,
+    name:holder,
+    frozen:false,
+    blocked:false,
+    limit:5000,
+    balance:walletBalance
+  });
+  if(savedCards.length>10)savedCards=savedCards.slice(0,10);
+  preferredCheckoutCardGlobalIdx=0;
+  safeLSSet('deal_saved_cards',JSON.stringify(savedCards));
+  await idbSet('deal_saved_cards',savedCards);
+  await idbSet('deal_pref_card_idx',0);
+  document.getElementById('wlNewCardNum').value='';
+  document.getElementById('wlNewCardName').value='';
+  document.getElementById('wlNewCardExp').value='';
+  document.getElementById('wlNewCardCvv').value='';
+  renderBalanceDashboard();
+  showDsToast('Card added to wallet');
+}
+
+function setWalletBottomTab(tab,scrollToAdd=false){
+  walletBottomTab=tab;
+  ['Home','Cards','History','Profile'].forEach(t=>{
+    const b=document.getElementById('wlNav'+t);
+    if(b)b.classList.toggle('active',t.toLowerCase()===tab);
+  });
+  const secHome=document.getElementById('wlTabHome');
+  const secCards=document.getElementById('wlSectionCards');
+  const secHist=document.getElementById('wlSectionHistory');
+  const secProf=document.getElementById('wlSectionProfile');
+  if(tab==='profile'){
+    if(secHome)secHome.style.display='none';
+    if(secCards)secCards.style.display='none';
+    if(secHist)secHist.style.display='none';
+    if(secProf)secProf.style.display='block';
+  }else{
+    if(secHome)secHome.style.display='block';
+    if(secCards)secCards.style.display='block';
+    if(secHist)secHist.style.display='block';
+    if(secProf)secProf.style.display='none';
+    if(tab==='cards'){
+      const target=scrollToAdd?document.getElementById('wlAddCardBox'):secCards;
+      if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+    }else if(tab==='history'&&secHist){
+      secHist.scrollIntoView({behavior:'smooth',block:'start'});
+    }else{
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+  }
+}
+
+function closeWalletModal(){
+  const b=document.getElementById('wlModalBackdrop');
+  if(b)b.classList.remove('open');
+}
+
+function openWalletModal(kind){
+  const b=document.getElementById('wlModalBackdrop');
+  const c=document.getElementById('wlModalContent');
+  if(!b||!c)return;
+  const closeBtn=`<button type="button" class="wl-close-x" onclick="closeWalletModal()" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>`;
+  if(kind==='addMoney'){
+    c.innerHTML=`<div class="wl-modal-head"><h3>Add Money</h3>${closeBtn}</div>
+      <div class="wl-field"><label>Amount (USD)</label><input type="number" id="wlAddAmt" value="250" min="1" step="0.01"></div>
+      <div class="wl-field" style="margin-top:10px"><label>Deposit Method</label><select id="wlAddMethod"><option>Instant Bank Transfer</option><option>Linked Visa / Mastercard</option><option>Apple Pay Express</option></select></div>
+      <button type="button" class="wl-btn-primary" onclick="submitWalletAddMoney()">Confirm Deposit</button>`;
+  }else if(kind==='transfer'){
+    c.innerHTML=`<div class="wl-modal-head"><h3>Transfer Funds</h3>${closeBtn}</div>
+      <div class="wl-field"><label>Recipient UID or Handle</label><input type="text" id="wlTrfTo" placeholder="@username or UID"></div>
+      <div class="wl-field" style="margin-top:10px"><label>Amount (USD)</label><input type="number" id="wlTrfAmt" value="100" min="1" step="0.01"></div>
+      <button type="button" class="wl-btn-primary" onclick="submitWalletTransfer()">Send Now</button>`;
+  }else if(kind==='notifications'){
+    const latest=getUnifiedTxs().slice(0,4);
+    c.innerHTML=`<div class="wl-modal-head"><h3>Notifications</h3>${closeBtn}</div>
+      <div style="display:flex;flex-direction:column;gap:8px">${latest.map(t=>`<div class="wl-tx-item"><div class="wl-tx-left"><div class="wl-tx-ico ${t.type==='Credit'?'in':'out'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg></div><div><div class="wl-tx-title">${t.title}</div><div class="wl-tx-time">${t.time} • ${t.status}</div></div></div></div>`).join('')}</div>`;
+  }else if(kind==='statement'){
+    const wName=(walletName||'LADLA WALLET').trim();
+    const txs=getUnifiedTxs();
+    c.innerHTML=`<div class="wl-modal-head"><h3>Account Statement</h3>${closeBtn}</div>
+      <div style="border:1px solid #E2E8F0;border-radius:16px;padding:16px;background:#F8FAFC">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #E2E8F0">
+          <div style="display:flex;align-items:center;gap:8px">${getWalletBrandLogoHtml(false)}<b style="font-size:15px;font-family:${walletFont}">${wName}</b></div>
+          <span style="font-size:11px;color:#64748B;font-weight:700">STATEMENT</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin:10px 0;font-size:12px">
+          <span style="color:#64748B">Holder: <b style="color:#0F172A">${userProfile.name||'BINRAO'}</b></span>
+          <span style="color:#64748B">Balance: <b style="color:#2563EB">$${Number(walletBalance).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</b></span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;max-height:260px;overflow-y:auto">
+          ${txs.map(t=>`<div style="display:flex;justify-content:space-between;font-size:12px;padding:7px 9px;background:#fff;border-radius:8px;border:1px solid #E2E8F0">
+            <div><b>${t.title}</b><div style="font-size:10.5px;color:#64748B">${t.time} • ${t.status}</div></div>
+            <b style="font-family:'JetBrains Mono',monospace;color:${t.type==='Credit'||t.status==='Refunded'?'#059669':'#DC2626'}">${t.type==='Credit'||t.status==='Refunded'?'+':'-'}$${Number(t.amount||0).toFixed(2)}</b>
+          </div>`).join('')}
+        </div>
+      </div>
+      <button type="button" class="wl-btn-primary" onclick="exportDashTxCsv();closeWalletModal()">Copy Statement Summary</button>`;
+  }
+  b.classList.add('open');
+}
+
+async function submitWalletAddMoney(){
+  const amt=parseFloat(document.getElementById('wlAddAmt')?.value);
+  const method=document.getElementById('wlAddMethod')?.value||'Instant Bank Transfer';
+  if(isNaN(amt)||amt<=0){showDsToast('Enter a valid amount');return;}
+  walletBalance=Number((walletBalance+amt).toFixed(2));
+  const d=new Date();
+  walletTxs.unshift({
+    id:'TX-'+Date.now().toString().slice(-6),
+    title:'Wallet Deposit',
+    sub:method,
+    uid:userProfile.uid||'5308075875',
+    pay:method,
+    time:d.toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'})+', '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),
+    status:'Success',
+    type:'Credit',
+    amount:amt
+  });
+  await idbSet('deal_wallet_balance',walletBalance);
+  await idbSet('deal_wallet_txs',walletTxs);
+  closeWalletModal();
+  renderAdminWalletUI();
+  renderBalanceDashboard();
+  showDsToast('Added $'+amt.toFixed(2)+' to wallet');
+}
+
+async function submitWalletTransfer(){
+  const to=(document.getElementById('wlTrfTo')?.value||'').trim()||'Recipient';
+  const amt=parseFloat(document.getElementById('wlTrfAmt')?.value);
+  if(isNaN(amt)||amt<=0||amt>walletBalance){showDsToast('Check transfer amount');return;}
+  walletBalance=Number((walletBalance-amt).toFixed(2));
+  const d=new Date();
+  walletTxs.unshift({
+    id:'TR-'+Date.now().toString().slice(-6),
+    title:'Transfer to '+to,
+    sub:'Instant Wallet Transfer',
+    uid:to,
+    pay:(walletName||'LADLA WALLET'),
+    time:d.toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'})+', '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),
+    status:'Success',
+    type:'Order',
+    amount:amt
+  });
+  await idbSet('deal_wallet_balance',walletBalance);
+  await idbSet('deal_wallet_txs',walletTxs);
+  closeWalletModal();
+  renderAdminWalletUI();
+  renderBalanceDashboard();
+  showDsToast('Transferred $'+amt.toFixed(2));
+}
+
 function copyHeroCardNumber(num){
   try{navigator.clipboard.writeText(num);}catch(e){}
-  showDsToast('Card number copied');
-}
-function showPinToast(pin){
-  showDsToast('Card PIN: '+pin);
+  showDsToast('Copied to clipboard');
 }
 function previewHeroCardLimit(val,spent){
   const lim=Number(val)||3000;
@@ -5496,7 +6778,7 @@ function previewHeroCardLimit(val,spent){
   const pct=lim>0?Math.min(100,Math.round((Math.min(sp,lim)/lim)*100)):0;
   const v=document.getElementById('heroLimitVal');if(v)v.textContent='$'+lim.toLocaleString();
   const o=document.getElementById('heroLimitOfTxt');if(o)o.textContent='of $'+lim.toLocaleString();
-  const l=document.getElementById('heroLimitLeftTxt');if(l){l.textContent='$'+left.toLocaleString()+' left';l.style.color=left>0?'#047857':'#B91C1C';}
+  const l=document.getElementById('heroLimitLeftTxt');if(l){l.textContent='$'+left.toLocaleString()+' left';l.style.color=left>0?'#059669':'#DC2626';}
   const b=document.getElementById('heroLimitBarFill');if(b)b.style.width=pct+'%';
 }
 function saveHeroCardLimit(idx){
@@ -5506,19 +6788,7 @@ function saveHeroCardLimit(idx){
   safeLSSet('deal_saved_cards',JSON.stringify(savedCards));
   idbSet('deal_saved_cards',savedCards);
   renderBalanceDashboard();
-  showDsToast('Card limit updated to $'+savedCards[idx].limit.toLocaleString());
-}
-function setHeroCardTier(idx,tier){
-  if(!savedCards[idx])return;
-  savedCards[idx].tier=tier;
-  safeLSSet('deal_saved_cards',JSON.stringify(savedCards));
-  idbSet('deal_saved_cards',savedCards);
-  renderBalanceDashboard();
-  if(document.getElementById('page2')?.style.display==='block')renderSlateCarousel();
-}
-function scrollDashCards(dir){
-  const g=document.getElementById('dashCardVaultGrid');
-  if(g)g.scrollBy({left:dir*310,behavior:'smooth'});
+  showDsToast('Spending limit updated');
 }
 function selectDashboardCard(idx){
   preferredCheckoutCardGlobalIdx=idx;
@@ -5558,7 +6828,7 @@ function applyBalanceVisibility(){
   maskBankVal(document.getElementById('headerBalText'),'$••••');
   const btn=document.getElementById('dashBalEyeBtn');
   const hdrEye=document.getElementById('headerEyeIcon');
-  if(btn)btn.innerHTML=balanceHidden?`${bankEyeSvg} Show`:`${bankEyeOffSvg} Hide`;
+  if(btn)btn.innerHTML=balanceHidden?`${bankEyeSvg} <span>Show</span>`:`${bankEyeOffSvg} <span>Hide</span>`;
   if(hdrEye)hdrEye.innerHTML=balanceHidden?bankEyeOffSvg:bankEyeSvg;
 }
 function toggleBalanceVisibility(){
@@ -5720,6 +6990,11 @@ async function initStore(){
   const pa=await idbGet('deal_payApple');if(pa!==null)safeLSSet('deal_payApple',pa);
   const pu=await idbGet('deal_payUsdt');if(pu!==null)safeLSSet('deal_payUsdt',pu);
   const pb=await idbGet('deal_payBtc');if(pb!==null)safeLSSet('deal_payBtc',pb);
+  const wn=await idbGet('deal_wallet_name');if(wn)walletName=wn;
+  const wlm=await idbGet('deal_wallet_logo_mode');if(wlm)walletLogoMode=wlm;
+  const wf=await idbGet('deal_wallet_font');if(wf)walletFont=wf;
+  const wlpng=await idbGet('deal_wallet_logo_png');if(wlpng!==null)walletLogoPng=wlpng;
+  const wlph=await idbGet('deal_wallet_logo_photo');if(wlph!==null)walletLogoPhoto=wlph;
 
   processPendingRefunds();
   setInterval(processPendingRefunds,5000);
