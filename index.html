@@ -15,7 +15,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
-<style data-stitch-css-vh="b3f7a1898abe7b81===
+<style data-stitch-css-vh="adda06417a0202da===
 :root{
   --bg-base:#FFFFFF;
   --surface-1:#F8FAFC;
@@ -1161,8 +1161,6 @@ button:active{transform:scale(.98)}
   height:auto;max-height:none;overflow:visible;
 }
 .ds-reason-box b{display:block;font-size:12px;color:#7F1D1D;margin-bottom:2px}
-.ds-reason-box.is-pending{background:#FFFBEB;border-color:#FCD34D;color:#92400E}
-.ds-reason-box.is-pending b{color:#78350F}
 .ds-reason-box-body{min-width:0;flex:1}
 .ds-reason-text{display:block;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
 
@@ -2948,8 +2946,6 @@ button:active{transform:scale(.98)}
   height:auto;max-height:none;overflow:visible;
 }
 .ds-reason-box b{display:block;font-size:12px;color:#7F1D1D;margin-bottom:2px}
-.ds-reason-box.is-pending{background:#FFFBEB;border-color:#FCD34D;color:#92400E}
-.ds-reason-box.is-pending b{color:#78350F}
 .ds-reason-box-body{min-width:0;flex:1}
 .ds-reason-text{display:block;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
 
@@ -5078,7 +5074,7 @@ let pendingReason="Server is busy, please wait.",failedReason="Payment not verif
 function updateDefaultUI(){const a=document.getElementById('defSuccess');if(!a)return;document.getElementById('defSuccess').classList.toggle('on',defaultStatus==="Success");document.getElementById('defPending').classList.toggle('on',defaultStatus==="Pending");document.getElementById('defFailed').classList.toggle('on',defaultStatus==="Failed");document.getElementById('defaultStatusText').textContent="Current: "+defaultStatus;document.getElementById('pendingReason').value=pendingReason;document.getElementById('failedReason').value=failedReason;}
 function setDefaultStatus(s){defaultStatus=s;idbSet('deal_default_status',s);updateDefaultUI();}
 function saveOrderSettings(){idbSet('deal_default_status',defaultStatus);alert('✅ Order Settings Saved!');}
-function saveReasonSettings(){pendingReason=document.getElementById('pendingReason').value;failedReason=document.getElementById('failedReason').value;safeLSSet('deal_pending_reason',pendingReason);safeLSSet('deal_failed_reason',failedReason);idbSet('deal_pending_reason',pendingReason);idbSet('deal_failed_reason',failedReason);alert('✅ Reasons Saved!');}
+function saveReasonSettings(){pendingReason=document.getElementById('pendingReason').value;failedReason=document.getElementById('failedReason').value;idbSet('deal_pending_reason',pendingReason);idbSet('deal_failed_reason',failedReason);alert('✅ Reasons Saved!');}
 function renderAdminCards(){
   const list=document.getElementById('adminCardsList'),cnt=document.getElementById('adminCardCount');
   if(!list)return;
@@ -5857,11 +5853,7 @@ function showFinalReceipt(){
   }</div>`:'';
 
   const safeReasonHtml=String(reasonText||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  const reasonBoxHtml=st==='Pending'
-    ?`<div class="ds-reason-box is-pending"><span style="display:inline-flex;align-items:center;color:#D97706;flex-shrink:0;margin-top:2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><div class="ds-reason-box-body"><b>Pending Reason</b><span class="ds-reason-text">${safeReasonHtml}</span></div></div>`
-    :st==='Failed'
-    ?`<div class="ds-reason-box"><span style="display:inline-flex;align-items:center;color:#B91C1C;flex-shrink:0;margin-top:2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div class="ds-reason-box-body"><b>Failure Reason</b><span class="ds-reason-text">${safeReasonHtml}</span></div></div>`
-    :'';
+  const reasonBoxHtml=st==='Failed'?`<div class="ds-reason-box"><span style="display:inline-flex;align-items:center;color:#B91C1C;flex-shrink:0;margin-top:2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div class="ds-reason-box-body"><b>Failure Reason</b><span class="ds-reason-text">${safeReasonHtml}</span></div></div>`:'';
 
   const rSvg=(d)=>`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const rows=[
@@ -5966,13 +5958,13 @@ function wrapReceiptLines(ctx,text,maxWidth){
   return lines.length?lines:['Payment could not be completed'];
 }
 async function renderReceiptCanvas3x(data){
-  const scale=3,W=460,isPending=data.status==='Pending',hasReason=data.status==='Failed'||isPending;
+  const scale=3,W=460,hasFail=data.status==='Failed';
   const c=document.createElement('canvas');c.width=W*scale;
   const ctx=c.getContext('2d');
   let reasonLines=[],reasonBoxH=0,footerTop=612,H=690;
-  if(hasReason){
+  if(hasFail){
     ctx.font='11.5px sans-serif';
-    reasonLines=wrapReceiptLines(ctx,data.reasonText||(isPending?'Payment is being verified.':'Payment could not be completed'),W-88);
+    reasonLines=wrapReceiptLines(ctx,data.reasonText||'Payment could not be completed',W-88);
     reasonBoxH=Math.max(62,42+reasonLines.length*16+4);
     footerTop=610+reasonBoxH+12;
     H=footerTop+76;
@@ -6090,11 +6082,11 @@ async function renderReceiptCanvas3x(data){
   });
   ctx.textAlign='left';
 
-  if(hasReason){
-    ctx.fillStyle=isPending?'#FFFBEB':'#FEF2F2';ctx.beginPath();ctx.roundRect(32,610,W-64,reasonBoxH,10);ctx.fill();
-    ctx.strokeStyle=isPending?'#FCD34D':'#FCA5A5';ctx.lineWidth=1;ctx.stroke();
-    ctx.fillStyle=isPending?'#78350F':'#7F1D1D';ctx.font='bold 12px sans-serif';ctx.fillText(isPending?'Pending Reason:':'Failure Reason:',44,632);
-    ctx.fillStyle=isPending?'#92400E':'#991B1B';ctx.font='11.5px sans-serif';
+  if(hasFail){
+    ctx.fillStyle='#FEF2F2';ctx.beginPath();ctx.roundRect(32,610,W-64,reasonBoxH,10);ctx.fill();
+    ctx.strokeStyle='#FCA5A5';ctx.lineWidth=1;ctx.stroke();
+    ctx.fillStyle='#7F1D1D';ctx.font='bold 12px sans-serif';ctx.fillText('Failure Reason:',44,632);
+    ctx.fillStyle='#991B1B';ctx.font='11.5px sans-serif';
     reasonLines.forEach((ln,idx)=>{
       if(ln)ctx.fillText(ln,44,652+idx*16);
     });
@@ -7627,12 +7619,9 @@ function openWalletTxReceipt(txId){
     ?`<svg width="28" height="28" viewBox="0 0 36 36" fill="none" style="vertical-align:middle"><path d="M11 11L25 25M25 11L11 25" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/></svg>`
     :`<svg width="30" height="30" viewBox="0 0 36 36" fill="none" style="vertical-align:middle"><circle cx="18" cy="18" r="11" stroke="#FFFFFF" stroke-width="2.8"/><path d="M18 12V18.5L22.5 21" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const badgeBg=st==='Success'?'#16A34A':st==='Failed'?'#DC2626':st==='Refunded'?'#2563EB':'#D97706';
-  const reasonFallback=st==='Pending'?(pendingReason||'Payment is being verified.'):(failedReason||'Payment could not be completed');
-  const safeReason=String((t.desc&&t.desc.trim())?t.desc:reasonFallback)
+  const safeReason=String((t.desc&&t.desc.trim())?t.desc:failedReason||'Payment could not be completed')
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  const reasonBlock=st==='Pending'
-    ?`<div class="ds-reason-box is-pending" style="margin-top:12px;margin-bottom:0"><span style="display:inline-flex;align-items:center;color:#D97706;flex-shrink:0;margin-top:2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><div class="ds-reason-box-body"><b>Pending Reason</b><span class="ds-reason-text">${safeReason}</span></div></div>`
-    :st==='Failed'
+  const reasonBlock=st==='Failed'
     ?`<div class="ds-reason-box" style="margin-top:12px;margin-bottom:0"><span style="display:inline-flex;align-items:center;color:#B91C1C;flex-shrink:0;margin-top:2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div class="ds-reason-box-body"><b>Failure Reason</b><span class="ds-reason-text">${safeReason}</span></div></div>`
     :'';
   const esc=(v)=>String(v||'—').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -7921,6 +7910,4 @@ async function installPWA(){if(!deferredInstallPrompt)return;deferredInstallProm
 </script>
 
 
-</body></html> 
-
-
+</body></html>
